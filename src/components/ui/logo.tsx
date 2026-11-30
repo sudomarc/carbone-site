@@ -1,5 +1,4 @@
-"use client";
-
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export interface LogoProps {
@@ -10,57 +9,65 @@ export interface LogoProps {
 }
 
 const sizes = {
-  sm: { fontSize: "text-lg", dimension: 28 },
-  md: { fontSize: "text-2xl", dimension: 40 },
-  lg: { fontSize: "text-3xl", dimension: 56 },
-  xl: { fontSize: "text-5xl", dimension: 80 },
+  sm: 30,
+  md: 40,
+  lg: 56,
+  xl: 80,
 };
 
-export function Logo({ variant = "default", size = "md", className, ariaLabel = "CARBONE" }: LogoProps) {
-  const { fontSize } = sizes[size];
-
+export function Logo({
+  variant = "default",
+  size = "md",
+  className,
+  ariaLabel = "CARBONE",
+}: LogoProps) {
   return (
-    <div
-      className={cn("inline-flex items-center gap-2", className)}
+    <span
+      role="img"
       aria-label={ariaLabel}
+      className={cn("inline-flex items-center gap-3", className)}
     >
       <LogoMark variant={variant} size={size} />
-      <span className={cn("font-display font-bold tracking-tight", fontSize, variant === "light" ? "text-white" : "text-[var(--color-fg)]")}>
+      <span
+        className={cn(
+          "font-display font-bold tracking-tight",
+          size === "sm" ? "text-lg" : size === "md" ? "text-2xl" : size === "lg" ? "text-3xl" : "text-5xl",
+          variant === "light" ? "text-white" : "text-[var(--color-fg)]"
+        )}
+      >
         CARBONE
       </span>
-    </div>
+    </span>
   );
 }
 
-export function LogoMark({ variant = "default", size = "md", className }: Omit<LogoProps, "ariaLabel">) {
-  const { dimension } = sizes[size];
-
-  const style = {
-    width: dimension,
-    height: dimension,
-    objectFit: "contain",
-  } as React.CSSProperties;
-
-  if (variant === "light") {
-    style.filter = "brightness(0) invert(1)";
-  } else if (variant === "dark") {
-    style.filter = "brightness(0)";
-  }
+export function LogoMark({
+  variant = "default",
+  size = "md",
+  className,
+}: Omit<LogoProps, "ariaLabel">) {
+  const dimension = sizes[size];
+  const filter =
+    variant === "light"
+      ? "brightness(0) invert(1)"
+      : variant === "dark"
+        ? "brightness(0)"
+        : undefined;
 
   return (
     <span
-      style={style}
-      className={cn(className)}
+      className={cn("inline-flex shrink-0", className)}
+      style={{ width: dimension, height: dimension }}
       aria-hidden="true"
     >
-      <img
+      <Image
         src="/carbone-logo.png"
         alt=""
         width={dimension}
         height={dimension}
-        style={{ width: "100%", height: "100%", objectFit: "contain" }}
-        loading="lazy"
-        aria-hidden="true"
+        sizes={dimension + "px"}
+        className="h-full w-full object-contain"
+        style={filter ? { filter } : undefined}
       />
     </span>
   );

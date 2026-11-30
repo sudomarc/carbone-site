@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CARBONE — Site institutionnel
 
-## Getting Started
+Site web du collectif technologique CARBONE.
 
-First, run the development server:
+## Positionnement
+
+CARBONE conçoit et développe des produits numériques et mène des collaborations technologiques ciblées. Le site présente le collectif, ses projets et ses moyens de contact.
+
+## Projets présentés
+
+- **UNIVIA** : système de gestion des présences scolaires par QR code, composé d'un tableau de bord web, d'un scanner PWA et d'une application mobile.
+- **BamanaShop** : marketplace généraliste pensée pour Conakry, avec des espaces client, vendeur/livreur et administration.
+
+Les descriptions publiques doivent rester alignées sur les fonctionnalités effectivement disponibles dans les dépôts des projets.
+
+## Stack
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion (dépendance disponible pour les animations spécifiques)
+
+## Développement local
+
+Prérequis : Node.js compatible avec la version Next.js du projet et npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est disponible sur http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vérifications
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/          # Layout, styles globaux, métadonnées et sitemap
+├── components/   # Sections et composants d'interface
+├── content/      # Contenus centralisés du site
+└── lib/          # Utilitaires
+public/           # Icônes et ressources statiques
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contenu et contacts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Les informations de présentation, les projets, les coordonnées WhatsApp et les adresses email sont centralisés dans `src/content/site.ts`. Modifier ce fichier plutôt que de dupliquer les coordonnées dans les composants.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Le site ne présente pas CARBONE comme un collectif open source et ne fait aucune promesse générale de licence pour les projets.
