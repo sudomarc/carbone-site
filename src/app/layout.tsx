@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { siteConfig } from "@/content/site";
 import "./globals.css";
-
-const siteUrl = "https://carbone.group";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const spaceGrotesk = Space_Grotesk({
@@ -19,51 +18,42 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "CARBONE — Collectif technologique ouvert",
+    default: "CARBONE — Collectif technologique indépendant",
     template: "%s | CARBONE",
   },
-  description: "CARBONE est un collectif ouvert dont le terrain d'action est la technologie. Nous développons nos propres projets et participons à des collaborations externes.",
-  keywords: ["collectif technologique", "open source", "développement logiciel", "projets tech", "collaboration"],
+  description: siteConfig.description,
+  keywords: [
+    "CARBONE",
+    "collectif technologique",
+    "produits numériques",
+    "développement logiciel",
+    "innovation",
+    "Guinée",
+    "Conakry",
+  ],
   authors: [{ name: "CARBONE" }],
   creator: "CARBONE",
   publisher: "CARBONE",
   robots: "index, follow",
   openGraph: {
     type: "website",
-    locale: "fr_FR",
-    url: siteUrl,
+    locale: "fr_GN",
+    url: siteConfig.url,
     siteName: "CARBONE",
-    title: "CARBONE — Collectif technologique ouvert",
-    description: "CARBONE est un collectif ouvert dont le terrain d'action est la technologie.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "CARBONE — Collectif technologique",
-      },
-    ],
+    title: "CARBONE — Collectif technologique indépendant",
+    description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "CARBONE — Collectif technologique ouvert",
-    description: "CARBONE est un collectif ouvert dont le terrain d'action est la technologie.",
-    images: ["/og-image.png"],
-  },
-  verification: {
-    other: {
-      "github:repository": "carbonegroup",
-    },
+    title: "CARBONE — Collectif technologique indépendant",
+    description: siteConfig.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#080808" },
-  ],
+  themeColor: "#111713",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -77,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={inter.variable + " " + spaceGrotesk.variable}
     >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -85,7 +75,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--color-bg)] text-[var(--color-fg)]">
+      <body className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)] antialiased">
         {children}
       </body>
     </html>

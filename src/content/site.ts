@@ -1,144 +1,128 @@
 export const siteConfig = {
   name: "CARBONE",
-  description: "Collectif technologique ouvert",
-  tagline: "Nous développons nos propres projets et participons à des collaborations externes. Notre terrain d'action : la technologie.",
+  description:
+    "CARBONE est un collectif technologique indépendant qui conçoit des produits numériques et mène des collaborations ciblées.",
+  tagline:
+    "Nous imaginons, concevons et développons des produits numériques utiles, avec une approche pragmatique et exigeante.",
   url: "https://carbone.group",
-  ogImage: "/og-image.png",
-  github: "https://github.com/carbonegroup",
-  email: "contact@carbone.group",
+  ogImage: "/opengraph-image",
+  contacts: {
+    whatsapp: [
+      {
+        label: "WhatsApp — Contact 1",
+        display: "+224 628 06 94 79",
+        href: "https://wa.me/224628069479",
+      },
+      {
+        label: "WhatsApp — Contact 2",
+        display: "+224 613 89 21 46",
+        href: "https://wa.me/224613892146",
+      },
+    ],
+    email: [
+      {
+        label: "Email — Lucien",
+        address: "luciengbamou1@gmail.com",
+        href: "mailto:luciengbamou1@gmail.com",
+      },
+      {
+        label: "Email — Elom",
+        address: "elom.karl.patrick@gmail.com",
+        href: "mailto:elom.karl.patrick@gmail.com",
+      },
+    ],
+  },
 };
 
 export const projects = [
   {
-    id: "verifycheck",
-    name: "VerifyCheck",
-    tagline: "Pointage scolaire par QR code — simple, fiable, open source",
-    description: "Application web et mobile pour le pointage d'élèves par QR code. Conçue pour les établissements scolaires qui veulent une solution moderne, transparente et sans verrouillage vendeur.",
-    longDescription: "VerifyCheck est une application de pointage scolaire par QR code. Elle comprend une application web Next.js (interface administration, tableau de bord, gestion des élèves), une PWA scanner pour les points de contrôle, et une application mobile React Native/Expo. Le backend utilise Supabase (PostgreSQL) avec RLS. Tout est open source sous licence MIT.",
-    tech: ["Next.js", "React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript", "Tailwind CSS"],
-    status: "active",
+    id: "univia",
+    mark: "U",
+    number: "01",
+    name: "UNIVIA",
     category: "Éducation",
-    links: {
-      github: "https://github.com/carbonegroup/verify-check",
-      demo: null,
-      website: null,
-    },
-    featured: true,
-    year: 2024,
+    tagline: "Le suivi des présences scolaires, pensé pour le terrain.",
+    description:
+      "UNIVIA permet aux établissements d'enregistrer les présences par cours à partir de cartes QR, puis de consulter les résultats dans un espace réservé à la direction.",
+    highlights: [
+      "Tableau de bord web pour l'administration",
+      "Scanner PWA avec fonctionnement hors ligne",
+      "Application mobile et synchronisation différée",
+    ],
+    technologies: ["Next.js", "React Native", "Expo", "Supabase", "PostgreSQL"],
   },
   {
-    id: "netwatch",
-    name: "NETWATCH",
-    tagline: "Surveillance réseau et observabilité infrastructure",
-    description: "Outil de monitoring réseau et d'observabilité d'infrastructure. Conçu pour surveiller la santé, la performance et la disponibilité des systèmes distribués.",
-    longDescription: "NETWATCH est un projet de surveillance réseau et d'observabilité d'infrastructure. Il permet de monitorer la santé, la performance et la disponibilité de systèmes distribués. Le projet est en développement actif.",
-    tech: ["Go", "Prometheus", "Grafana", "Docker", "Kubernetes"],
-    status: "development",
-    category: "Infrastructure",
-    links: {
-      github: "https://github.com/carbonegroup/netwatch",
-      demo: null,
-      website: null,
-    },
-    featured: true,
-    year: 2024,
-  },
-  {
-    id: "lapisllm",
-    name: "LapisLLM",
-    tagline: "Framework léger pour agents LLM locaux",
-    description: "Framework minimaliste pour créer et orchestrer des agents LLM qui s'exécutent localement. Pas de cloud obligatoire, pas de dépendances lourdes.",
-    longDescription: "LapisLLM est un framework léger pour créer et orchestrer des agents LLM qui s'exécutent localement. Il privilégie la simplicité, la performance et le respect de la vie privée. Pas de cloud obligatoire, pas de dépendances lourdes — juste l'essentiel pour construire des agents qui tournent sur votre machine.",
-    tech: ["Python", "Ollama", "llama.cpp", "FastAPI", "Pydantic"],
-    status: "active",
-    category: "IA / LLM",
-    links: {
-      github: "https://github.com/carbonegroup/lapisllm",
-      demo: null,
-      website: null,
-    },
-    featured: true,
-    year: 2024,
+    id: "bamanashop",
+    mark: "B",
+    number: "02",
+    name: "BamanaShop",
+    category: "Commerce numérique",
+    tagline: "Une marketplace généraliste pensée pour Conakry.",
+    description:
+      "BamanaShop organise l'expérience d'achat et de vente autour de trois espaces complémentaires : client, vendeur/livreur et administration, avec des parcours adaptés au commerce local.",
+    highlights: [
+      "Application client pour découvrir et commander",
+      "Espace professionnel pour vendeurs et livreurs",
+      "Administration, commandes et suivi opérationnel",
+    ],
+    technologies: ["React Native", "Next.js", "TypeScript", "Supabase", "PostgreSQL"],
   },
 ];
 
 export const values = [
   {
-    id: "open",
-    title: "Ouvert par défaut",
-    description: "Nos projets sont open source. Le code, les décisions, les discussions — tout est public. On croit que le meilleur logiciel se construit à la lumière.",
-    icon: "github",
+    id: "usefulness",
+    number: "01",
+    title: "Partir des usages",
+    description:
+      "Nous cherchons d'abord à comprendre le problème, les personnes concernées et les contraintes du terrain avant de choisir une solution.",
   },
   {
-    id: "pragmatic",
-    title: "Pragmatisme avant dogme",
-    description: "On choisit les bons outils pour le problème, pas ceux qui sont à la mode. Pas de réécriture pour le plaisir, pas de complexité inutile.",
-    icon: "wrench",
+    id: "engineering",
+    number: "02",
+    title: "Soigner l'exécution",
+    description:
+      "Architecture, expérience utilisateur, fiabilité et sécurité font partie du produit. La qualité ne se limite pas à l'interface.",
   },
   {
-    id: "autonomy",
-    title: "Autonomie technique",
-    description: "On évite le verrouillage vendeur. Nos stacks sont portables, nos données nous appartiennent, nos infra sont reproductibles.",
-    icon: "server",
+    id: "pragmatism",
+    number: "03",
+    title: "Rester pragmatiques",
+    description:
+      "Nous privilégions les choix utiles et maintenables. Les outils servent le projet ; ils ne deviennent pas une fin en soi.",
   },
   {
     id: "collaboration",
-    title: "Collaboration sincère",
-    description: "On travaille avec des gens qu'on respecte, sur des problèmes qui comptent. Pas de bullshit corporate, pas de theatre d'innovation.",
-    icon: "users",
-  },
-  {
-    id: "learning",
-    title: "Apprentissage continu",
-    description: "On explore, on rate, on itère. Chaque projet est une occasion d'apprendre quelque chose de nouveau et de le partager.",
-    icon: "book-open",
-  },
-  {
-    id: "minimal",
-    title: "Moins mais mieux",
-    description: "On supprime le superflu. Code, UI, processus — si ça n'apporte pas de valeur claire, ça dégage.",
-    icon: "minus",
+    number: "04",
+    title: "Collaborer avec méthode",
+    description:
+      "Nous avançons avec des objectifs clairs, des responsabilités définies et une communication directe tout au long du travail.",
   },
 ];
 
 export const collaborationModes = [
   {
-    id: "propose",
-    title: "Proposer un projet",
-    description: "Tu as une idée de projet qui correspond à notre terrain d'action ? Ouvre une discussion sur GitHub ou écris-nous. On regarde ensemble la faisabilité, l'alignement et la capacité d'accueil.",
-    cta: "Ouvrir une discussion",
-    href: "https://github.com/carbonegroup",
-    icon: "lightbulb",
+    id: "project",
+    number: "01",
+    title: "Développer un projet",
+    description:
+      "Une idée, un besoin métier ou un produit à construire ? Présentez-nous le contexte, les utilisateurs concernés et le résultat attendu.",
+    cta: "Présenter un projet",
   },
   {
-    id: "contribute",
-    title: "Contribuer à nos projets",
-    description: "Tous nos projets sont open source. Issues, PR, reviews, docs, tests, design — toute contribution est bienvenue. Commence par lire le CONTRIBUTING.md du projet qui t'intéresse.",
-    cta: "Voir les projets",
-    href: "/#projets",
-    icon: "git-branch",
+    id: "partnership",
+    number: "02",
+    title: "Construire un partenariat",
+    description:
+      "Nous échangeons avec des équipes, établissements et organisations qui souhaitent conduire une initiative technologique concrète.",
+    cta: "Parler d'un partenariat",
   },
   {
-    id: "partner",
-    title: "Collaborer avec nous",
-    description: "Tu es une équipe, une structure, un chercheur, un artiste ? On fait des collaborations externes ponctuelles ou longues. Écris-nous pour qu'on en parle concrètement.",
-    cta: "Nous contacter",
-    href: "/#contact",
-    icon: "handshake",
+    id: "exchange",
+    number: "03",
+    title: "Échanger sur une idée",
+    description:
+      "Une question technique ou une piste de collaboration mérite parfois une première conversation pour en clarifier le potentiel.",
+    cta: "Prendre contact",
   },
-  {
-    id: "sponsor",
-    title: "Soutenir le collectif",
-    description: "CARBONE n'est pas une entreprise. Si tu veux soutenir notre indépendance et nos projets open source, tu peux le faire via GitHub Sponsors ou en nous contactant pour d'autres formes de soutien.",
-    cta: "Soutenir",
-    href: "https://github.com/sponsors/carbonegroup",
-    icon: "heart",
-  },
-];
-
-export const stats = [
-  { label: "Projets open source", value: "3+", note: "et ça continue" },
-  { label: "Contributeurs", value: "Ouvert à tous", note: "pas de barrière à l'entrée" },
-  { label: "Licence par défaut", value: "MIT", note: "liberté totale" },
-  { label: "Année de création", value: "2024", note: "recent mais sérieux" },
 ];
