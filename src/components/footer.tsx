@@ -70,9 +70,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 pt-7 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {new Date().getFullYear()} CARBONE. Tous droits réservés.
-          </p>
+          <p>© 2026 CARBONE. Tous droits réservés.</p>
           <p>Conakry, Guinée · Collectif technologique indépendant</p>
         </div>
       </div>

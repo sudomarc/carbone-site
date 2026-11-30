@@ -54,4 +54,4 @@ public/           # Icônes et ressources statiques
 
 Les informations de présentation, les projets, les coordonnées WhatsApp et les adresses email sont centralisés dans `src/content/site.ts`. Modifier ce fichier plutôt que de dupliquer les coordonnées dans les composants.
 
-Le site ne présente pas CARBONE comme un collectif open source et ne fait aucune promesse générale de licence pour les projets.
+Aucune licence générale n'est annoncée pour les produits du collectif ; les informations publiques restent limitées aux caractéristiques vérifiées de chaque projet.
