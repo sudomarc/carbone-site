@@ -1,16 +1,18 @@
 /* CARBONE — néo-brutalisme, comme Carbone Notes.
    Importé en dernier : écrase les couches d'adoucissement de globals.css.
    Bordures noires épaisses, ombres dures décalées, coins carrés,
-   jaune pop, papier chaud, accent forêt. Contenu et structure inchangés. */
+   vert forêt Carbone, papier chaud. Contenu et structure inchangés. */
 
 :root {
   --neo-line: #111111;
-  --neo-pop: #ffd21f;
+  --neo-pop: #4a7c59;
+  --neo-pop-ink: #f7f3e8;
+  --neo-pop-bright: #a8c686;
   --neo-forest: #53634f;
   --paper: #f7f3e8;
   --paper-dark: #efe8d8;
   --ink: #111111;
-  --acid: #ffd21f;
+  --acid: #4a7c59;
   --line: 2px solid var(--neo-line);
   --hard-shadow: 6px 6px 0 var(--neo-line);
   --header-bg: #f7f3e8;
@@ -18,7 +20,7 @@
   --header-shadow: 0 3px 0 var(--neo-line);
   --form-surface: #fffdf6;
   --form-border: #111111;
-  --form-selected: #ffd21f;
+  --form-selected: #4a7c59;
   --focus-ring: #111111;
 }
 
@@ -27,14 +29,14 @@
   --paper: #171c18;
   --paper-dark: #202720;
   --ink: #f7f3e8;
-  --acid: #ffd21f;
+  --acid: #4a7c59;
   --header-bg: #171c18;
   --header-bg-scrolled: #171c18;
   --header-shadow: 0 3px 0 var(--neo-line);
   --form-surface: #202720;
   --form-border: #f7f3e8;
-  --form-selected: #ffd21f;
-  --focus-ring: #ffd21f;
+  --form-selected: #4a7c59;
+  --focus-ring: #a8c686;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -43,18 +45,18 @@
     --paper: #171c18;
     --paper-dark: #202720;
     --ink: #f7f3e8;
-    --acid: #ffd21f;
+    --acid: #4a7c59;
     --header-bg: #171c18;
     --header-bg-scrolled: #171c18;
     --header-shadow: 0 3px 0 var(--neo-line);
     --form-surface: #202720;
     --form-border: #f7f3e8;
-    --form-selected: #ffd21f;
-    --focus-ring: #ffd21f;
+    --form-selected: #4a7c59;
+    --focus-ring: #a8c686;
   }
 }
 
-::selection { background: var(--neo-pop); color: #111111; }
+::selection { background: var(--neo-pop); color: var(--neo-pop-ink); }
 :focus-visible { outline: 3px solid var(--neo-pop); outline-offset: 3px; }
 
 /* Coins carrés partout, sauf les cercles décoratifs du hero. */
@@ -96,11 +98,11 @@
   box-shadow: 4px 4px 0 var(--neo-line);
 }
 
-/* Boutons : jaune pop, bordure noire, ombre dure qui s'écrase au survol. */
+/* Boutons : vert forêt, bordure noire, ombre dure qui s'écrase au survol. */
 .neo-button {
   border: 2px solid #111111;
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
   box-shadow: 4px 4px 0 var(--neo-line);
 }
 .neo-button:hover {
@@ -125,7 +127,7 @@
 .theme-toggle:hover, .mobile-toggle:hover, .header-github:hover {
   transform: translate(-2px, -2px);
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
   box-shadow: 5px 5px 0 var(--neo-line);
 }
 
@@ -134,22 +136,22 @@
 .nav-link:hover, .mobile-nav a:hover {
   border-color: var(--neo-line);
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
 }
 .mobile-nav { border-top: 3px solid var(--neo-line); }
 .header-progress span { background: var(--neo-pop); }
 
-/* Hero : titre surligné jaune, sticker, ticker franc. */
+/* Hero : titre surligné vert, sticker, ticker franc. */
 .eyebrow {
   border: 2px solid var(--neo-line);
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
   box-shadow: 3px 3px 0 var(--neo-line);
 }
 .hero-title span {
   border: 3px solid #111111;
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
   box-shadow: 7px 7px 0 var(--neo-line);
   transform: rotate(-2deg);
 }
@@ -157,19 +159,19 @@
 .visual-sticker {
   border: 2px solid #111111;
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
   box-shadow: 4px 4px 0 #111111;
 }
-.ticker { border-block: 3px solid var(--neo-line); background: var(--neo-pop); color: #111111; }
+.ticker { border-block: 3px solid var(--neo-line); background: var(--neo-pop); color: var(--neo-pop-ink); }
 .section-index { color: var(--neo-forest); }
-:root[data-theme="dark"] .section-index { color: var(--neo-pop); }
+:root[data-theme="dark"] .section-index { color: var(--neo-pop-bright); }
 
 /* Badges et numéros. */
 .value-number, .collab-index, .expertise-number, .service-section-number,
 .faq-toggle, .form-section legend span, .contact-point-number, .expect-check {
   border: 2px solid var(--neo-line);
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
   box-shadow: 3px 3px 0 var(--neo-line);
 }
 .featured-label, .pricing-featured-label {
@@ -178,13 +180,13 @@
   color: #ffffff;
 }
 .status-label { border: 2px solid #111111; background: #f7f3e8; color: #111111; }
-.project-banner { border-bottom: 2px solid #111111; background: var(--neo-pop); color: #111111; }
+.project-banner { border-bottom: 2px solid #111111; background: var(--neo-pop); color: var(--neo-pop-ink); }
 .tech-list li { border: 1.5px solid var(--neo-line); }
 
 /* Filtres et formulaire : franc, lisible, tactile. */
 .filter-button { border: 2px solid var(--neo-line); }
 .filter-button:hover { box-shadow: 3px 3px 0 var(--neo-line); transform: translate(-1px, -1px); }
-.filter-button[aria-pressed="true"] { background: var(--neo-pop); color: #111111; box-shadow: 3px 3px 0 var(--neo-line); }
+.filter-button[aria-pressed="true"] { background: var(--neo-pop); color: var(--neo-pop-ink); box-shadow: 3px 3px 0 var(--neo-line); }
 .form-service-option, .form-choice {
   border: 2px solid var(--neo-line);
   background: var(--form-surface);
@@ -192,7 +194,7 @@
 .form-service-option:hover { box-shadow: 3px 3px 0 var(--neo-line); transform: translate(-1px, -1px); }
 .form-service-option.selected, .form-choice:has(input:checked) {
   background: var(--neo-pop);
-  color: #111111;
+  color: var(--neo-pop-ink);
   box-shadow: 3px 3px 0 var(--neo-line);
 }
 .form-field input:not([type="checkbox"]):not([type="radio"]),
@@ -200,17 +202,47 @@
   border: 2px solid var(--neo-line);
   background: var(--form-surface);
 }
-.copy-button { border: 2px solid #111111; background: var(--neo-pop); color: #111111; }
-.contact-section { background: var(--neo-pop); color: #111111; }
-.contact-section h2, .contact-section .section-index { color: #111111; }
-:root[data-theme="dark"] .contact-section { background: var(--neo-pop); color: #111111; }
+.copy-button { border: 2px solid #111111; background: var(--neo-pop); color: var(--neo-pop-ink); }
+.contact-section { background: var(--neo-pop); color: var(--neo-pop-ink); }
+.contact-section h2, .contact-section .section-index { color: var(--neo-pop-ink); }
+:root[data-theme="dark"] .contact-section { background: var(--neo-pop); color: var(--neo-pop-ink); }
 :root[data-theme="dark"] .contact-section h2,
-:root[data-theme="dark"] .contact-section .section-index { color: #111111; }
+:root[data-theme="dark"] .contact-section .section-index { color: var(--neo-pop-ink); }
 :root[data-theme="dark"] .contact-form-panel { background: var(--paper); color: var(--ink); }
 
-/* Footer noir franc, accents jaune. */
+/* Footer noir franc, accents verts. */
 .site-footer { border-top: 3px solid var(--neo-line); background: #111111; color: #f7f3e8; }
-.site-footer h3, .footer-links a:hover, .footer-bottom a { color: var(--neo-pop); }
+.site-footer h3, .footer-links a:hover, .footer-bottom a { color: var(--neo-pop-bright); }
+
+/* Boutons du hero : vrai néo-brutalisme sur fond sombre. */
+.mineral-hero__button, .mineral-hero__text-link {
+  border-radius: 0;
+  min-height: 56px;
+  padding: 0 22px;
+  font-weight: 800;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.mineral-hero__button {
+  border: 3px solid #f7f3e8;
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 6px 6px 0 #f7f3e8;
+}
+.mineral-hero__text-link {
+  border: 3px solid #111111;
+  background: #f7f3e8;
+  color: #111111;
+  box-shadow: 6px 6px 0 var(--neo-pop);
+}
+.mineral-hero__button:hover, .mineral-hero__text-link:hover {
+  transform: translate(3px, 3px);
+}
+.mineral-hero__button:hover { background: #3d6a4a; color: var(--neo-pop-ink); box-shadow: 2px 2px 0 #f7f3e8; }
+.mineral-hero__text-link:hover { background: #ffffff; color: #111111; box-shadow: 2px 2px 0 var(--neo-pop); }
+.mineral-hero__button:active, .mineral-hero__text-link:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 transparent;
+}
 
 @media (max-width: 560px) {
   .hero-visual, .contact-form-panel, .expect-panel, .no-go-panel {
