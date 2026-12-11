@@ -9,6 +9,7 @@ import "./seo.css";
 import "./pricing.css";
 import "./project.css";
 import "./motion.css";
+import "./neo-brutalisme.css";
 
 const siteUrl = siteConfig.url + "/";
 const pageTitle = "CARBONE — Sites web, applications et plateformes métier";

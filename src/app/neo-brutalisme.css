@@ -1,0 +1,223 @@
+/* CARBONE — néo-brutalisme, comme Carbone Notes.
+   Importé en dernier : écrase les couches d'adoucissement de globals.css.
+   Bordures noires épaisses, ombres dures décalées, coins carrés,
+   jaune pop, papier chaud, accent forêt. Contenu et structure inchangés. */
+
+:root {
+  --neo-line: #111111;
+  --neo-pop: #ffd21f;
+  --neo-forest: #53634f;
+  --paper: #f7f3e8;
+  --paper-dark: #efe8d8;
+  --ink: #111111;
+  --acid: #ffd21f;
+  --line: 2px solid var(--neo-line);
+  --hard-shadow: 6px 6px 0 var(--neo-line);
+  --header-bg: #f7f3e8;
+  --header-bg-scrolled: #f7f3e8;
+  --header-shadow: 0 3px 0 var(--neo-line);
+  --form-surface: #fffdf6;
+  --form-border: #111111;
+  --form-selected: #ffd21f;
+  --focus-ring: #111111;
+}
+
+:root[data-theme="dark"] {
+  --neo-line: #f7f3e8;
+  --paper: #171c18;
+  --paper-dark: #202720;
+  --ink: #f7f3e8;
+  --acid: #ffd21f;
+  --header-bg: #171c18;
+  --header-bg-scrolled: #171c18;
+  --header-shadow: 0 3px 0 var(--neo-line);
+  --form-surface: #202720;
+  --form-border: #f7f3e8;
+  --form-selected: #ffd21f;
+  --focus-ring: #ffd21f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --neo-line: #f7f3e8;
+    --paper: #171c18;
+    --paper-dark: #202720;
+    --ink: #f7f3e8;
+    --acid: #ffd21f;
+    --header-bg: #171c18;
+    --header-bg-scrolled: #171c18;
+    --header-shadow: 0 3px 0 var(--neo-line);
+    --form-surface: #202720;
+    --form-border: #f7f3e8;
+    --form-selected: #ffd21f;
+    --focus-ring: #ffd21f;
+  }
+}
+
+::selection { background: var(--neo-pop); color: #111111; }
+:focus-visible { outline: 3px solid var(--neo-pop); outline-offset: 3px; }
+
+/* Coins carrés partout, sauf les cercles décoratifs du hero. */
+.neo-button, .theme-toggle, .mobile-toggle, .header-github, .eyebrow,
+.hero-title span, .hero-visual, .visual-mark, .value-card, .project-card,
+.expertise-card, .faq-item, .contact-form-panel, .pricing-card,
+.pricing-care-card, .pricing-terms-card, .collab-card, .no-go-panel,
+.expect-panel, .contact-method, .projects-end, .values-footnote,
+.project-toolbar, .service-cta-panel, .information-card, .pricing-cta-panel,
+.pricing-custom-panel, .related-services-grid a, .filter-button,
+.form-service-option, .form-choice, .copy-button,
+.form-field input:not([type="checkbox"]):not([type="radio"]),
+.form-field select, .form-field textarea,
+.expertise-number, .service-section-number, .faq-toggle,
+.form-section legend span, .contact-point-number, .value-number,
+.collab-index, .expect-check, .nav-link:hover, .mobile-nav a:hover {
+  border-radius: 0;
+}
+
+/* Bordures épaisses + ombres dures sur les surfaces. */
+.value-card, .project-card, .expertise-card, .faq-item, .collab-card,
+.pricing-card, .pricing-care-card, .pricing-terms-card, .information-card,
+.contact-method, .projects-end, .values-footnote, .service-cta-panel,
+.pricing-cta-panel, .pricing-custom-panel {
+  border: 2px solid var(--neo-line);
+  box-shadow: 6px 6px 0 var(--neo-line);
+}
+.value-card:hover, .project-card:hover, .expertise-card:hover,
+.collab-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--neo-line);
+}
+.hero-visual, .contact-form-panel, .expect-panel, .no-go-panel {
+  border: 3px solid var(--neo-line);
+  box-shadow: 10px 10px 0 var(--neo-line);
+}
+.project-toolbar, .related-services-grid a {
+  border: 2px solid var(--neo-line);
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+
+/* Boutons : jaune pop, bordure noire, ombre dure qui s'écrase au survol. */
+.neo-button {
+  border: 2px solid #111111;
+  background: var(--neo-pop);
+  color: #111111;
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+.neo-button:hover {
+  transform: translate(3px, 3px);
+  background: var(--neo-pop);
+  box-shadow: 1px 1px 0 var(--neo-line);
+}
+.neo-button.dark {
+  background: #111111;
+  color: #f7f3e8;
+  box-shadow: 4px 4px 0 var(--neo-pop);
+}
+.neo-button.dark:hover { background: var(--neo-forest); }
+.neo-button.light { background: var(--paper); color: var(--ink); }
+
+.theme-toggle, .mobile-toggle, .header-github {
+  border: 2px solid var(--neo-line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+.theme-toggle:hover, .mobile-toggle:hover, .header-github:hover {
+  transform: translate(-2px, -2px);
+  background: var(--neo-pop);
+  color: #111111;
+  box-shadow: 5px 5px 0 var(--neo-line);
+}
+
+/* Header et navigation. */
+.site-header { border-bottom: 3px solid var(--neo-line); backdrop-filter: none; }
+.nav-link:hover, .mobile-nav a:hover {
+  border-color: var(--neo-line);
+  background: var(--neo-pop);
+  color: #111111;
+}
+.mobile-nav { border-top: 3px solid var(--neo-line); }
+.header-progress span { background: var(--neo-pop); }
+
+/* Hero : titre surligné jaune, sticker, ticker franc. */
+.eyebrow {
+  border: 2px solid var(--neo-line);
+  background: var(--neo-pop);
+  color: #111111;
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+.hero-title span {
+  border: 3px solid #111111;
+  background: var(--neo-pop);
+  color: #111111;
+  box-shadow: 7px 7px 0 var(--neo-line);
+  transform: rotate(-2deg);
+}
+.visual-mark { border: 2px solid var(--neo-pop); box-shadow: 8px 8px 0 var(--neo-pop); }
+.visual-sticker {
+  border: 2px solid #111111;
+  background: var(--neo-pop);
+  color: #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+.ticker { border-block: 3px solid var(--neo-line); background: var(--neo-pop); color: #111111; }
+.section-index { color: var(--neo-forest); }
+:root[data-theme="dark"] .section-index { color: var(--neo-pop); }
+
+/* Badges et numéros. */
+.value-number, .collab-index, .expertise-number, .service-section-number,
+.faq-toggle, .form-section legend span, .contact-point-number, .expect-check {
+  border: 2px solid var(--neo-line);
+  background: var(--neo-pop);
+  color: #111111;
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+.featured-label, .pricing-featured-label {
+  border: 2px solid #111111;
+  background: var(--neo-forest);
+  color: #ffffff;
+}
+.status-label { border: 2px solid #111111; background: #f7f3e8; color: #111111; }
+.project-banner { border-bottom: 2px solid #111111; background: var(--neo-pop); color: #111111; }
+.tech-list li { border: 1.5px solid var(--neo-line); }
+
+/* Filtres et formulaire : franc, lisible, tactile. */
+.filter-button { border: 2px solid var(--neo-line); }
+.filter-button:hover { box-shadow: 3px 3px 0 var(--neo-line); transform: translate(-1px, -1px); }
+.filter-button[aria-pressed="true"] { background: var(--neo-pop); color: #111111; box-shadow: 3px 3px 0 var(--neo-line); }
+.form-service-option, .form-choice {
+  border: 2px solid var(--neo-line);
+  background: var(--form-surface);
+}
+.form-service-option:hover { box-shadow: 3px 3px 0 var(--neo-line); transform: translate(-1px, -1px); }
+.form-service-option.selected, .form-choice:has(input:checked) {
+  background: var(--neo-pop);
+  color: #111111;
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+.form-field input:not([type="checkbox"]):not([type="radio"]),
+.form-field select, .form-field textarea {
+  border: 2px solid var(--neo-line);
+  background: var(--form-surface);
+}
+.copy-button { border: 2px solid #111111; background: var(--neo-pop); color: #111111; }
+.contact-section { background: var(--neo-pop); color: #111111; }
+.contact-section h2, .contact-section .section-index { color: #111111; }
+:root[data-theme="dark"] .contact-section { background: var(--neo-pop); color: #111111; }
+:root[data-theme="dark"] .contact-section h2,
+:root[data-theme="dark"] .contact-section .section-index { color: #111111; }
+:root[data-theme="dark"] .contact-form-panel { background: var(--paper); color: var(--ink); }
+
+/* Footer noir franc, accents jaune. */
+.site-footer { border-top: 3px solid var(--neo-line); background: #111111; color: #f7f3e8; }
+.site-footer h3, .footer-links a:hover, .footer-bottom a { color: var(--neo-pop); }
+
+@media (max-width: 560px) {
+  .hero-visual, .contact-form-panel, .expect-panel, .no-go-panel {
+    box-shadow: 6px 6px 0 var(--neo-line);
+  }
+  .value-card, .project-card, .expertise-card, .faq-item, .collab-card,
+  .pricing-card, .pricing-care-card, .pricing-terms-card, .information-card {
+    box-shadow: 4px 4px 0 var(--neo-line);
+  }
+}
