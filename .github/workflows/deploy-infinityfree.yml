@@ -1,0 +1,85 @@
+name: Publish legacy-domain redirect (InfinityFree)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "deploy/infinityfree.htaccess"
+      - ".github/workflows/deploy-infinityfree.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "deploy/infinityfree.htaccess"
+      - ".github/workflows/deploy-infinityfree.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carbone-infinityfree-legacy-redirect
+  cancel-in-progress: false
+
+jobs:
+  publish-redirect:
+    name: Validate and publish the legacy .htaccess
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate redirect rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s deploy/infinityfree.htaccess
+          grep -Fq 'carbone\.page\.gd' deploy/infinityfree.htaccess
+          grep -Fq 'https://carbone-tech.online%{REQUEST_URI}' deploy/infinityfree.htaccess
+
+      - name: Validate existing InfinityFree secrets
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          set -euo pipefail
+          missing=()
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_SERVER_DIR; do
+            if [[ -z "${!name}" ]]; then
+              missing+=("$name")
+            fi
+          done
+
+          if (( ${#missing[@]} > 0 )); then
+            echo "::error::Missing existing GitHub Actions secrets: ${missing[*]}"
+            exit 1
+          fi
+
+          remote_dir="${FTP_SERVER_DIR%/}"
+          if [[ -z "$remote_dir" || "$remote_dir" == /* || "$remote_dir" == *".."* ]]; then
+            echo "::error::FTP_SERVER_DIR must be a non-empty relative FTP directory ending with a slash."
+            exit 1
+          fi
+
+      - name: Upload only .htaccess to InfinityFree
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          set -euo pipefail
+          remote_dir="${FTP_SERVER_DIR%/}"
+          curl --fail --silent --show-error \
+            --ftp-create-dirs \
+            --user "$FTP_USERNAME:$FTP_PASSWORD" \
+            --upload-file deploy/infinityfree.htaccess \
+            "ftp://$FTP_SERVER/$remote_dir/.htaccess"
