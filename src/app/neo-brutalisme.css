@@ -223,10 +223,10 @@
   transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
 }
 .mineral-hero__button {
-  border: 3px solid #f7f3e8;
+  border: 3px solid #111111;
   background: var(--neo-pop);
   color: var(--neo-pop-ink);
-  box-shadow: 6px 6px 0 #f7f3e8;
+  box-shadow: 6px 6px 0 #111111;
 }
 .mineral-hero__text-link {
   border: 3px solid #111111;
@@ -237,7 +237,7 @@
 .mineral-hero__button:hover, .mineral-hero__text-link:hover {
   transform: translate(3px, 3px);
 }
-.mineral-hero__button:hover { background: #3d6a4a; color: var(--neo-pop-ink); box-shadow: 2px 2px 0 #f7f3e8; }
+.mineral-hero__button:hover { background: #3d6a4a; color: var(--neo-pop-ink); box-shadow: 2px 2px 0 #111111; }
 .mineral-hero__text-link:hover { background: #ffffff; color: #111111; box-shadow: 2px 2px 0 var(--neo-pop); }
 .mineral-hero__button:active, .mineral-hero__text-link:active {
   transform: translate(6px, 6px);
@@ -252,4 +252,279 @@
   .pricing-card, .pricing-care-card, .pricing-terms-card, .information-card {
     box-shadow: 4px 4px 0 var(--neo-line);
   }
+}
+
+/* --- Mode sombre cohérent ---------------------------------------------
+   Les anciens correctifs dark de globals.css/seo.css/pricing.css ne
+   visent que [data-theme="dark"] et écrasent cette couche avec du texte
+   et des bordures noirs (invisibles sur fond sombre, texte noir sur
+   noir pour .neo-button.dark, crème sur crème pour le lien hero).
+   Ici on rétablit le néo-brutalisme en sombre, pour la bascule
+   manuelle ET le mode sombre système. */
+:root[data-theme="dark"] .neo-button, :root[data-theme="dark"] .neo-button:hover, :root[data-theme="dark"] .nav-link:hover,
+:root[data-theme="dark"] .mobile-nav a:hover, :root[data-theme="dark"] .theme-toggle:hover, :root[data-theme="dark"] .header-github:hover,
+:root[data-theme="dark"] .hero-title span, :root[data-theme="dark"] .value-number, :root[data-theme="dark"] .collab-index,
+:root[data-theme="dark"] .expertise-number, :root[data-theme="dark"] .service-section-number, :root[data-theme="dark"] .faq-toggle,
+:root[data-theme="dark"] .form-section legend span, :root[data-theme="dark"] .contact-point-number, :root[data-theme="dark"] .expect-check,
+:root[data-theme="dark"] .project-banner, :root[data-theme="dark"] .eyebrow, :root[data-theme="dark"] .pricing-number,
+:root[data-theme="dark"] .form-service-option.selected, :root[data-theme="dark"] .form-choice:has(input:checked),
+:root[data-theme="dark"] .related-services-grid a:hover {
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+}
+:root[data-theme="dark"] .neo-button {
+  border: 2px solid var(--neo-line);
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+:root[data-theme="dark"] .neo-button:hover { box-shadow: 1px 1px 0 var(--neo-line); }
+:root[data-theme="dark"] .neo-button.dark {
+  background: var(--neo-pop-ink);
+  color: #111111;
+  border-color: var(--neo-pop-ink);
+  box-shadow: 4px 4px 0 var(--neo-pop);
+}
+:root[data-theme="dark"] .neo-button.dark:hover { background: var(--neo-pop-bright); color: #111111; }
+:root[data-theme="dark"] .neo-button.light {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--neo-line);
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+:root[data-theme="dark"] .mobile-toggle, :root[data-theme="dark"] .theme-toggle, :root[data-theme="dark"] .header-github {
+  border: 2px solid var(--neo-line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+:root[data-theme="dark"] .theme-toggle:hover, :root[data-theme="dark"] .header-github:hover {
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 5px 5px 0 var(--neo-line);
+}
+:root[data-theme="dark"] .hero-title span {
+  border: 3px solid var(--neo-line);
+  box-shadow: 7px 7px 0 var(--neo-line);
+}
+:root[data-theme="dark"] .value-number, :root[data-theme="dark"] .collab-index, :root[data-theme="dark"] .expertise-number,
+:root[data-theme="dark"] .service-section-number, :root[data-theme="dark"] .faq-toggle, :root[data-theme="dark"] .form-section legend span,
+:root[data-theme="dark"] .contact-point-number, :root[data-theme="dark"] .expect-check, :root[data-theme="dark"] .eyebrow {
+  border: 2px solid var(--neo-line);
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+:root[data-theme="dark"] .project-banner { border-bottom: 2px solid var(--neo-line); }
+:root[data-theme="dark"] .section-index { color: var(--neo-pop-bright); }
+:root[data-theme="dark"] .brand-logo { filter: brightness(0) invert(1); }
+:root[data-theme="dark"] .visual-sticker {
+  border: 2px solid var(--neo-line);
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+/* Hero : boutons lisibles sur fond sombre, vert Carbone (pas de lime). */
+:root[data-theme="dark"] .mineral-hero__title em { color: var(--neo-pop-bright); }
+:root[data-theme="dark"] .mineral-hero__button {
+  border: 3px solid var(--neo-pop-ink);
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 6px 6px 0 var(--neo-pop-ink);
+}
+:root[data-theme="dark"] .mineral-hero__button:hover {
+  background: #3d6a4a;
+  color: var(--neo-pop-ink);
+  box-shadow: 2px 2px 0 var(--neo-pop-ink);
+}
+:root[data-theme="dark"] .mineral-hero__text-link {
+  border: 3px solid #111111;
+  background: var(--neo-pop-ink);
+  color: #111111;
+  box-shadow: 6px 6px 0 var(--neo-pop);
+}
+:root[data-theme="dark"] .mineral-hero__text-link:hover {
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 2px 2px 0 var(--neo-pop);
+}
+/* Formulaire : bordures franches, surfaces sombres, texte lisible. */
+:root[data-theme="dark"] .form-service-option, :root[data-theme="dark"] .form-choice {
+  border: 2px solid var(--neo-line);
+  background: var(--form-surface);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .form-service-option.selected, :root[data-theme="dark"] .form-choice:has(input:checked) {
+  border-color: var(--neo-line);
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+:root[data-theme="dark"] .form-service-option.selected small { color: var(--neo-pop-ink); }
+:root[data-theme="dark"] .form-field input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] .form-field select, :root[data-theme="dark"] .form-field textarea {
+  border: 2px solid var(--neo-line);
+  background: var(--form-surface);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .form-field input::placeholder, :root[data-theme="dark"] .form-field textarea::placeholder {
+  color: var(--form-placeholder);
+}
+:root[data-theme="dark"] .form-required { color: #ff938b; }
+:root[data-theme="dark"] .form-feedback.success { background: var(--form-success-bg); color: var(--form-success-fg); }
+:root[data-theme="dark"] .form-feedback.error { background: var(--form-error-bg); color: var(--form-error-fg); }
+:root[data-theme="dark"] .contact-section, :root[data-theme="dark"] .contact-section h2, :root[data-theme="dark"] .contact-section .section-index,
+:root[data-theme="dark"] .contact-section .contact-lede, :root[data-theme="dark"] .contact-section .contact-point p {
+  color: var(--neo-pop-ink);
+}
+:root[data-theme="dark"] .contact-form-panel { background: var(--paper); color: var(--ink); }
+/* Panneaux CTA pricing/services : vert franc, texte crème. */
+:root[data-theme="dark"] .pricing-cta-panel {
+  border: 3px solid var(--neo-line);
+  background: var(--neo-pop);
+  box-shadow: 9px 9px 0 var(--neo-line);
+  color: var(--neo-pop-ink);
+}
+:root[data-theme="dark"] .pricing-cta-panel h2, :root[data-theme="dark"] .pricing-cta-panel p { color: var(--neo-pop-ink); }
+:root[data-theme="dark"] .pricing-cta-panel .section-index { color: var(--neo-pop-bright); }
+:root[data-theme="dark"] .service-cta-panel {
+  border: 2px solid var(--neo-line);
+  background: var(--paper-dark);
+  box-shadow: 6px 6px 0 var(--neo-line);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .service-cta-panel h2, :root[data-theme="dark"] .service-cta-panel p { color: var(--ink); }
+:root[data-theme="dark"] .service-cta-panel .section-index { color: var(--neo-pop-bright); }
+
+@media (prefers-color-scheme: dark) {
+
+/* --- Mode sombre cohérent ---------------------------------------------
+   Les anciens correctifs dark de globals.css/seo.css/pricing.css ne
+   visent que [data-theme="dark"] et écrasent cette couche avec du texte
+   et des bordures noirs (invisibles sur fond sombre, texte noir sur
+   noir pour .neo-button.dark, crème sur crème pour le lien hero).
+   Ici on rétablit le néo-brutalisme en sombre, pour la bascule
+   manuelle ET le mode sombre système. */
+:root:not([data-theme]) .neo-button, :root:not([data-theme]) .neo-button:hover, :root:not([data-theme]) .nav-link:hover,
+:root:not([data-theme]) .mobile-nav a:hover, :root:not([data-theme]) .theme-toggle:hover, :root:not([data-theme]) .header-github:hover,
+:root:not([data-theme]) .hero-title span, :root:not([data-theme]) .value-number, :root:not([data-theme]) .collab-index,
+:root:not([data-theme]) .expertise-number, :root:not([data-theme]) .service-section-number, :root:not([data-theme]) .faq-toggle,
+:root:not([data-theme]) .form-section legend span, :root:not([data-theme]) .contact-point-number, :root:not([data-theme]) .expect-check,
+:root:not([data-theme]) .project-banner, :root:not([data-theme]) .eyebrow, :root:not([data-theme]) .pricing-number,
+:root:not([data-theme]) .form-service-option.selected, :root:not([data-theme]) .form-choice:has(input:checked),
+:root:not([data-theme]) .related-services-grid a:hover {
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+}
+:root:not([data-theme]) .neo-button {
+  border: 2px solid var(--neo-line);
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+:root:not([data-theme]) .neo-button:hover { box-shadow: 1px 1px 0 var(--neo-line); }
+:root:not([data-theme]) .neo-button.dark {
+  background: var(--neo-pop-ink);
+  color: #111111;
+  border-color: var(--neo-pop-ink);
+  box-shadow: 4px 4px 0 var(--neo-pop);
+}
+:root:not([data-theme]) .neo-button.dark:hover { background: var(--neo-pop-bright); color: #111111; }
+:root:not([data-theme]) .neo-button.light {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--neo-line);
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+:root:not([data-theme]) .mobile-toggle, :root:not([data-theme]) .theme-toggle, :root:not([data-theme]) .header-github {
+  border: 2px solid var(--neo-line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+:root:not([data-theme]) .theme-toggle:hover, :root:not([data-theme]) .header-github:hover {
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 5px 5px 0 var(--neo-line);
+}
+:root:not([data-theme]) .hero-title span {
+  border: 3px solid var(--neo-line);
+  box-shadow: 7px 7px 0 var(--neo-line);
+}
+:root:not([data-theme]) .value-number, :root:not([data-theme]) .collab-index, :root:not([data-theme]) .expertise-number,
+:root:not([data-theme]) .service-section-number, :root:not([data-theme]) .faq-toggle, :root:not([data-theme]) .form-section legend span,
+:root:not([data-theme]) .contact-point-number, :root:not([data-theme]) .expect-check, :root:not([data-theme]) .eyebrow {
+  border: 2px solid var(--neo-line);
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+:root:not([data-theme]) .project-banner { border-bottom: 2px solid var(--neo-line); }
+:root:not([data-theme]) .section-index { color: var(--neo-pop-bright); }
+:root:not([data-theme]) .brand-logo { filter: brightness(0) invert(1); }
+:root:not([data-theme]) .visual-sticker {
+  border: 2px solid var(--neo-line);
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 4px 4px 0 var(--neo-line);
+}
+/* Hero : boutons lisibles sur fond sombre, vert Carbone (pas de lime). */
+:root:not([data-theme]) .mineral-hero__title em { color: var(--neo-pop-bright); }
+:root:not([data-theme]) .mineral-hero__button {
+  border: 3px solid var(--neo-pop-ink);
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 6px 6px 0 var(--neo-pop-ink);
+}
+:root:not([data-theme]) .mineral-hero__button:hover {
+  background: #3d6a4a;
+  color: var(--neo-pop-ink);
+  box-shadow: 2px 2px 0 var(--neo-pop-ink);
+}
+:root:not([data-theme]) .mineral-hero__text-link {
+  border: 3px solid #111111;
+  background: var(--neo-pop-ink);
+  color: #111111;
+  box-shadow: 6px 6px 0 var(--neo-pop);
+}
+:root:not([data-theme]) .mineral-hero__text-link:hover {
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 2px 2px 0 var(--neo-pop);
+}
+/* Formulaire : bordures franches, surfaces sombres, texte lisible. */
+:root:not([data-theme]) .form-service-option, :root:not([data-theme]) .form-choice {
+  border: 2px solid var(--neo-line);
+  background: var(--form-surface);
+  color: var(--ink);
+}
+:root:not([data-theme]) .form-service-option.selected, :root:not([data-theme]) .form-choice:has(input:checked) {
+  border-color: var(--neo-line);
+  box-shadow: 3px 3px 0 var(--neo-line);
+}
+:root:not([data-theme]) .form-service-option.selected small { color: var(--neo-pop-ink); }
+:root:not([data-theme]) .form-field input:not([type="checkbox"]):not([type="radio"]),
+:root:not([data-theme]) .form-field select, :root:not([data-theme]) .form-field textarea {
+  border: 2px solid var(--neo-line);
+  background: var(--form-surface);
+  color: var(--ink);
+}
+:root:not([data-theme]) .form-field input::placeholder, :root:not([data-theme]) .form-field textarea::placeholder {
+  color: var(--form-placeholder);
+}
+:root:not([data-theme]) .form-required { color: #ff938b; }
+:root:not([data-theme]) .form-feedback.success { background: var(--form-success-bg); color: var(--form-success-fg); }
+:root:not([data-theme]) .form-feedback.error { background: var(--form-error-bg); color: var(--form-error-fg); }
+:root:not([data-theme]) .contact-section, :root:not([data-theme]) .contact-section h2, :root:not([data-theme]) .contact-section .section-index,
+:root:not([data-theme]) .contact-section .contact-lede, :root:not([data-theme]) .contact-section .contact-point p {
+  color: var(--neo-pop-ink);
+}
+:root:not([data-theme]) .contact-form-panel { background: var(--paper); color: var(--ink); }
+/* Panneaux CTA pricing/services : vert franc, texte crème. */
+:root:not([data-theme]) .pricing-cta-panel {
+  border: 3px solid var(--neo-line);
+  background: var(--neo-pop);
+  box-shadow: 9px 9px 0 var(--neo-line);
+  color: var(--neo-pop-ink);
+}
+:root:not([data-theme]) .pricing-cta-panel h2, :root:not([data-theme]) .pricing-cta-panel p { color: var(--neo-pop-ink); }
+:root:not([data-theme]) .pricing-cta-panel .section-index { color: var(--neo-pop-bright); }
+:root:not([data-theme]) .service-cta-panel {
+  border: 2px solid var(--neo-line);
+  background: var(--paper-dark);
+  box-shadow: 6px 6px 0 var(--neo-line);
+  color: var(--ink);
+}
+:root:not([data-theme]) .service-cta-panel h2, :root:not([data-theme]) .service-cta-panel p { color: var(--ink); }
+:root:not([data-theme]) .service-cta-panel .section-index { color: var(--neo-pop-bright); }
 }
