@@ -1,0 +1,5 @@
+# Redirect the legacy InfinityFree hostname to the canonical CARBONE domain.
+# Keep this file at the document root configured by the existing FTP_SERVER_DIR secret.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?carbone\.page\.gd$ [NC]
+RewriteRule ^ https://carbone-tech.online%{REQUEST_URI} [R=301,L,NE]

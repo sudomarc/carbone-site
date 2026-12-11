@@ -1,0 +1,598 @@
+/* CARBONE motion system — cinematic transitions, depth and custom cursor. */
+
+:root {
+  --motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --motion-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Native cross-document transitions: supported browsers animate navigation;
+   browsers without the API keep their normal navigation behavior. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 900ms;
+  animation-timing-function: var(--motion-cinematic);
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  animation: carbon-page-exit 420ms cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: carbon-page-enter 900ms var(--motion-cinematic) both;
+}
+
+@keyframes carbon-page-exit {
+  to {
+    opacity: 0;
+    filter: blur(12px);
+    transform: scale(0.975) translate3d(-1.2%, 0, 0);
+  }
+}
+
+@keyframes carbon-page-enter {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+    clip-path: inset(0 0 0 12%);
+    transform: scale(1.025) translate3d(1.5%, 0, 0);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0);
+    clip-path: inset(0);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+/* Scroll reveals with a soft focus-to-crisp finish. */
+html.motion-system-ready [data-motion-reveal] {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate3d(0, 42px, 0) scale(0.965);
+  transition:
+    opacity 900ms var(--motion-cinematic),
+    filter 1000ms var(--motion-cinematic),
+    transform 1050ms var(--motion-cinematic);
+  transition-delay: var(--motion-delay, 0ms);
+}
+
+html.motion-system-ready [data-motion-reveal].motion-visible {
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* The section headings and card groups follow the section with a short rhythm. */
+html.motion-system-ready main section.motion-visible .section-heading,
+html.motion-system-ready main section.motion-visible .mineral-hero__copy {
+  animation: carbon-heading-arrive 1050ms var(--motion-cinematic) both;
+}
+
+html.motion-system-ready main section.motion-visible .values-grid > *,
+html.motion-system-ready main section.motion-visible .expertise-grid > *,
+html.motion-system-ready main section.motion-visible .collaboration-grid > *,
+html.motion-system-ready main section.motion-visible .faq-list > *,
+html.motion-system-ready main section.motion-visible .information-card-grid > * {
+  animation: carbon-card-arrive 950ms var(--motion-cinematic) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+html.motion-system-ready .site-header {
+  animation: carbon-header-enter 850ms var(--motion-cinematic) both;
+}
+
+html.motion-system-ready .mineral-hero.motion-visible .mineral-hero__title > span {
+  animation: carbon-copy-enter 950ms var(--motion-cinematic) 110ms both;
+}
+
+html.motion-system-ready .mineral-hero.motion-visible .mineral-hero__title > em {
+  animation: carbon-word-reframe 1050ms var(--motion-cinematic) 220ms both;
+}
+
+html.motion-system-ready .mineral-hero.motion-visible .mineral-hero__actions {
+  animation: carbon-heading-arrive 950ms var(--motion-cinematic) 360ms both;
+}
+
+html.motion-system-ready .mineral-hero.motion-visible .mineral-hero__visual-stage {
+  animation: carbon-stage-reveal 1450ms var(--motion-cinematic) 180ms both;
+}
+
+.site-cursor {
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--accent-text);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 0 0 5px rgb(102 123 96 / 7%),
+    0 0 32px color-mix(in srgb, var(--accent-text) 18%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-100px, -100px, 0);
+  transition:
+    transform 95ms linear,
+    width 260ms var(--motion-cinematic),
+    height 260ms var(--motion-cinematic),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 260ms ease,
+    opacity 160ms ease;
+}
+
+.site-cursor::before {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid color-mix(in srgb, var(--accent-text) 28%, transparent);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity 300ms ease,
+    transform 500ms var(--motion-cinematic);
+}
+
+.site-cursor::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-text);
+  content: "";
+  transform: translate(-50%, -50%);
+  transition:
+    width 220ms var(--motion-cinematic),
+    height 220ms var(--motion-cinematic),
+    background-color 180ms ease;
+}
+
+.site-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.site-cursor[data-state="interactive"] {
+  width: 54px;
+  height: 54px;
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--accent-text) 15%, transparent);
+  box-shadow:
+    0 0 0 7px color-mix(in srgb, var(--accent-text) 8%, transparent),
+    0 0 34px color-mix(in srgb, var(--accent-text) 22%, transparent);
+}
+
+.site-cursor[data-state="interactive"]::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: carbon-cursor-orbit 5.5s linear infinite;
+}
+
+.site-cursor[data-state="interactive"]::after {
+  width: 7px;
+  height: 7px;
+  background: var(--ink);
+}
+
+.site-cursor[data-state="text"] {
+  opacity: 0;
+}
+
+.site-cursor[data-pressed="true"] {
+  width: 25px;
+  height: 25px;
+  background: color-mix(in srgb, var(--accent-text) 24%, transparent);
+}
+
+@keyframes carbon-header-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes carbon-copy-enter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 38px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes carbon-heading-arrive {
+  from {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes carbon-word-reframe {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    clip-path: inset(0 0 0 35%);
+    transform: translate3d(0, 28px, 0) skewY(3deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    clip-path: inset(0);
+    transform: translate3d(0, 0, 0) skewY(0);
+  }
+}
+
+@keyframes carbon-stage-reveal {
+  from {
+    opacity: 0;
+    filter: blur(16px) saturate(0.65);
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: scale(1);
+  }
+}
+
+@keyframes carbon-card-arrive {
+  from {
+    opacity: 0.5;
+    filter: blur(5px);
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes carbon-cursor-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active body,
+  html.custom-cursor-active body * {
+    cursor: none !important;
+  }
+
+  html.custom-cursor-active input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),
+  html.custom-cursor-active textarea,
+  html.custom-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  .brand-logo {
+    transition: transform 500ms var(--motion-cinematic);
+  }
+
+  .brand:hover .brand-logo {
+    transform: translate3d(0, -3px, 0) rotate(-3deg) scale(1.04);
+  }
+
+  .nav-link {
+    transition:
+      transform 420ms var(--motion-cinematic),
+      background-color 260ms ease,
+      border-color 260ms ease,
+      letter-spacing 420ms var(--motion-cinematic);
+  }
+
+  .nav-link:hover {
+    transform: translate3d(0, -3px, 0);
+    letter-spacing: 0.08em;
+  }
+
+  .neo-button > span,
+  .mineral-hero__button > span,
+  .information-card-link > span,
+  .expertise-link > span,
+  .footer-email > span {
+    display: inline-block;
+    transition: transform 380ms var(--motion-cinematic);
+  }
+
+  .neo-button:hover > span,
+  .mineral-hero__button:hover > span,
+  .information-card-link:hover > span,
+  .expertise-card:hover .expertise-link > span,
+  .footer-email:hover > span {
+    transform: translate3d(5px, -3px, 0) scale(1.1);
+  }
+
+  .neo-button.is-magnetic:hover {
+    transform: translate3d(
+      calc(3px + var(--magnet-x, 0px)),
+      calc(3px + var(--magnet-y, 0px)),
+      0
+    );
+  }
+
+  .information-card-link.is-magnetic:hover {
+    transform: translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0);
+  }
+
+  .mineral-hero__button.is-magnetic:hover,
+  .mineral-hero__text-link.is-magnetic:hover {
+    transform: translate3d(var(--magnet-x, 0px), calc(-2px + var(--magnet-y, 0px)), 0);
+  }
+
+  .neo-button,
+  .mineral-hero__button,
+  .mineral-hero__text-link,
+  .information-card-link {
+    transition:
+      transform 520ms var(--motion-cinematic),
+      box-shadow 520ms var(--motion-cinematic),
+      color 280ms ease,
+      background-color 280ms ease,
+      border-color 280ms ease;
+  }
+
+  .theme-toggle {
+    transition:
+      transform 420ms var(--motion-cinematic),
+      background-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+
+  .theme-toggle:hover {
+    transform: translate3d(-2px, -3px, 0) rotate(-8deg) scale(1.06);
+  }
+
+  .project-card--distinct,
+  .value-card,
+  .expertise-card,
+  .collab-card,
+  .information-card {
+    transform-style: preserve-3d;
+    transition:
+      transform 620ms var(--motion-cinematic),
+      box-shadow 620ms var(--motion-cinematic),
+      border-color 360ms ease,
+      background-color 360ms ease,
+      background-position 620ms var(--motion-cinematic);
+    background-image: radial-gradient(
+      circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 50%),
+      color-mix(in srgb, var(--accent-text) 10%, transparent),
+      transparent 48%
+    );
+  }
+
+  .project-card--distinct:hover {
+    transform: perspective(1100px)
+      rotateX(var(--card-rotate-x, 0deg))
+      rotateY(var(--card-rotate-y, 0deg))
+      translate3d(0, -8px, 0);
+    box-shadow: 0 30px 80px rgb(17 25 19 / 18%);
+  }
+
+  html.motion-system-ready [data-motion-reveal].motion-visible:is(
+    .value-card,
+    .expertise-card,
+    .collab-card,
+    .information-card
+  ):hover {
+    transform: perspective(1100px)
+      rotateX(var(--card-rotate-x, 0deg))
+      rotateY(var(--card-rotate-y, 0deg))
+      translate3d(0, -8px, 0);
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .project-art {
+    transition: transform 850ms var(--motion-cinematic);
+  }
+
+  .project-card:hover .project-art {
+    transform: scale(1.055);
+  }
+
+  .project-art-orbit {
+    transition: opacity 500ms ease, transform 1200ms var(--motion-cinematic);
+  }
+
+  .project-card:hover .project-art-orbit {
+    opacity: 1;
+    transform: rotate(0deg) scale(0.72);
+  }
+
+  .project-art-mark {
+    transition:
+      transform 700ms var(--motion-cinematic),
+      box-shadow 700ms var(--motion-cinematic);
+  }
+
+  .project-card:hover .project-art-mark {
+    transform: rotate(0deg) scale(1.08);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 32%);
+  }
+
+  .faq-item summary {
+    transition:
+      padding 420ms var(--motion-cinematic),
+      background-color 300ms ease;
+  }
+
+  .faq-item summary:hover {
+    padding-inline-start: 12px;
+    background: color-mix(in srgb, var(--accent-text) 7%, transparent);
+  }
+
+  .faq-toggle {
+    transition: transform 550ms var(--motion-cinematic);
+  }
+
+  .faq-item[open] .faq-toggle {
+    transform: rotate(135deg) scale(1.12);
+  }
+
+  .information-section-index,
+  .value-number,
+  .expertise-number,
+  .collab-index {
+    transition:
+      transform 500ms var(--motion-cinematic),
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+
+  .information-section:hover .information-section-index,
+  .value-card:hover .value-number,
+  .expertise-card:hover .expertise-number,
+  .collab-card:hover .collab-index {
+    transform: rotate(-10deg) scale(1.12);
+  }
+
+  .footer-links a {
+    display: inline-block;
+    transition:
+      color 280ms ease,
+      transform 380ms var(--motion-cinematic);
+  }
+
+  .footer-links a:hover {
+    transform: translate3d(5px, 0, 0);
+  }
+
+  main input,
+  main textarea,
+  main select {
+    transition:
+      border-color 320ms ease,
+      box-shadow 420ms var(--motion-cinematic),
+      background-color 320ms ease;
+  }
+
+  main input:focus,
+  main textarea:focus,
+  main select:focus {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-text) 17%, transparent);
+  }
+
+  .mineral-hero__visual-stage {
+    transition:
+      background-position 500ms ease,
+      filter 700ms var(--motion-cinematic);
+  }
+
+  .mineral-hero::before {
+    animation: carbon-grid-drift 36s linear infinite;
+  }
+
+  .mineral-hero::after {
+    animation: carbon-orbit-frame 50s linear infinite;
+  }
+}
+
+@keyframes carbon-grid-drift {
+  to { background-position: 88px 88px; }
+}
+
+@keyframes carbon-orbit-frame {
+  from { transform: rotate(45deg) scale(1); }
+  to { transform: rotate(405deg) scale(1.02); }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .site-cursor {
+    display: none;
+  }
+
+  .project-card--distinct,
+  .value-card,
+  .expertise-card,
+  .collab-card,
+  .information-card {
+    background-image: none;
+  }
+}
+
+@media (max-width: 760px) {
+  html.motion-system-ready [data-motion-reveal] {
+    transform: translate3d(0, 24px, 0) scale(0.98);
+    filter: blur(6px);
+    transition-duration: 760ms;
+  }
+
+  html.motion-system-ready [data-motion-reveal].motion-visible {
+    transform: none;
+    filter: none;
+  }
+
+  html.motion-system-ready .values-grid > *,
+  html.motion-system-ready .expertise-grid > *,
+  html.motion-system-ready .collaboration-grid > *,
+  html.motion-system-ready .faq-list > *,
+  html.motion-system-ready .information-card-grid > * {
+    animation-duration: 760ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  html.motion-system-ready [data-motion-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html.motion-system-ready main section .section-heading,
+  html.motion-system-ready main section .mineral-hero__copy,
+  html.motion-system-ready .values-grid > *,
+  html.motion-system-ready .expertise-grid > *,
+  html.motion-system-ready .collaboration-grid > *,
+  html.motion-system-ready .faq-list > *,
+  html.motion-system-ready .information-card-grid > * {
+    animation: none !important;
+  }
+
+  .site-cursor {
+    display: none !important;
+  }
+
+  .mineral-stone__image {
+    transform: none !important;
+    animation: none !important;
+  }
+}

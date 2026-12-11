@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, height=630">
+  <title>CARBONE — Studio technologique indépendant</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+    body {
+      width: 1200px; height: 630px; font-family: 'Inter', system-ui, sans-serif;
+      background: #f4f1e8; color: #111; display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: center; padding: 86px;
+      position: relative; overflow: hidden;
+    }
+    .brand { display: flex; align-items: center; z-index: 1; }
+    .brand img { display: block; width: 190px; height: auto; }
+    .brand-watermark {
+      position: absolute; z-index: 0; right: 44px; top: 92px;
+      width: 420px; height: 270px; object-fit: contain; opacity: .12;
+    }
+    h1 { z-index: 1; margin-top: 56px; max-width: 770px; font: 700 78px/.98 'Space Grotesk', sans-serif; letter-spacing: -5px; }
+    h1 span { background: #c7f36b; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 9px; }
+    p { z-index: 1; margin-top: 28px; max-width: 700px; font-size: 23px; line-height: 1.4; }
+    .tags { z-index: 1; display: flex; gap: 12px; margin-top: 36px; }
+    .tag { border: 2px solid #111; padding: 10px 16px; background: #fff; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 #111; }
+    .tag.accent { background: #c7f36b; }
+    .url { position: absolute; z-index: 1; bottom: 42px; right: 54px; font-size: 16px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <img src="/carbone-logo.svg" alt="CARBONE" />
+  </div>
+  <img class="brand-watermark" src="/carbone-logo.svg" alt="" />
+  <h1>Le numérique,<br><span>en mouvement.</span></h1>
+  <p>Conception et développement de sites web, d’applications et de produits numériques.</p>
+  <div class="tags">
+    <span class="tag accent">STRATÉGIE</span>
+    <span class="tag">DESIGN UX/UI</span>
+    <span class="tag">DÉVELOPPEMENT</span>
+  </div>
+  <span class="url">carbone-tech.online</span>
+</body>
+</html>

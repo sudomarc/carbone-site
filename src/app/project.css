@@ -1,0 +1,636 @@
+/* CARBONE — project intake flow */
+.project-intake-page {
+  flex: 1;
+  padding-top: var(--header-height);
+}
+
+.project-intake-hero {
+  padding: clamp(42px, 6vw, 76px) 0 34px;
+  border-bottom: 1px solid var(--form-border);
+  background: var(--paper);
+  background-image: radial-gradient(var(--pattern-dot) 0.7px, transparent 0.7px);
+  background-size: 20px 20px;
+}
+
+.project-intake-hero-inner {
+  max-width: 1240px;
+}
+
+.project-intake-title {
+  max-width: 980px;
+  margin: 22px 0 16px;
+  font: 700 clamp(2.65rem, 7.2vw, 6.2rem)/0.98 var(--font-space-grotesk);
+  letter-spacing: -0.075em;
+  text-wrap: balance;
+}
+
+.project-intake-lede {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  line-height: 1.75;
+}
+
+.project-intake-back {
+  display: inline-flex;
+  margin-top: 22px;
+  color: var(--accent-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.project-intake-page [hidden] {
+  display: none !important;
+}
+
+.project-intake-form .contact-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-intake-form .contact-form-panel {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.project-intake-form .contact-form-heading {
+  align-items: flex-end;
+}
+
+.project-intake-form .brief-form {
+  gap: 26px;
+}
+
+.project-intake-form .form-section {
+  padding-block: 22px;
+}
+
+.project-intake-form .contact-inquiry-summary {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+
+  .project-intake-title {
+    max-width: 700px;
+    font-size: clamp(2.55rem, 11vw, 4.6rem);
+  }
+
+  .project-intake-form .contact-form-heading {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .project-intake-form .contact-form-panel {
+    padding-inline: min(5vw, 20px);
+  }
+}
+
+
+@media (max-width: 760px) {
+  .project-intake-page {
+    padding-top: var(--header-height);
+  }
+
+  .project-intake-hero {
+    padding-block: 38px 28px;
+  }
+
+  .project-intake-title {
+    max-width: 680px;
+    font-size: clamp(2.35rem, 9.5vw, 3.7rem);
+    letter-spacing: -0.065em;
+    line-height: 1;
+  }
+
+  .project-intake-lede {
+    max-width: 620px;
+    font-size: 1rem;
+  }
+
+  .project-intake-form .contact-form-panel {
+    padding: clamp(18px, 3vw, 26px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  .project-intake-form .contact-form-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-intake-hero {
+    padding-block: 30px 24px;
+  }
+
+  .project-intake-title {
+    margin-top: 18px;
+    font-size: clamp(2.15rem, 9vw, 3rem);
+    letter-spacing: -0.06em;
+  }
+
+  .project-intake-back {
+    min-height: 44px;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .project-intake-form .contact-form-panel {
+    padding: 18px 14px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .project-intake-form .contact-form-heading {
+    gap: 10px;
+    padding-bottom: 18px;
+  }
+
+  .project-intake-form .form-section {
+    padding-block: 20px;
+  }
+
+  .project-intake-form .form-footer {
+    gap: 14px;
+    padding-top: 20px;
+  }
+
+  .project-intake-form .form-submit,
+  .project-intake-form .form-field input:not([type="checkbox"]):not([type="radio"]),
+  .project-intake-form .form-field select,
+  .project-intake-form .form-field textarea {
+    min-height: 48px;
+  }
+
+  .pricing-discussion-choice {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding-inline: 16px;
+  }
+
+  .pricing-discussion-choice a {
+    width: 100%;
+    max-width: none;
+    min-height: 64px;
+    flex-basis: auto;
+    padding: 16px 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-intake-hero-inner .service-breadcrumbs {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    font-size: 0.65rem;
+  }
+
+  .project-intake-title {
+    max-width: 100%;
+    font-size: clamp(2.05rem, 9.2vw, 2.55rem);
+  }
+
+  .project-intake-lede {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .project-intake-form .contact-form-panel {
+    padding-inline: 13px;
+  }
+
+  .project-intake-form .contact-form-heading h3 {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .project-intake-form .form-section legend {
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+
+  .pricing-price-single strong {
+    font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+  }
+}
+
+@media (max-width: 359px) {
+  .project-intake-hero {
+    padding-block: 26px 20px;
+  }
+
+  .project-intake-title {
+    font-size: 2rem;
+  }
+
+  .project-intake-form .contact-form-panel {
+    padding-inline: 11px;
+  }
+
+  .project-intake-form .form-section legend {
+    font-size: 0.9rem;
+  }
+
+  .project-intake-form .form-section legend span {
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 920px) and (orientation: landscape) {
+  .project-intake-hero {
+    padding-block: 24px 20px;
+  }
+
+  .project-intake-title {
+    margin-block: 14px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-discussion-choice a {
+    transition: none;
+  }
+}
+
+
+/* Project brief — focused multi-step flow. */
+.project-intake-form .project-form-progress {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 24px;
+}
+
+.project-intake-form .project-form-progress-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.project-intake-form .project-form-progress-label {
+  color: var(--accent-text);
+  font: 800 0.62rem var(--font-mono);
+  letter-spacing: 0.07em;
+}
+
+.project-intake-form .project-form-progress-title {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.project-intake-form .project-form-progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--form-border);
+}
+
+.project-intake-form .project-form-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-text);
+  transition: width 180ms ease;
+}
+
+.project-intake-form .project-form-step-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--form-border);
+}
+
+.project-intake-form .project-form-step-navigation button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 17px;
+  border: 1px solid var(--ink);
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.project-intake-form .project-form-step-navigation button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.project-intake-form .project-form-step-navigation .project-form-step-back {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.project-intake-form .project-form-step-navigation--final {
+  justify-content: flex-start;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (max-width: 560px) {
+  .project-intake-form .project-form-progress {
+    margin-bottom: 18px;
+  }
+
+  .project-intake-form .project-form-step-navigation button {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-intake-form .project-form-progress-track span {
+    transition: none;
+  }
+}
+
+
+/* Two explicit next steps after the project packages. */
+.pricing-discussion-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-block: 20px 36px;
+}
+
+.pricing-discussion-choice a {
+  display: inline-flex;
+  width: 100%;
+  min-height: 72px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 24px;
+  border: 1px solid var(--form-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgb(41 45 40 / 8%);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.pricing-choice-link--maintenance {
+  background: var(--acid);
+  border-color: var(--accent-text);
+  color: var(--ink);
+}
+
+.pricing-choice-link--custom {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.pricing-discussion-choice a span {
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+}
+
+.pricing-choice-link--maintenance span {
+  color: var(--accent-text);
+}
+
+.pricing-choice-link--custom span {
+  color: var(--paper);
+}
+
+.pricing-discussion-choice a:hover,
+.pricing-discussion-choice a:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgb(41 45 40 / 12%);
+}
+
+.pricing-discussion-choice a:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+.project-package-need {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--form-border);
+  border-radius: 10px;
+  background: var(--form-surface);
+}
+
+.project-package-need-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.project-package-need-copy > span,
+.project-need-change-note > span {
+  color: var(--accent-text);
+  font: 800 0.62rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.project-package-need-copy strong {
+  font: 700 1.05rem/1.25 var(--font-display);
+}
+
+.project-package-need-copy small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.project-package-need button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid var(--ink);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.project-package-need button:hover {
+  background: var(--acid);
+}
+
+.project-need-step .form-section {
+  padding: clamp(20px, 3.2vw, 34px);
+  border: 1px solid var(--form-border);
+  border-radius: 10px;
+  background: var(--form-surface);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.project-need-step .form-section legend {
+  margin-bottom: 12px;
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-transform: none;
+}
+
+.project-need-step .form-section legend span {
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  font-size: 0.75rem;
+}
+
+.project-need-step .form-section-intro {
+  max-width: 680px;
+  margin-bottom: 22px;
+  font-size: 0.9rem;
+}
+
+.project-need-step .form-service-grid {
+  gap: 12px;
+}
+
+.project-need-step .form-service-option {
+  display: grid;
+  grid-template-columns: 16px 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 116px;
+  padding: 17px;
+  border-color: var(--form-border);
+  border-radius: 8px;
+  background: var(--form-surface);
+  color: var(--ink);
+}
+
+.project-need-step .form-service-option input {
+  grid-column: 1;
+  width: 17px;
+  height: 17px;
+  margin-top: 4px;
+}
+
+.project-need-step .form-service-number {
+  grid-column: 2;
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--form-border);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--accent-text);
+  font: 800 0.68rem var(--font-mono);
+}
+
+.project-need-step .form-service-copy {
+  grid-column: 3;
+  gap: 7px;
+  padding-right: 12px;
+}
+
+.project-need-step .form-service-copy strong {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.project-need-step .form-service-copy small {
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.project-need-step .form-service-option.selected {
+  border-color: var(--accent-text);
+  background: var(--form-selected);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.project-need-step .form-service-option:focus-within {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.project-need-change-note {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--form-border);
+  border-left: 5px solid var(--accent-text);
+  border-radius: 8px;
+  background: var(--form-selected);
+}
+
+.project-need-change-note strong {
+  font: 700 1rem/1.35 var(--font-display);
+}
+
+.project-need-change-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .pricing-discussion-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .pricing-discussion-choice {
+    gap: 11px;
+    padding-block: 18px 28px;
+  }
+
+  .pricing-discussion-choice a {
+    min-height: 64px;
+    padding: 16px 18px;
+  }
+
+  .project-package-need {
+    align-items: stretch;
+    padding: 15px;
+  }
+
+  .project-package-need button {
+    width: 100%;
+  }
+
+  .project-need-step .form-section {
+    padding: 18px 14px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .project-need-step .form-service-option {
+    min-height: 96px;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-discussion-choice a {
+    transition: none;
+  }
+}

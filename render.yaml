@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: carbone-site-render
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    domains:
+      - carbone-tech.online
+    envVars:
+      - key: NODE_VERSION
+        value: 26.13.1

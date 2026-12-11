@@ -1,0 +1,63 @@
+# CARBONE
+
+> CARBONE est un studio numérique indépendant qui conçoit des sites web, des applications et des plateformes métier. Le site présente ses prestations, ses réalisations accessibles en ligne et un parcours de demande de projet avec choix de formule et brief personnalisé.
+
+Site officiel : https://carbone-tech.online/
+Langue principale : français
+Profil public : https://github.com/sudomarc
+
+## Prestations
+
+- Création de sites web : landing pages, sites vitrines, institutionnels, e-commerce et parcours de réservation.
+- Applications web et mobiles : applications interactives, comptes utilisateurs, tableaux de bord et fonctionnalités métier définies selon le projet.
+- Plateformes métier et automatisation : outils de gestion, processus numériques, intégrations et synchronisation de données lorsque les services utilisés le permettent.
+- Refonte, maintenance et audit : amélioration de sites et d’applications existants, affichage responsive, performance, corrections et fondations SEO techniques.
+
+## Packages et demande de projet
+
+- [Parlons projet](https://carbone-tech.online/parlons-projet/) — parcours unique : choix d’un package, ou discussion du prix, puis brief de projet.
+- Packages : CARBONE ONE, ESSENTIAL, BUSINESS, SIGNATURE, COMMERCE et APPLICATION.
+- Maintenance facultative : CARE BASIC, CARE BUSINESS et CARE PREMIUM.
+- La grille de référence est en GNF. La conversion dans la devise du visiteur est indicative ; le devis accepté confirme la prestation, le montant et la devise.
+
+## Pages de services
+
+- [Création de sites web](https://carbone-tech.online/services/creation-sites-web/)
+- [Applications web et mobiles](https://carbone-tech.online/services/applications-web-mobiles/)
+- [Plateformes métier et automatisation](https://carbone-tech.online/services/plateformes-metier-automatisation/)
+- [Refonte, maintenance et audit](https://carbone-tech.online/services/refonte-maintenance-audit/)
+
+## Réalisations présentées
+
+- [UNIVIA](https://univia.page.gd/) — plateforme numérique de gestion scolaire.
+- [MÉLANGEUR](https://melangeuroff.onrender.com/) — produit web interactif.
+- [CrazyCook](https://sudomarc.github.io/CrazyCook/index.html) — site de restauration et parcours de commande.
+- [Nova Agency](https://sudomarc.github.io/nova-web/index.html) — site vitrine pour une agence de communication.
+
+## Contacter CARBONE
+
+Le [parcours Parlons projet](https://carbone-tech.online/parlons-projet/) recueille d’abord le package choisi ou la demande de discussion du prix, puis le contexte du projet, les fonctionnalités envisagées, le calendrier et les coordonnées nécessaires à une réponse. Le [profil GitHub public](https://github.com/sudomarc) permet de consulter les projets et informations publiés par CARBONE.
+
+Aucune adresse physique ni ligne téléphonique n’est publiée ici. Ne pas déduire ces informations.
+
+
+## Pages d’information et d’assistance
+
+- [À propos de CARBONE](https://carbone-tech.online/a-propos/)
+- [Services numériques](https://carbone-tech.online/services/)
+- [Centre d’aide](https://carbone-tech.online/centre-daide/)
+- [Questions fréquentes](https://carbone-tech.online/faq/)
+- [Contact](https://carbone-tech.online/contact/)
+- [Maintenance et support](https://carbone-tech.online/maintenance-support/)
+- [Signaler un problème](https://carbone-tech.online/signaler-un-probleme/)
+
+## Documents juridiques (versions provisoires)
+
+- [Mentions légales](https://carbone-tech.online/mentions-legales/)
+- [Politique de confidentialité](https://carbone-tech.online/politique-de-confidentialite/)
+- [Politique de cookies](https://carbone-tech.online/politique-de-cookies/)
+- [Conditions générales d’utilisation](https://carbone-tech.online/conditions-generales-d-utilisation/)
+- [Conditions générales de vente](https://carbone-tech.online/conditions-generales-de-vente/)
+- [Politique de remboursement](https://carbone-tech.online/politique-de-remboursement/)
+
+Ces pages sont publiées en version provisoire. Elles signalent les informations manquantes, notamment certaines coordonnées professionnelles, les paramètres du conteneur Google Tag Manager, les durées de conservation et les conditions à confirmer. Elles ne constituent pas une certification de conformité.
