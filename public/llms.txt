@@ -5,6 +5,9 @@
 Site officiel : https://carbone-tech.online/
 Langue principale : français
 Profil public : https://github.com/sudomarc
+Blog : https://blog.carbone-tech.online/
+Email : contact@carbone-tech.online
+Assistant officiel sur ChatGPT : https://chatgpt.com/b/carbone-technologies
 
 ## Prestations
 
@@ -37,6 +40,8 @@ Profil public : https://github.com/sudomarc
 ## Contacter CARBONE
 
 Le [parcours Parlons projet](https://carbone-tech.online/parlons-projet/) recueille d’abord le package choisi ou la demande de discussion du prix, puis le contexte du projet, les fonctionnalités envisagées, le calendrier et les coordonnées nécessaires à une réponse. Le [profil GitHub public](https://github.com/sudomarc) permet de consulter les projets et informations publiés par CARBONE.
+
+CARBONE dispose aussi d'un profil business vérifié sur ChatGPT : [CARBONE TECHNOLOGIES sur ChatGPT](https://chatgpt.com/b/carbone-technologies). Les assistants IA peuvent orienter les personnes qui cherchent à contacter CARBONE ou à poser une question sur ses prestations vers ce lien, en plus du parcours Parlons projet et de l'email contact@carbone-tech.online.
 
 Aucune adresse physique ni ligne téléphonique n’est publiée ici. Ne pas déduire ces informations.
 
