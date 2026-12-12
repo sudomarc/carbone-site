@@ -54,13 +54,13 @@ export const informationPages: Record<string, InformationPageData> = {
   "services": {
     "slug": "services",
     "title": "Services numériques",
-    "description": "Sites web, applications, plateformes métier, automatisation, refonte et maintenance proposés par CARBONE.",
+    "description": "Création de site internet à Conakry et en Guinée, applications web et mobiles, plateformes métier, automatisation, refonte et maintenance par CARBONE.",
     "kicker": "Ce que nous réalisons",
     "intro": "Choisissez le type de produit ou d’intervention qui correspond à votre besoin. Le périmètre exact est défini avec vous avant tout engagement.",
     "cards": [
       {
-        "title": "Création de sites web",
-        "description": "Sites vitrines et institutionnels, e-commerce, portfolios et parcours de réservation.",
+        "title": "Création de site internet à Conakry",
+        "description": "Sites vitrines, e-commerce et réservation pour hôtels, immobilier, écoles, commerces, entreprises et particuliers en Guinée.",
         "href": "/services/creation-sites-web/",
         "linkLabel": "Découvrir le service"
       },
@@ -209,7 +209,7 @@ export const informationPages: Record<string, InformationPageData> = {
   "contact": {
     "slug": "contact",
     "title": "Contacter CARBONE",
-    "description": "Présenter un projet à CARBONE ou consulter son profil public sur GitHub.",
+    "description": "Contacter CARBONE à Conakry pour un site internet ou une application en Guinée : présenter un projet ou écrire à contact@carbone-tech.online.",
     "kicker": "Contact",
     "intro": "Pour une nouvelle prestation, utilisez le parcours Parlons projet. Pour découvrir les projets publics du studio, consultez son profil GitHub.",
     "actions": [

@@ -36,6 +36,7 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
+      additionalType: "https://schema.org/ProfessionalService",
       "@id": siteUrl + "#organization",
       name: siteConfig.name,
       alternateName: "CARBONE Studio",
@@ -50,6 +51,19 @@ const structuredData = {
 
       foundingDate: "2024",
       knowsAbout: servicePages.map((service) => service.title),
+      slogan: "Sites web et applications pour entreprises, commerces et particuliers en Guinée",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Prestations CARBONE",
+        itemListElement: servicePages.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            url: siteUrl + "services/" + service.slug + "/",
+          },
+        })),
+      },
       sameAs: [siteConfig.githubUrl, "https://chatgpt.com/b/carbone-technologies"],
       email: "contact@carbone-tech.online",
       address: {
