@@ -5,15 +5,13 @@ import styles from "./chatbot-widget.module.css";
 import buttonStyles from "./assistant-button.module.css";
 
 /**
- * Endpoint du proxy chatbot (Cloudflare Worker, voir chat-proxy/README.md).
- * Vide tant que le proxy n'est pas déployé : le bouton garde alors son
- * comportement actuel (lien vers l'assistant ChatGPT), aucun chat cassé.
- * Une fois le Worker déployé, mettre son URL ici, par exemple :
- * "https://carbone-chat.<compte>.workers.dev/chat"
- * La clé Nvidia ne doit JAMAIS apparaître dans ce fichier ni dans le site.
+ * Endpoint du proxy chatbot (Cloudflare Worker carbone-chat, voir
+ * chat-proxy/README.md). La clé Nvidia vit uniquement dans le secret
+ * du Worker, jamais dans ce fichier ni dans le site.
  */
 const CHAT_ENDPOINT =
-  process.env.NEXT_PUBLIC_CARBONE_CHAT_ENDPOINT?.trim() || "";
+  process.env.NEXT_PUBLIC_CARBONE_CHAT_ENDPOINT?.trim() ||
+  "https://carbone-chat.elom-karl-patrick.workers.dev/chat";
 
 const CHATGPT_URL = "https://chatgpt.com/b/carbone-technologies";
 const MAX_INPUT = 500;

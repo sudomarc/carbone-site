@@ -9,8 +9,9 @@ const ALLOWED_ORIGINS = new Set([
 
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
 // Modèle par défaut, remplaçable par la variable NVIDIA_MODEL du Worker.
-// Vérifié dans la doc publique Nvidia NIM (endpoint OpenAI-compatible).
-const DEFAULT_MODEL = "meta/llama-3.3-70b-instruct";
+// Vérifié dans GET /v1/models de Nvidia NIM le 2026-12-12
+// (meta/llama-3.3-70b-instruct retiré, fin de vie 2026-08-26).
+const DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b";
 
 const MAX_MESSAGES = 12;
 const MAX_CHARS_PER_MESSAGE = 500;
@@ -134,6 +135,7 @@ export default {
           messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
           temperature: 0.4,
           max_tokens: 350,
+          chat_template_kwargs: { enable_thinking: false },
         }),
       });
       if (!response.ok) {
