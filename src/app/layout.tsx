@@ -8,6 +8,7 @@ import "./globals.css";
 import "./seo.css";
 import "./pricing.css";
 import "./project.css";
+import "./project-placeholders.css";
 import "./motion.css";
 import "./neo-brutalisme.css";
 
