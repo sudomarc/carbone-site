@@ -1,0 +1,75 @@
+/* Portfolio concepts: distinguish planned work from published client-facing projects. */
+.projects-section .section-description {
+  max-width: 680px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+.project-card--planned {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--project-accent) 55%, var(--form-border));
+}
+
+.project-card--planned .project-art {
+  background: var(--project-surface);
+  color: var(--project-foreground);
+}
+
+.project-art-status {
+  position: absolute;
+  right: 14px;
+  top: 42px;
+  z-index: 2;
+  padding: 7px 9px;
+  border: 1px solid var(--project-accent);
+  background: var(--project-surface);
+  color: var(--project-foreground);
+  font: 700 .57rem/1.2 var(--font-mono);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.project-coming-soon {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: 700 .65rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+}
+
+.project-coming-soon::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--project-accent);
+  content: "";
+}
+
+@media (max-width: 760px) {
+  .projects-section .section-description {
+    margin-top: 9px;
+    font-size: .82rem;
+  }
+
+  .project-art-status {
+    top: 35px;
+    right: 10px;
+    max-width: 55%;
+    font-size: .48rem;
+  }
+
+  .project-coming-soon {
+    min-height: 36px;
+    font-size: .57rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card--planned {
+    transition: none;
+  }
+}
