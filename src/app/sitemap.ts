@@ -10,10 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url + "/";
 
   return [
-    { url: baseUrl },
-    { url: baseUrl + "parlons-projet/" },
+    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
+    { url: baseUrl + "parlons-projet/", changeFrequency: "monthly", priority: 0.8 },
     ...servicePages.map((service) => ({
       url: baseUrl + "services/" + service.slug + "/",
+      changeFrequency: "monthly",
+      priority: 0.9,
     })),
     ...Object.keys(informationPages).map((slug) => ({
       url: baseUrl + slug + "/",
