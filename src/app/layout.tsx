@@ -50,6 +50,8 @@ const structuredData = {
 
       foundingDate: "2024",
       knowsAbout: servicePages.map((service) => service.title),
+      sameAs: [siteConfig.githubUrl, "https://chatgpt.com/b/carbone-technologies"],
+      email: "contact@carbone-tech.online",
       contactPoint: [
         {
           "@type": "ContactPoint",
@@ -154,15 +156,6 @@ export default function RootLayout({
           }}
         />
         {children}
-        <a
-          className="carbone-assistant-button"
-          href="https://chatgpt.com/b/carbone-technologies"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Discuter avec l'assistant Carbone sur ChatGPT (nouvel onglet)"
-        >
-          Discuter avec Carbone
-        </a>
         <MotionSystem />
         <CookieConsent />
       </body>
