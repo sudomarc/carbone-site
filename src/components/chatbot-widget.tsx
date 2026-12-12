@@ -22,14 +22,14 @@ type Message = { role: "user" | "assistant"; content: string };
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Bonjour, je suis l’assistant Carbone. Dites-moi votre activité et ce que vous voulez faire, je vous guide vers la bonne formule.",
+    "Bonjour, je suis le support Carbone. Un problème, une erreur, une question fréquente ? Dites-moi ce qui se passe, je vous aide.",
 };
 
 const QUICK_PROMPTS = [
-  "Je veux un site pour mon commerce",
-  "Combien coûte un site vitrine ?",
-  "Je veux vendre en ligne",
-  "Mon budget est limité",
+  "Signaler un problème",
+  "Mon site ne s’affiche pas",
+  "J’ai un message d’erreur",
+  "Question fréquente",
 ];
 
 function ChatIcon() {
@@ -75,10 +75,10 @@ export function ChatbotWidget() {
         href={CHATGPT_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Discuter avec l’assistant Carbone sur ChatGPT (nouvel onglet)"
+        aria-label="Aide au choix de package sur ChatGPT (nouvel onglet)"
       >
         <ChatIcon />
-        <span className={buttonStyles.label}>Assistant Carbone</span>
+        <span className={buttonStyles.label}>Support Carbone</span>
       </a>
     );
   }
@@ -129,12 +129,12 @@ export function ChatbotWidget() {
         <section
           className={styles.panel}
           role="dialog"
-          aria-label="Assistant Carbone"
+          aria-label="Support Carbone"
         >
           <header className={styles.header}>
             <div>
-              <strong>Assistant Carbone</strong>
-              <span>Réponses courtes, guidage formule</span>
+              <strong>Support Carbone</strong>
+              <span>Après-vente, erreurs, questions fréquentes</span>
             </div>
             <button
               type="button"
@@ -191,7 +191,7 @@ export function ChatbotWidget() {
               value={input}
               maxLength={MAX_INPUT}
               rows={2}
-              placeholder="Votre activité, votre besoin…"
+              placeholder="Décrivez le problème ou votre question…"
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey) {
@@ -205,10 +205,10 @@ export function ChatbotWidget() {
             </button>
           </form>
           <p className={styles.note}>
-            Prix de référence, devis écrit après brief. Ne partagez pas
-            d’informations sensibles.{" "}
+            Ne partagez pas d’informations sensibles. Pour choisir un
+            package :{" "}
             <a href={CHATGPT_URL} target="_blank" rel="noopener noreferrer">
-              Aussi sur ChatGPT
+              aide au choix de package sur ChatGPT
             </a>
           </p>
         </section>
@@ -220,11 +220,11 @@ export function ChatbotWidget() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label={
-          open ? "Fermer l’assistant Carbone" : "Ouvrir l’assistant Carbone"
+          open ? "Fermer le support Carbone" : "Ouvrir le support Carbone"
         }
       >
         <ChatIcon />
-        <span className={buttonStyles.label}>Assistant Carbone</span>
+        <span className={buttonStyles.label}>Support Carbone</span>
       </button>
     </>
   );
