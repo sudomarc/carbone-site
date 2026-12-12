@@ -18,7 +18,24 @@ export function ServicePage({ service }: { service: ServicePageData }) {
         description: service.seoDescription,
         url: canonicalUrl,
         provider: { "@id": siteConfig.url + "/#organization" },
+        areaServed: [
+          { "@type": "City", name: "Conakry" },
+          { "@type": "Country", name: "Guinée" },
+        ],
       },
+      ...(service.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": canonicalUrl + "#faq",
+              mainEntity: service.faqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -93,6 +110,18 @@ export function ServicePage({ service }: { service: ServicePageData }) {
             <p>Décrivez le problème à traiter et les priorités. Le formulaire vous posera les questions liées à cette prestation.</p>
             <a className="neo-button" href="/parlons-projet/">Décrire mon projet <span aria-hidden="true">↗</span></a>
           </section>
+          {service.relatedLinks && service.relatedLinks.length > 0 && (
+            <nav className="related-services" aria-label="Liens utiles">
+              <h2>Liens utiles</h2>
+              <div className="related-services-grid">
+                {service.relatedLinks.map((item) => (
+                  <a href={item.href} key={item.href}>
+                    {item.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </nav>
+          )}
           <nav className="related-services" aria-label="Autres prestations CARBONE">
             <h2>Autres expertises</h2>
             <div className="related-services-grid">

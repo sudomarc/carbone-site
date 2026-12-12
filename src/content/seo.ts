@@ -11,19 +11,20 @@ export type ServicePageData = {
     bullets?: string[];
   }[];
   faqs: { question: string; answer: string }[];
+  relatedLinks?: { label: string; href: string }[];
 };
 
 export const servicePages: ServicePageData[] = [
   {
     slug: "creation-sites-web",
-    title: "Création de sites web",
+    title: "Création de site internet à Conakry",
     shortDescription:
       "Sites vitrines, sites institutionnels, boutiques en ligne et parcours de réservation.",
-    seoTitle: "Création de sites web en Guinée (Conakry)",
+    seoTitle: "Création de site internet à Conakry, Guinée — agence web CARBONE",
     seoDescription:
-      "Création de sites vitrines en Guinée pour hôtels, agences immobilières, écoles, commerces, entreprises et particuliers. Site responsive, rapide et prêt pour Google.",
+      "Vous cherchez une agence web ou un développeur web à Conakry ? CARBONE crée des sites internet vitrines, e-commerce et de réservation en Guinée pour hôtels, immobilier, écoles, commerces, entreprises et particuliers. Devis après brief, site mobile et prêt pour Google.",
     intro:
-      "Un visiteur doit comprendre rapidement ce que vous faites et savoir quoi faire ensuite. CARBONE conçoit des sites vitrines, institutionnels et e-commerce, avec une structure adaptée à votre offre et à votre public.",
+      "Vous cherchez quelqu’un pour créer le site internet de votre activité à Conakry ou ailleurs en Guinée ? CARBONE, studio de développement basé à Conakry, conçoit des sites vitrines, institutionnels, e-commerce et de réservation pour les entreprises, commerces, hôtels, agences immobilières, écoles et particuliers. Un visiteur doit comprendre rapidement ce que vous faites, vous trouver sur Google et savoir comment vous contacter.",
     sections: [
       {
         heading: "Structurer le site avant de dessiner les pages",
@@ -52,6 +53,27 @@ export const servicePages: ServicePageData[] = [
         ],
       },
       {
+        heading: "Un site pensé pour vos clients en Guinée",
+        paragraphs: [
+          "La plupart de vos clients vous découvriront sur un téléphone, souvent depuis une recherche Google du type « hôtel à Conakry », « agence immobilière Guinée » ou « école près de chez moi ». Le site doit donc charger vite, afficher clairement vos services, vos coordonnées et un moyen simple de demander un devis ou une réservation.",
+          "Nous travaillons avec des clients à Conakry et dans toute la Guinée, à distance ou en échange direct selon le projet. Le contenu est rédigé dans les mots de vos clients, pas dans le jargon technique.",
+        ],
+        bullets: [
+          "Hôtels et hébergements : chambres, services, photos et demande de réservation",
+          "Agences immobilières : biens à vendre ou à louer, fiches détaillées et demandes de visite",
+          "Écoles et établissements : formations, admissions, actualités et contact",
+          "Commerces et entreprises : services, catalogue, devis et coordonnées visibles",
+          "Particuliers et indépendants : portfolio, présentation et formulaire de contact",
+        ],
+      },
+      {
+        heading: "Prix, délais et déroulement, sans surprise",
+        paragraphs: [
+          "Le prix d’un site internet dépend du nombre de pages, des fonctions (catalogue, réservation, paiement, espace client), des contenus à produire et des intégrations. Nous ne donnons donc pas de prix ferme sans brief : la page Parlons projet présente des formules de référence en francs guinéens, puis le devis écrit fixe le périmètre, le montant et les délais avant tout engagement.",
+          "Le déroulement est simple : brief et périmètre, proposition et devis, conception des pages, développement, vérification avec vous, mise en ligne, puis maintenance si vous la choisissez. Chaque étape et chaque exclusion sont écrites dans le devis.",
+        ],
+      },
+      {
         heading: "Rassembler les contenus utiles",
         paragraphs: [
           "Rassemblez votre présentation, les offres à montrer, les textes et visuels disponibles ainsi que quelques sites de référence. Vous n’avez pas encore tout défini ? Nous pouvons préciser le périmètre avec vous.",
@@ -69,6 +91,32 @@ export const servicePages: ServicePageData[] = [
         answer:
           "Oui. Les pages sont adaptées aux mobiles, tablettes et ordinateurs. Les textes, menus et actions doivent rester lisibles et utilisables sur chaque format.",
       },
+      {
+        question: "Combien coûte la création d’un site internet à Conakry ?",
+        answer:
+          "Cela dépend du périmètre : nombre de pages, fonctions, contenus et intégrations. Les formules de référence en francs guinéens sont sur la page Parlons projet ; le devis écrit, après le brief, fixe le prix exact avant tout engagement. Aucun prix ferme n’est promis sans étude du besoin.",
+      },
+      {
+        question: "En combien de temps mon site peut-il être en ligne ?",
+        answer:
+          "Le délai dépend de la taille du site et de la disponibilité de vos contenus. Il est indiqué dans le devis, avec les étapes et les jalons. Un premier périmètre simple et bien défini avance toujours plus vite qu’un projet qui change en cours de route.",
+      },
+      {
+        question: "Travaillez-vous uniquement à Conakry ?",
+        answer:
+          "CARBONE est basé à Conakry et travaille avec des clients dans toute la Guinée. Les échanges peuvent se faire à distance ; l’essentiel est un brief clair et des contenus partagés à temps.",
+      },
+      {
+        question: "Mon site apparaîtra-t-il sur Google ?",
+        answer:
+          "Nous préparons les fondations : titres et descriptions, structure des pages, liens internes, données structurées, sitemap et affichage mobile. Google décide ensuite de l’indexation et du classement ; aucun prestataire ne peut garantir une première position. Une fiche Google Business à jour aide aussi pour les recherches locales du type « près de Conakry ».",
+      },
+    ],
+    relatedLinks: [
+      { label: "Voir les formules et demander un devis", href: "/parlons-projet/#offres" },
+      { label: "Questions fréquentes : prix, délais, paiement", href: "/faq/" },
+      { label: "Lire le blog CARBONE", href: "https://blog.carbone-tech.online/" },
+      { label: "Contacter CARBONE", href: "/contact/" },
     ],
   },
   {
@@ -261,6 +309,11 @@ export const frequentlyAskedQuestions = [
     question: "Comment est établi le devis ?",
     answer:
       "Sur la page Parlons projet, choisissez une formule ou l’option de discussion du prix. Le devis tient ensuite compte du périmètre, des contenus, des intégrations et des contraintes du projet.",
+  },
+  {
+    question: "CARBONE est-il une agence web à Conakry ?",
+    answer:
+      "CARBONE est un studio de développement basé à Conakry, en Guinée. Il crée des sites internet et des applications pour des clients à Conakry et dans toute la Guinée : entreprises, commerces, hôtels, agences immobilières, écoles et particuliers.",
   },
   {
     question: "Pouvez-vous garantir une position sur Google ?",

@@ -35,7 +35,7 @@ export function Footer() {
               <Logo variant="light" size="md" className="footer-logo" />
             </Link>
             <p className="footer-description">
-              CARBONE conçoit des sites web, des applications et des plateformes métier à partir des besoins et des contraintes de chaque projet.
+              CARBONE, studio de développement à Conakry, conçoit des sites internet, des applications et des plateformes métier pour des clients en Guinée.
             </p>
             <a className="footer-email" href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a>
             <br />
@@ -70,6 +70,7 @@ export function Footer() {
                 <li><a href="/maintenance-support/">Maintenance et support</a></li>
                 <li><a href="/signaler-un-probleme/">Signaler un problème</a></li>
                 <li><a href="/contact/">Contact</a></li>
+                <li><a href="https://blog.carbone-tech.online/">Blog CARBONE</a></li>
               </ul>
             </details>
           </nav>
@@ -96,7 +97,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} CARBONE. Tous droits réservés.</p>
-          <p>Studio technologique indépendant · Conception & développement numérique</p>
+          <p>Studio technologique indépendant à Conakry, Guinée · Sites web & applications</p>
         </div>
       </div>
     </footer>

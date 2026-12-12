@@ -25,7 +25,7 @@ Assistant officiel sur ChatGPT : https://chatgpt.com/b/carbone-technologies
 
 ## Pages de services
 
-- [Création de sites web](https://carbone-tech.online/services/creation-sites-web/)
+- [Création de site internet à Conakry, Guinée](https://carbone-tech.online/services/creation-sites-web/) — sites vitrines, e-commerce et réservation pour hôtels, immobilier, écoles, commerces, entreprises et particuliers ; devis après brief, formules de référence en GNF sur la page Parlons projet.
 - [Applications web et mobiles](https://carbone-tech.online/services/applications-web-mobiles/)
 - [Plateformes métier et automatisation](https://carbone-tech.online/services/plateformes-metier-automatisation/)
 - [Refonte, maintenance et audit](https://carbone-tech.online/services/refonte-maintenance-audit/)
