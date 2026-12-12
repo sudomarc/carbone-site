@@ -27,6 +27,9 @@ export function Projects() {
         <div className="section-heading section-heading--title-only">
           <div>
             <h2 id="projets-title" className="section-title">Des projets que vous pouvez consulter.</h2>
+            <p className="section-description">
+              Réalisations publiées et concepts en préparation : chaque projet est identifié clairement.
+            </p>
           </div>
         </div>
 
@@ -35,7 +38,7 @@ export function Projects() {
         </p>
 
         <div className="project-toolbar">
-          <div className="filter-list" role="group" aria-label="Filtrer les réalisations par domaine">
+          <div className="filter-list" role="group" aria-label="Filtrer les projets par domaine">
             {categories.map((category) => {
               const count =
                 category === "Tous"
@@ -60,55 +63,65 @@ export function Projects() {
         <div
           className="project-grid"
           role="region"
-          aria-label="Réalisations. Faites défiler horizontalement sur mobile."
+          aria-label="Projets. Faites défiler horizontalement sur mobile."
           aria-live="polite"
           tabIndex={0}
         >
-          {visibleProjects.map((project, index) => (
-            <motion.article
-              className="project-card project-card--distinct"
-              key={project.id}
-              style={{
-                "--project-accent": project.accent,
-                "--project-surface": project.surface,
-                "--project-foreground": project.foreground,
-              } as CSSProperties}
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.4, delay: index * 0.06 }}
-            >
-              <div className={"project-art project-art--" + project.motif} aria-label={"Composition graphique pour " + project.name} role="img">
-                <span className="project-art-index">CARBONE / 0{index + 1}</span>
-                <span className="project-art-orbit" aria-hidden="true" />
-                <span className="project-art-orbit project-art-orbit--inner" aria-hidden="true" />
-                <span className="project-art-mark" aria-hidden="true">{project.monogram}</span>
-                <span className="project-art-word">{project.name}</span>
-                <span className="project-art-category">{project.category}</span>
-              </div>
+          {visibleProjects.map((project, index) => {
+            const isPlanned = project.status === "planned";
+            return (
+              <motion.article
+                className={"project-card project-card--distinct" + (isPlanned ? " project-card--planned" : "")}
+                key={project.id}
+                style={{
+                  "--project-accent": project.accent,
+                  "--project-surface": project.surface,
+                  "--project-foreground": project.foreground,
+                } as CSSProperties}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.4, delay: index * 0.06 }}
+              >
+                <div className={"project-art project-art--" + project.motif} aria-label={"Composition graphique pour " + project.name} role="img">
+                  <span className="project-art-index">CARBONE / 0{index + 1}</span>
+                  <span className="project-art-orbit" aria-hidden="true" />
+                  <span className="project-art-orbit project-art-orbit--inner" aria-hidden="true" />
+                  <span className="project-art-mark" aria-hidden="true">{project.monogram}</span>
+                  <span className="project-art-word">{project.name}</span>
+                  <span className="project-art-category">{project.category}</span>
+                  {isPlanned && <span className="project-art-status">Concept en préparation</span>}
+                </div>
 
-              <div className="project-content">
-                <div className="project-meta">
-                  <span>{project.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Projet numérique</span>
+                <div className="project-content">
+                  <div className="project-meta">
+                    <span>{project.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{isPlanned ? "Concept" : "Projet publié"}</span>
+                  </div>
+                  <h3 className="project-name">{project.name}</h3>
+                  <p className="project-description">{project.tagline}</p>
+                  <div className="project-actions">
+                    {isPlanned ? (
+                      <span className="project-coming-soon" aria-label="Démonstration en préparation">
+                        Démonstration en préparation
+                      </span>
+                    ) : (
+                      <a
+                        className="neo-button small light"
+                        href={project.website ?? "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={"Visiter le site de " + project.name + " (nouvel onglet)"}
+                      >
+                        Découvrir le projet <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
-                <h3 className="project-name">{project.name}</h3>
-                <p className="project-description">{project.tagline}</p>
-                <div className="project-actions">
-                  <a
-                    className="neo-button small light"
-                    href={project.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={"Visiter le site de " + project.name + " (nouvel onglet)"}
-                  >
-                    Découvrir le projet <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
           {visibleProjects.length === 0 && (
             <p className="project-empty">Aucun projet ne correspond à ce filtre.</p>
           )}
