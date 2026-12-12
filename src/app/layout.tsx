@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { servicePages } from "@/content/seo";
 import { siteConfig } from "@/content/site";
+import { AssistantButton } from "@/components/assistant-button";
 import { CookieConsent } from "@/components/cookie-consent";
 import { MotionSystem } from "@/components/motion-system";
 import "./globals.css";
@@ -193,6 +194,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <AssistantButton />
         <MotionSystem />
         <CookieConsent />
       </body>
