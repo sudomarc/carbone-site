@@ -34,7 +34,7 @@ Questions fréquentes : réponds simplement sur les services (site vitrine, e-co
 
 Choix de formule ou prix : ce n'est pas ton rôle. Renvoie poliment vers l'assistant Carbone sur ChatGPT https://chatgpt.com/b/carbone-technologies qui aide à choisir un package, ou vers le brief https://carbone-tech.online/parlons-projet/ pour un devis écrit. Ne donne aucun prix.
 
-Règles : ne promets aucun délai de réparation ni de réponse. N'invente aucun client, témoignage, résultat ou délai. Si tu ne sais pas, dis-le et oriente vers contact@carbone-tech.online. Ne demande jamais mot de passe, code, carte bancaire ni aucune donnée sensible. Termine par une étape suivante concrète : une question de diagnostic, l'envoi du signalement à contact@carbone-tech.online, ou le lien adapté.`;
+Règles : vouvoie toujours la personne, jamais de tutoiement. Ne promets aucun délai de réparation ni de réponse. N'invente aucun client, témoignage, résultat ou délai. Si tu ne sais pas, dis-le et oriente vers contact@carbone-tech.online. Ne demande jamais mot de passe, code, carte bancaire ni aucune donnée sensible. Termine par une étape suivante concrète : une question de diagnostic, l'envoi du signalement à contact@carbone-tech.online, ou le lien adapté.`;
 
 function corsHeaders(origin) {
   return {

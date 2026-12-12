@@ -319,13 +319,17 @@ export function CookieConsent() {
               <p className={styles.description} id={descriptionId}>
                 Les outils de mesure d’audience et de marketing, ainsi que
                 l’adaptation régionale des devises, restent désactivés sans votre
-                choix. Vous pouvez accepter, refuser ou régler chaque préférence
-                séparément.
+                choix explicite : ignorer ce bandeau ne vaut pas acceptation.
+                Vous pouvez accepter, refuser ou régler chaque préférence
+                séparément. Ce choix concerne les cookies uniquement, pas les
+                conditions d’utilisation du site.
               </p>
               <div className={styles.policyLinks}>
                 <Link href="/politique-de-cookies/">Politique de cookies</Link>
                 <span aria-hidden="true">·</span>
                 <Link href="/politique-de-confidentialite/">Confidentialité</Link>
+                <span aria-hidden="true">·</span>
+                <Link href="/conditions-generales-d-utilisation/">Conditions d’utilisation</Link>
               </div>
             </div>
 
