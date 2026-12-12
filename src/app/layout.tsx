@@ -35,7 +35,8 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "ProfessionalService"],
+      "@type": "Organization",
+      additionalType: "https://schema.org/ProfessionalService",
       "@id": siteUrl + "#organization",
       name: siteConfig.name,
       alternateName: "CARBONE Studio",
