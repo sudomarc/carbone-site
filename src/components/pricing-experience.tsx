@@ -130,6 +130,147 @@ function OfferCard({
   );
 }
 
+type PackageNeed = {
+  id: string;
+  label: string;
+  offerCode: string | null;
+  reason: string;
+};
+
+const packageNeeds: PackageNeed[] = [
+  {
+    id: "presenter-offre",
+    label: "Présenter mon activité ou une offre",
+    offerCode: "01",
+    reason: "Une seule page claire suffit pour présenter votre activité et guider les visiteurs vers un contact ou une action.",
+  },
+  {
+    id: "presenter-services",
+    label: "Présenter mes services et être contacté",
+    offerCode: "02",
+    reason: "Quelques pages pour vos services, un formulaire de contact et les liens utiles comme WhatsApp ou Google Maps.",
+  },
+  {
+    id: "demandes-reservations",
+    label: "Recevoir des demandes ou réservations",
+    offerCode: "03",
+    reason: "Un site plus structuré, avec des formulaires personnalisés pour recevoir des demandes ou des réservations, et un blog si besoin. Le périmètre exact est confirmé dans le devis.",
+  },
+  {
+    id: "vendre-en-ligne",
+    label: "Vendre en ligne",
+    offerCode: "05",
+    reason: "Catalogue, panier, parcours de commande et administration des produits et des commandes.",
+  },
+  {
+    id: "espace-client",
+    label: "Espace client ou application métier",
+    offerCode: "06",
+    reason: "Des comptes utilisateurs, des rôles et des tableaux de bord : c’est une application web, cadrée selon vos règles métier.",
+  },
+  {
+    id: "image-premium",
+    label: "Un grand site, image premium",
+    offerCode: "04",
+    reason: "Plus de pages, une direction artistique approfondie et des interactions sur mesure pour une image de marque forte.",
+  },
+  {
+    id: "refonte",
+    label: "Refaire mon site existant",
+    offerCode: null,
+    reason: "Une refonte dépend de l’existant : décrivez votre site actuel dans le brief, ou laissez l’assistant Carbone vous aider à choisir la formule adaptée.",
+  },
+  {
+    id: "je-ne-sais-pas",
+    label: "Je ne sais pas encore",
+    offerCode: null,
+    reason: "Pas de souci : l’assistant Carbone peut vous poser quelques questions sur votre activité et vous recommander une formule, sans engagement.",
+  },
+];
+
+function PackageGuide({ currency, rate }: { currency: string; rate: RateInfo }) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = packageNeeds.find((need) => need.id === selectedId) ?? null;
+  const recommended = selected?.offerCode
+    ? [...websiteOffers, ...customOffers].find((offer) => offer.code === selected.offerCode)
+    : undefined;
+
+  return (
+    <div className="package-guide">
+      <h3 className="package-guide-title">Vous hésitez ? Dites-nous votre besoin.</h3>
+      <p className="package-guide-intro">
+        Choisissez ce qui ressemble le plus à votre projet, on vous recommande la formule adaptée.
+      </p>
+      <div className="package-guide-options" role="group" aria-label="Votre besoin principal">
+        {packageNeeds.map((need) => (
+          <button
+            key={need.id}
+            type="button"
+            className={need.id === selectedId ? "package-guide-option is-selected" : "package-guide-option"}
+            aria-pressed={need.id === selectedId}
+            onClick={() => setSelectedId(need.id)}
+          >
+            {need.label}
+          </button>
+        ))}
+      </div>
+      {selected && (
+        <div className="package-guide-result" aria-live="polite">
+          {recommended ? (
+            <>
+              <p className="package-guide-recommendation">
+                Formule recommandée : <strong>{recommended.name}</strong> ({recommended.audience}) —{" "}
+                {formatPrice(recommended, currency, rate)}
+                {currency === "GNF" ? ", prix de référence" : ", estimation convertie"}.
+              </p>
+              <p>{selected.reason}</p>
+              <p className="package-guide-note">
+                Le prix final est confirmé par un devis écrit après votre brief.
+              </p>
+              <div className="package-guide-actions">
+                <a
+                  className="pricing-card-link pricing-package-link"
+                  href={quoteHref("package", recommended, currency, rate)}
+                >
+                  Partir avec cette formule <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  className="package-guide-assistant"
+                  href="https://chatgpt.com/b/carbone-technologies"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Être guidé par l’assistant Carbone <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </>
+          ) : (
+            <>
+              <p>{selected.reason}</p>
+              <div className="package-guide-actions">
+                <a
+                  className="pricing-card-link pricing-package-link"
+                  href="https://chatgpt.com/b/carbone-technologies"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Être guidé par l’assistant Carbone <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  className="package-guide-assistant"
+                  href={quoteHref("custom", undefined, currency, rate)}
+                >
+                  Décrire mon projet dans le brief <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function PricingExperience({ view = "project" }: { view?: "project" | "maintenance" }) {
   const [currency, setCurrency] = useState("GNF");
   const [rate, setRate] = useState<RateInfo>({ value: null, date: null });
@@ -289,6 +430,8 @@ export function PricingExperience({ view = "project" }: { view?: "project" | "ma
           <div className="pricing-section-heading">
             <h2 id="offers-title">Choisissez une formule.</h2>
           </div>
+
+          <PackageGuide currency={displayedCurrency} rate={rate} />
 
           <div className="pricing-grid">
             {allOffers.map((offer) => (

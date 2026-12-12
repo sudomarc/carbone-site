@@ -736,3 +736,120 @@
   border-color: var(--form-border);
   color: var(--ink);
 }
+
+/* Aide au choix de formule */
+.package-guide {
+  margin-bottom: 34px;
+  padding: 24px;
+  border: 2px solid var(--ink);
+  background: var(--form-selected);
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+}
+
+.package-guide-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.1;
+}
+
+.package-guide-intro {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.package-guide-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.package-guide-option {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 650 0.86rem/1.2 var(--font-space-grotesk, sans-serif);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.package-guide-option:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.package-guide-option.is-selected {
+  background: #2e4a34;
+  color: #f7f6f2;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.package-guide-option:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.package-guide-result {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.package-guide-result p {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.package-guide-recommendation {
+  font-size: 1.05rem;
+}
+
+.package-guide-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.package-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 14px;
+}
+
+.package-guide-assistant {
+  color: var(--ink);
+  font: 700 0.88rem/1.2 var(--font-space-grotesk, sans-serif);
+  text-underline-offset: 4px;
+}
+
+.package-guide-assistant:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .package-guide {
+    padding: 18px;
+  }
+
+  .package-guide-option {
+    flex: 1 1 calc(50% - 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .package-guide-option {
+    transition: none;
+  }
+
+  .package-guide-option:hover {
+    transform: none;
+  }
+}
