@@ -14,7 +14,8 @@ export const legalPages: Record<string, InformationPageData> = {
     notice: "Version provisoire. CARBONE TECHNOLOGIES est un nom commercial utilisé par une activité exercée en nom personnel ; ce n’est pas une société distincte. À la demande de l’exploitant, son nom personnel, son adresse domiciliaire et son adresse e-mail privée ne sont pas publiés. Les coordonnées professionnelles d’identification obligatoires et le responsable de publication restent à formaliser. Cette page ne doit donc pas être considérée comme une notice légale complète.",
     actions: [
       { label: "Profil public CARBONE · @sudomarc", href: companyProfile, style: "secondary" },
-      { label: "Présenter une demande", href: "/parlons-projet/", style: "primary" },
+      { label: "Écrire à contact@carbone-tech.online", href: "mailto:contact@carbone-tech.online", style: "primary" },
+      { label: "Conditions d’utilisation", href: "/conditions-generales-d-utilisation/", style: "secondary" }
     ],
     sections: [
       {
@@ -44,12 +45,12 @@ export const legalPages: Record<string, InformationPageData> = {
       {
         heading: "Hébergement et services techniques",
         paragraphs: [
-          "Le site est exporté statiquement et hébergé en production par Render. Cloudflare gère le DNS autoritatif, le proxy HTTP/CDN et les redirections du domaine. Les réglages contractuels, régions de traitement, journaux et durées de conservation des deux fournisseurs restent à confirmer.",
-          "Le domaine carbone-tech.online est configuré dans le DNS Cloudflare pour pointer vers le service Render. L’association du domaine personnalisé au service et la délivrance du certificat TLS doivent être confirmées dans le tableau de bord Render avant de considérer ce contrôle comme terminé."
+          "Le site est exporté statiquement et hébergé en production par GitHub Pages. Cloudflare gère le DNS du domaine et le routage des messages adressés à contact@carbone-tech.online. Les réglages contractuels, régions de traitement, journaux et durées de conservation des fournisseurs restent à confirmer.",
+          "Le domaine carbone-tech.online est configuré dans le DNS Cloudflare pour pointer vers GitHub Pages, avec HTTPS appliqué."
         ],
         links: [
-          { label: "Conditions officielles de Render", href: "https://render.com/terms" },
-          { label: "Politique de confidentialité de Render", href: "https://render.com/privacy" },
+          { label: "Conditions officielles de GitHub", href: "https://docs.github.com/fr/site-policy/github-terms/github-terms-of-service" },
+          { label: "Politique de confidentialité de GitHub", href: "https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" },
           { label: "Conditions officielles de Cloudflare", href: "https://www.cloudflare.com/terms/" },
           { label: "Politique de confidentialité de Cloudflare", href: "https://www.cloudflare.com/privacypolicy/" }
         ]
@@ -89,7 +90,7 @@ export const legalPages: Record<string, InformationPageData> = {
     intro: "Cette politique décrit les données susceptibles d’être traitées lorsque vous consultez le site CARBONE ou envoyez une demande de projet.",
     notice: "Information provisoire fondée sur le code source audité le 11 décembre 2026. L’identité nominative du responsable de traitement, certaines durées internes, la boîte de réception Web3Forms et la configuration distante de Google Tag Manager restent à confirmer. La politique décrit les flux observés et ne constitue pas une certification de conformité.",
     actions: [
-      { label: "Faire une demande relative à vos données", href: "/parlons-projet/", style: "primary" },
+      { label: "Demande relative à vos données (e-mail)", href: "mailto:contact@carbone-tech.online?subject=Demande%20relative%20%C3%A0%20mes%20donn%C3%A9es%20personnelles&body=Bonjour%2C%0A%0AJe%20souhaite%20exercer%20le%20droit%20suivant%20sur%20mes%20donn%C3%A9es%20personnelles%20%3A%20acc%C3%A8s%20/%20rectification%20/%20suppression%20/%20opposition%20%28pr%C3%A9cisez%29.%0A%0ANom%20%3A%0AE-mail%20utilis%C3%A9%20lors%20de%20ma%20demande%20%3A%0APr%C3%A9cisions%20%3A%0A", style: "primary" },
       { label: "Profil public CARBONE · @sudomarc", href: companyProfile, style: "secondary" }
     ],
     sections: [
@@ -126,7 +127,7 @@ export const legalPages: Record<string, InformationPageData> = {
         paragraphs: [
           "Le formulaire transmet les informations saisies en JSON à Web3Forms (service exploité par Web3Creative), qui assure la réception et l’acheminement des soumissions par e-mail. Le site ne stocke pas lui-même les briefs dans une base de données applicative identifiée dans le dépôt. L’adresse de réception est configurée dans le compte Web3Forms et n’est pas publiée dans le code source.",
           "La politique publique de Web3Forms, mise à jour le 13 juillet 2026, indique que le fournisseur agit comme sous-traitant pour les soumissions et utilise notamment AWS, Cloudflare, Hetzner et Amazon SES. Elle indique également que les adresses IP et e-mail des expéditeurs peuvent être communiquées à CleanTalk et Akismet pour la prévention du spam. L’activation effective de chaque sous-traitant et les réglages du compte CARBONE n’ont pas été vérifiés.",
-          "Render héberge le site statique de production. Cloudflare assure le DNS, le proxy HTTP/CDN, les redirections et le routage des messages adressés à contact@carbone-tech.online. Cloudflare transfère ces messages vers une boîte Gmail configurée par l’exploitant ; Google reçoit alors le contenu et les métadonnées du message. Les paramètres exacts du compte Gmail et les durées de conservation doivent être confirmés.",
+          "GitHub Pages héberge le site statique de production. Cloudflare assure le DNS du domaine et le routage des messages adressés à contact@carbone-tech.online. Cloudflare transfère ces messages vers une boîte Gmail configurée par l’exploitant ; Google reçoit alors le contenu et les métadonnées du message. Les paramètres exacts du compte Gmail et les durées de conservation doivent être confirmés.",
           "Lorsque la préférence « Adaptation régionale » est activée, les requêtes destinées à estimer le pays, à charger le catalogue de devises et à obtenir un taux sont adressées respectivement à ipaddress.you, staticdata.dev et Frankfurter. Ces fournisseurs peuvent alors recevoir l’adresse IP et les métadonnées techniques de la requête.",
           "Le site dispose du conteneur Google Tag Manager GTM-NP4ZWGNF. Son script n’est plus chargé dans le HTML initial : il est injecté par le gestionnaire de consentement uniquement après l’autorisation d’au moins une catégorie facultative (mesure d’audience ou marketing). Google Consent Mode v2 reçoit les états correspondant aux choix. Le contenu distant du conteneur n’est pas versionné dans le dépôt ; les balises, leurs réglages de consentement, destinataires et traitements effectifs restent à auditer. Une balise tierce personnalisée qui ne vérifie pas le consentement dans GTM peut nécessiter une configuration supplémentaire.",
           "L’accès aux demandes par les personnes autorisées et l’éventuel accès du collaborateur CARBONE doivent être confirmés dans les comptes et procédures internes ; cette page ne présume pas d’un accès qui n’a pas été établi."
@@ -137,7 +138,7 @@ export const legalPages: Record<string, InformationPageData> = {
           { label: "Politique de confidentialité de ipaddress.you", href: "https://ipaddress.you/privacy-policy" },
           { label: "Politique de confidentialité de Cloudflare", href: "https://www.cloudflare.com/privacypolicy/" },
           { label: "Politique de confidentialité de Google", href: "https://policies.google.com/privacy" },
-          { label: "Politique de confidentialité de Render", href: "https://render.com/privacy" },
+          { label: "Politique de confidentialité de GitHub", href: "https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" },
           { label: "Frankfurter — documentation API", href: "https://frankfurter.dev/" }
         ]
       },
@@ -163,14 +164,14 @@ export const legalPages: Record<string, InformationPageData> = {
         heading: "Durée de conservation",
         paragraphs: [
           "La durée de conservation interne des demandes dans la boîte de réception CARBONE n’est pas encore définie dans les informations disponibles. Elle doit être fixée en fonction de la finalité, du suivi de la relation et des obligations légales, puis appliquée de manière effective.",
-          "La politique publique de Web3Forms indique une conservation maximale de trois ans pour les soumissions, avec des durées plus courtes possibles selon le forfait ou les réglages. Le réglage actuellement appliqué au compte CARBONE n’a pas été vérifié. Les durées des journaux de Cloudflare et Render, de Google Tag Manager et des autres prestataires ainsi que la conservation dans la boîte Gmail ne sont pas établies ici."
+          "La politique publique de Web3Forms indique une conservation maximale de trois ans pour les soumissions, avec des durées plus courtes possibles selon le forfait ou les réglages. Le réglage actuellement appliqué au compte CARBONE n’a pas été vérifié. Les durées des journaux de Cloudflare et GitHub, de Google Tag Manager et des autres prestataires ainsi que la conservation dans la boîte Gmail ne sont pas établies ici."
         ]
       },
       {
         heading: "Vos droits et demandes",
         paragraphs: [
           "La loi guinéenne relative à la protection des données prévoit notamment des droits d’information, d’accès, de rectification, d’opposition et d’effacement, sous les conditions prévues par les textes applicables.",
-          "Pour exercer un droit relatif à une demande envoyée à CARBONE, utilisez le formulaire « Parlons projet » et indiquez clairement « Demande relative à mes données personnelles » dans la description. Ne publiez pas votre demande ni des données personnelles dans une issue ou un commentaire GitHub public. Une vérification raisonnable de l’identité pourra être nécessaire avant de communiquer ou modifier des données.",
+          "Pour exercer un droit (accès, rectification, opposition ou effacement), écrivez à contact@carbone-tech.online avec l’objet « Demande relative à mes données personnelles », en précisant le droit exercé et l’adresse e-mail utilisée lors de votre demande. Le bouton en haut de cette page prépare cet e-mail. N’utilisez pas le formulaire de demande de projet pour cela, et ne publiez pas votre demande ni des données personnelles dans une issue ou un commentaire GitHub public. Une vérification raisonnable de l’identité pourra être nécessaire avant de communiquer ou modifier des données.",
           "La procédure, les délais et le canal direct du responsable de traitement restent à formaliser. Le profil public " + companyProfile + " est un lien de présentation, pas un espace privé de transmission de données."
         ],
         links: [
@@ -202,7 +203,7 @@ export const legalPages: Record<string, InformationPageData> = {
     notice: "Inventaire provisoire. Le gestionnaire de consentement distingue la mesure d’audience, le marketing et l’adaptation régionale. Google Tag Manager n’est chargé qu’après l’autorisation d’au moins une des deux premières catégories. La détection du pays par IP et les appels de conversion ne sont lancés qu’après activation distincte de l’adaptation régionale. La configuration distante du conteneur et les traceurs de ses balises restent à auditer. Cette page ne constitue pas une certification de conformité.",
     actions: [
       { label: "Politique de confidentialité", href: "/politique-de-confidentialite/", style: "secondary" },
-      { label: "Profil public CARBONE · @sudomarc", href: companyProfile, style: "secondary" }
+      { label: "Conditions d’utilisation", href: "/conditions-generales-d-utilisation/", style: "secondary" }
     ],
     sections: [
       {
@@ -234,7 +235,8 @@ export const legalPages: Record<string, InformationPageData> = {
       {
         heading: "Choix et paramètres du navigateur",
         paragraphs: [
-          "Le bandeau propose les choix « Tout accepter », « Tout refuser » et « Personnaliser ». Les préférences de mesure d’audience, de marketing et d’adaptation régionale sont désactivées par défaut ; les éléments strictement nécessaires au fonctionnement restent actifs. Le visiteur peut rouvrir le gestionnaire à tout moment depuis le lien « Gérer mes préférences » du pied de page. Les choix sont mémorisés pendant 180 jours et peuvent être modifiés ou retirés à tout moment.",
+          "Le bandeau propose les choix « Tout accepter », « Tout refuser » et « Personnaliser ». Les préférences de mesure d’audience, de marketing et d’adaptation régionale sont désactivées par défaut et ne sont activées qu’après un choix explicite : ignorer le bandeau ou continuer à naviguer ne vaut pas acceptation, et aucun choix n’est enregistré tant que le visiteur n’a pas cliqué. Le visiteur peut rouvrir le gestionnaire à tout moment depuis le lien « Gérer mes préférences » du pied de page. Les choix exprimés sont mémorisés pendant 180 jours et peuvent être modifiés ou retirés à tout moment.",
+          "Le bandeau concerne uniquement les cookies et traceurs. Il ne remplace pas les conditions générales d’utilisation du site, consultables séparément depuis le pied de page ; accepter ou refuser les cookies ne vaut ni acceptation ni refus de ces conditions.",
           "Les paramètres du navigateur ne remplacent pas un mécanisme de consentement qui serait requis pour certains traceurs. La configuration de Google Tag Manager et le mécanisme de choix des visiteurs doivent être vérifiés et, si nécessaire, corrigés."
         ]
       },
@@ -441,7 +443,7 @@ export const legalPages: Record<string, InformationPageData> = {
     ],
     actions: [
       { label: "Politique de remboursement", href: "/politique-de-remboursement/", style: "secondary" },
-      { label: "Parlons projet", href: "/parlons-projet/", style: "primary" }
+      { label: "Demander un devis (parlons projet)", href: "/parlons-projet/", style: "primary" }
     ]
   },
 
@@ -508,7 +510,7 @@ export const legalPages: Record<string, InformationPageData> = {
     ],
     actions: [
       { label: "Consulter les CGV", href: "/conditions-generales-de-vente/", style: "secondary" },
-      { label: "Présenter une demande", href: "/parlons-projet/", style: "primary" }
+      { label: "Demande de remboursement (e-mail)", href: "mailto:contact@carbone-tech.online?subject=Demande%20de%20remboursement", style: "primary" }
     ]
   }
 };

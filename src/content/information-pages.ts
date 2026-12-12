@@ -123,16 +123,16 @@ export const informationPages: Record<string, InformationPageData> = {
         "style": "secondary"
       },
       {
-        "label": "Assistant Carbone sur ChatGPT",
+        "label": "Choisir un package (assistant ChatGPT)",
         "href": "https://chatgpt.com/b/carbone-technologies",
         "style": "secondary"
       }
     ],
     "sections": [
       {
-        "heading": "Discuter avec l’assistant Carbone",
+        "heading": "Deux assistants, deux rôles",
         "paragraphs": [
-          "Vous pouvez aussi poser vos questions sur les prestations de CARBONE et décrire votre projet à l’assistant officiel Carbone sur ChatGPT, avant d’envoyer votre demande. Le lien est dans les boutons ci-dessus ; la demande de projet et l’email restent les voies officielles pour obtenir un devis."
+          "Pour choisir un package et décrire votre projet, l’assistant officiel Carbone sur ChatGPT vous guide (bouton ci-dessus). Pour le service après-vente, une erreur ou le signalement d’un problème, utilisez le bouton « Support Carbone » en bas à droite du site, ou écrivez à contact@carbone-tech.online. La demande de projet et l’email restent les voies officielles pour obtenir un devis écrit."
         ]
       },
       {
