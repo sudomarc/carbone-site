@@ -117,10 +117,10 @@ const robots = read("robots.txt");
 const sitemap = read("sitemap.xml");
 const llms = read("llms.txt");
 
-assert.match(home, /<title>CARBONE — Sites web, applications et plateformes métier<\/title>/i);
+assert.match(home, /<title>CARBONE — Création de sites web et applications en Guinée<\/title>/i);
 assert.match(home, /<meta name="description" content="[^"]+"/i);
 assert.match(home, /<link rel="canonical" href="https:\/\/carbone-tech\.online\/"\s*\/?>/i);
-assert.match(home, /<meta property="og:image" content="https:\/\/carbone-tech\.online\/carbone-social\.svg"/i);
+assert.match(home, /<meta property="og:image" content="https:\/\/carbone-tech\.online\/icon-512\.png"/i);
 assert.doesNotMatch(
   home,
   /mineral-hero__eyebrow|section-index|section-description|project-total/,

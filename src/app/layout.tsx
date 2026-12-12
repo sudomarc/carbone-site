@@ -13,9 +13,9 @@ import "./motion.css";
 import "./neo-brutalisme.css";
 
 const siteUrl = siteConfig.url + "/";
-const pageTitle = "CARBONE — Sites web, applications et plateformes métier";
+const pageTitle = "CARBONE — Création de sites web et applications en Guinée";
 const pageDescription =
-  "CARBONE conçoit et développe des sites web, des applications web et mobiles et des plateformes métier. Découvrez les prestations et les réalisations du studio.";
+  "CARBONE, studio de développement à Conakry, crée des sites web et des applications pour entreprises, commerces, hôtels, écoles, agences immobilières et particuliers en Guinée.";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -52,12 +52,23 @@ const structuredData = {
       knowsAbout: servicePages.map((service) => service.title),
       sameAs: [siteConfig.githubUrl, "https://chatgpt.com/b/carbone-technologies"],
       email: "contact@carbone-tech.online",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Conakry",
+        addressCountry: "GN",
+      },
+      areaServed: [
+        { "@type": "Country", name: "Guinée" },
+        { "@type": "City", name: "Conakry" },
+      ],
       contactPoint: [
         {
           "@type": "ContactPoint",
           contactType: "project inquiries",
-          url: siteConfig.githubUrl,
-          availableLanguage: ["French"],
+          email: "contact@carbone-tech.online",
+          url: siteUrl + "contact/",
+          areaServed: "GN",
+          availableLanguage: ["French", "English"],
         },
       ],
     },
@@ -115,7 +126,7 @@ export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     images: [{
-      url: "/carbone-social.svg",
+      url: "/icon-512.png",
       width: 512,
       height: 512,
       alt: "CARBONE — Studio numérique indépendant",
@@ -125,7 +136,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: ["/carbone-social.svg"],
+    images: ["/icon-512.png"],
   },
 };
 

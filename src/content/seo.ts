@@ -19,9 +19,9 @@ export const servicePages: ServicePageData[] = [
     title: "Création de sites web",
     shortDescription:
       "Sites vitrines, sites institutionnels, boutiques en ligne et parcours de réservation.",
-    seoTitle: "Création de sites web professionnels",
+    seoTitle: "Création de sites web en Guinée (Conakry)",
     seoDescription:
-      "Sites vitrines, sites institutionnels et boutiques en ligne. Architecture des pages, interface responsive et bases techniques du référencement.",
+      "Création de sites vitrines en Guinée pour hôtels, agences immobilières, écoles, commerces, entreprises et particuliers. Site responsive, rapide et prêt pour Google.",
     intro:
       "Un visiteur doit comprendre rapidement ce que vous faites et savoir quoi faire ensuite. CARBONE conçoit des sites vitrines, institutionnels et e-commerce, avec une structure adaptée à votre offre et à votre public.",
     sections: [
@@ -76,9 +76,9 @@ export const servicePages: ServicePageData[] = [
     title: "Applications web et mobiles",
     shortDescription:
       "Applications web ou mobiles, espaces utilisateurs et outils adaptés à des processus précis.",
-    seoTitle: "Développement d’applications web et mobiles",
+    seoTitle: "Développement d’applications web et mobiles en Guinée",
     seoDescription:
-      "Conception et développement d’applications web et mobiles : comptes, rôles, tableaux de bord, données et fonctions métier définis selon le projet.",
+      "Développement d’applications web et mobiles en Guinée : comptes, rôles, tableaux de bord et outils métier pour entreprises, écoles et organisations.",
     intro:
       "Une application devient utile lorsqu’un site public ne suffit plus à gérer des comptes, des données ou des opérations. CARBONE définit le périmètre, conçoit les parcours et développe l’application pour les plateformes retenues.",
     sections: [
@@ -134,7 +134,7 @@ export const servicePages: ServicePageData[] = [
     title: "Plateformes métier et automatisation",
     shortDescription:
       "Outils de gestion, espaces multi-utilisateurs et échanges entre vos logiciels.",
-    seoTitle: "Plateformes métier et automatisation des processus",
+    seoTitle: "Plateformes métier et automatisation en Guinée",
     seoDescription:
       "Plateformes métier et automatisations pour organiser les opérations, les données et les échanges entre logiciels.",
     intro:
@@ -191,7 +191,7 @@ export const servicePages: ServicePageData[] = [
     title: "Refonte, maintenance et audit",
     shortDescription:
       "Audit, corrections, performances et refonte de sites ou d’applications existants.",
-    seoTitle: "Refonte, audit et maintenance de site web",
+    seoTitle: "Refonte, audit et maintenance de site web en Guinée",
     seoDescription:
       "Diagnostic et amélioration de sites ou d’applications : affichage mobile, performances, corrections, maintenance et bases techniques du référencement.",
     intro:
