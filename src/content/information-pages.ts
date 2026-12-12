@@ -224,6 +224,11 @@ export const informationPages: Record<string, InformationPageData> = {
         "style": "secondary"
       },
       {
+        "label": "Discuter avec l’assistant Carbone sur ChatGPT",
+        "href": "https://chatgpt.com/b/carbone-technologies",
+        "style": "secondary"
+      },
+      {
         "label": "Signaler un problème sur le site",
         "href": "/signaler-un-probleme/",
         "style": "secondary"
@@ -239,7 +244,7 @@ export const informationPages: Record<string, InformationPageData> = {
       {
         "heading": "Contact direct",
         "paragraphs": [
-          "Profil GitHub public : https://github.com/sudomarc.",
+          "Profil GitHub public : https://github.com/sudomarc. Assistant officiel Carbone sur ChatGPT : https://chatgpt.com/b/carbone-technologies — pour discuter de votre projet ou poser une question sur les prestations.",
           "Les demandes envoyées par le formulaire sont acheminées par un service externe de réception de formulaires. Évitez d’y transmettre des informations confidentielles ou des identifiants d’accès."
         ]
       },

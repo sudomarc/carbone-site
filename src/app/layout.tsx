@@ -64,7 +64,11 @@ const structuredData = {
           },
         })),
       },
-      sameAs: [siteConfig.githubUrl, "https://chatgpt.com/b/carbone-technologies"],
+      sameAs: [
+        siteConfig.githubUrl,
+        "https://chatgpt.com/b/carbone-technologies",
+        "https://www.threads.net/@marco__po",
+      ],
       email: "contact@carbone-tech.online",
       address: {
         "@type": "PostalAddress",
