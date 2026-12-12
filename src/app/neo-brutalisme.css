@@ -528,3 +528,36 @@
 :root:not([data-theme]) .service-cta-panel h2, :root:not([data-theme]) .service-cta-panel p { color: var(--ink); }
 :root:not([data-theme]) .service-cta-panel .section-index { color: var(--neo-pop-bright); }
 }
+
+/* Bouton flottant vers l'assistant Carbone (profil business ChatGPT). */
+.carbone-assistant-button {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 18px;
+  border: 3px solid var(--neo-line);
+  background: var(--neo-pop);
+  color: var(--neo-pop-ink);
+  box-shadow: 5px 5px 0 var(--neo-line);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.carbone-assistant-button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--neo-line);
+}
+@media (max-width: 640px) {
+  .carbone-assistant-button {
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 14px;
+    font-size: 14px;
+    box-shadow: 4px 4px 0 var(--neo-line);
+  }
+}
