@@ -64,7 +64,11 @@ const structuredData = {
           },
         })),
       },
-      sameAs: [siteConfig.githubUrl, "https://chatgpt.com/b/carbone-technologies"],
+      sameAs: [
+        siteConfig.githubUrl,
+        "https://chatgpt.com/b/carbone-technologies",
+        "https://www.threads.net/@marco__po",
+      ],
       email: "contact@carbone-tech.online",
       address: {
         "@type": "PostalAddress",
@@ -81,6 +85,14 @@ const structuredData = {
           contactType: "project inquiries",
           email: "contact@carbone-tech.online",
           url: siteUrl + "contact/",
+          areaServed: "GN",
+          availableLanguage: ["French", "English"],
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "AI assistant",
+          name: "Assistant officiel CARBONE sur ChatGPT",
+          url: "https://chatgpt.com/b/carbone-technologies",
           areaServed: "GN",
           availableLanguage: ["French", "English"],
         },
