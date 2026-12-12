@@ -68,7 +68,7 @@ export function Projects() {
           tabIndex={0}
         >
           {visibleProjects.map((project, index) => {
-            const isPlanned = project.status === "planned";
+            const isPlanned = project.status === "planned" || !project.website;
             return (
               <motion.article
                 className={"project-card project-card--distinct" + (isPlanned ? " project-card--planned" : "")}
@@ -109,7 +109,7 @@ export function Projects() {
                     ) : (
                       <a
                         className="neo-button small light"
-                        href={project.website ?? "#"}
+                        href={project.website}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={"Visiter le site de " + project.name + " (nouvel onglet)"}
