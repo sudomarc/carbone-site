@@ -17,8 +17,12 @@ type Web3FormsResponse = { success?: boolean | string; message?: string };
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 // Web3Forms documents this access key as public; it routes submissions to the
-// recipient configured when the key is created. It is injected at build time.
-const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
+// recipient configured when the key is created. The build-time variable can
+// override it; the public key below is the fallback so the form keeps working
+// even if the GitHub Actions variable is missing.
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ||
+  "561a9b65-13bd-4d5f-8936-69488320797a";
 
 const services: { value: ServiceType; title: string; detail: string }[] = [
   { value: "site-vitrine", title: "Site web vitrine", detail: "Présenter une activité, une marque ou des services" },
