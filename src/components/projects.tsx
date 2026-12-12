@@ -27,7 +27,7 @@ export function Projects() {
         <div className="section-heading section-heading--title-only">
           <div>
             <h2 id="projets-title" className="section-title">Des projets que vous pouvez consulter.</h2>
-            <p className="section-description">
+            <p className="project-intro-copy">
               Réalisations publiées et concepts en préparation : chaque projet est identifié clairement.
             </p>
           </div>
