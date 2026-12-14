@@ -69,7 +69,7 @@ Les préférences visuelles du propriétaire du skill peuvent servir de source d
 
 - Le néo-brutalisme, les bordures épaisses, les ombres dures, les grilles asymétriques et les titres très expressifs ne conviennent pas nécessairement à un site institutionnel, médical, financier, administratif ou à une marque au positionnement doux ou luxueux.
 - Une interface sobre, dense, éditoriale, ludique, minimaliste, expressive, institutionnelle ou commerciale peut être la bonne solution selon le contexte.
-- Ne jamais imposer la palette, le logo, les polices, les motifs ou le ton d'une autre marque. Ne pas réutiliser les couleurs propres à CARBONE sur un projet tiers, sauf demande explicite.
+- Ne jamais imposer la palette, le logo, les polices, les motifs ou le ton d'une autre marque. Ne pas réutiliser les signes distinctifs d'un autre produit sur un projet tiers, sauf demande explicite.
 - Construire une palette dédiée à partir de l'identité du produit ; centraliser les couleurs dans des tokens.
 - Choisir les polices pour leur lisibilité, leur caractère, leur couverture linguistique et leur disponibilité réelle.
 - Les bordures, ombres, rayons, textures et effets doivent former un système cohérent, pas une accumulation d'effets.
