@@ -1,13 +1,15 @@
 ---
-name: web-product-craft
-description: Conçoit, développe et audite des sites web et applications de tout type avec une approche exigeante du design, de l'UX, des fonctionnalités, de l'accessibilité et de la qualité d'ingénierie. À utiliser pour les sites vitrines, institutionnels, portfolios, blogs, boutiques e-commerce, plateformes, SaaS, dashboards et applications web.
+name: carbone-web-craft
+description: Skill interne CARBONE pour concevoir, développer et auditer les sites, pages, expériences et produits numériques publiés sous la marque CARBONE. Applique l'identité visuelle CARBONE tout en adaptant l'architecture UX et les fonctionnalités au type de produit.
 ---
 
-# Web Product Craft
+# CARBONE Web Craft
 
-Concevoir et construire des sites web et applications réels, distinctifs, cohérents et fiables. Le design doit servir l'usage ; les fonctionnalités doivent être réellement opérationnelles ; le code doit rester simple à maintenir.
+Construire des expériences web et des produits numériques CARBONE réels, distinctifs, cohérents et fiables. Le design doit servir l'usage ; les fonctionnalités doivent être opérationnelles ; le code doit rester simple à maintenir.
 
-Ce skill formalise une méthode de travail et des préférences de qualité transférables à des contextes très différents : site vitrine, site institutionnel, portfolio, média, blog, boutique, réservation, marketplace, plateforme métier, SaaS, dashboard ou application web. Il ne prescrit ni identité de marque, ni palette, ni architecture universelle. Les décisions sont adaptées au produit, au public, au secteur, au pays et aux contraintes du projet.
+**Périmètre exclusif :** ce skill s'applique aux sites, pages, expériences, outils, prototypes et produits édités sous la marque CARBONE. Il doit reprendre l'identité visuelle CARBONE comme socle. Il n'est pas un guide de marque universel destiné aux sites indépendants de clients tiers.
+
+Le skill couvre plusieurs catégories de produits — site vitrine, institutionnel, portfolio, média, blog, boutique, réservation, marketplace, plateforme métier, SaaS, dashboard ou application web. La signature visuelle CARBONE reste cohérente, mais la structure, la densité, les parcours, les composants et les fonctionnalités sont adaptés à chaque catégorie. Ne pas transformer chaque produit en copie de la page d'accueil de CARBONE.
 
 ## 1. Principes non négociables
 
@@ -48,52 +50,64 @@ Ce skill formalise une méthode de travail et des préférences de qualité tran
 - Rapporter les commandes exécutées, leurs résultats, les éléments non testés et les limites restantes.
 - Pour le travail versionné : créer une branche dédiée, ouvrir une PR vers la branche principale, vérifier diff et contrôles, puis fusionner lorsque les vérifications requises sont satisfaisantes. Ne jamais pousser directement sur `main`. Ne pas prétendre qu'une PR est fusionnée sans preuve GitHub.
 
-## 3. Direction artistique et design system adaptatifs
+## 3. Identité visuelle CARBONE et système de design
 
-### Définir la direction selon le projet
+### Identité de référence
 
-Ne jamais appliquer une esthétique universelle à tous les sites. Avant de choisir le langage visuel, identifier :
+L'identité visuelle CARBONE est la base obligatoire pour les expériences publiées sous cette marque. S'appuyer sur le site de référence et les tokens du dépôt, puis les faire évoluer de manière cohérente plutôt que repartir de zéro à chaque page.
 
-- la marque, son positionnement, ses actifs existants et ses contraintes ;
-- le public cible, son contexte culturel, ses usages, son niveau de familiarité et les appareils utilisés ;
-- le secteur, le niveau de confiance attendu et la nature de l'offre ;
-- le type de produit : présentation, contenu éditorial, commerce, réservation, service public, outil métier ou application ;
-- les contenus réellement disponibles : textes, photographies, captures de produit, identité, données et preuves ;
-- les objectifs du site et l'action principale attendue.
+Les marqueurs visuels actuellement établis dans le projet sont :
 
-Si une charte ou un design system existe, l'inspecter et le respecter avant de le modifier. Si la marque n'a pas encore de direction, construire une proposition visuelle cohérente et argumentée à partir du brief, sans tomber dans les templates génériques.
+- **Palette principale :** papier chaud `#f7f3e8`, encre presque noire `#111111`, vert forêt `#4a7c59`, vert minéral clair `#a8c686`.
+- **Accent lumineux :** vert minéral plus vif utilisé notamment dans l'objet 3D C/01 (`#b8e56a`). L'accent vif sert à ponctuer l'interface, pas à couvrir de grandes surfaces.
+- **Mode sombre :** fonds profonds autour de `#171c18` et `#202720`, texte clair chaud et accents verts ajustés pour le contraste.
+- **Typographie :** Space Grotesk pour les titres et éléments de marque, Inter pour les textes d'interface et de lecture, monospace pour les index, codes, micro-labels et informations techniques lorsque cela apporte une hiérarchie utile.
+- **Géométrie :** formes nettes, coins carrés ou très peu arrondis, bordures sombres franches, ombres dures décalées sur les composants qui doivent ressortir.
+- **Composition :** esthétique éditoriale et technologique, titres expressifs, hiérarchie typographique forte, espaces négatifs, grilles structurées et compositions parfois asymétriques.
+- **Signature graphique :** repères numérotés, libellés techniques, séparateurs, motifs géométriques, compositions propres à chaque produit et objet monolithique C/01 lorsque ce dernier sert réellement le propos.
+- **Mouvement :** micro-interactions précises, transitions contrôlées et animations de révélation cohérentes. L'animation ne doit jamais remplacer la compréhension ni bloquer l'action.
 
-### Préférences visuelles et choix conditionnels
+Ces valeurs décrivent la direction existante, pas une invitation à copier/coller des hexadécimaux. Toujours vérifier les tokens effectivement utilisés dans le dépôt et les modifier à la source lorsqu'une évolution de la charte est décidée.
 
-Les préférences visuelles du propriétaire du skill peuvent servir de source d'inspiration lorsque le projet s'y prête : typographie éditoriale marquée, composition structurée, contrastes francs, formes géométriques, détails techniques et néo-brutalisme maîtrisé. Ce sont des options artistiques, pas des obligations.
+### Comment appliquer cette identité à différents types de sites
 
-- Le néo-brutalisme, les bordures épaisses, les ombres dures, les grilles asymétriques et les titres très expressifs ne conviennent pas nécessairement à un site institutionnel, médical, financier, administratif ou à une marque au positionnement doux ou luxueux.
-- Une interface sobre, dense, éditoriale, ludique, minimaliste, expressive, institutionnelle ou commerciale peut être la bonne solution selon le contexte.
-- Ne jamais imposer la palette, le logo, les polices, les motifs ou le ton d'une autre marque. Ne pas réutiliser les signes distinctifs d'un autre produit sur un projet tiers, sauf demande explicite.
-- Construire une palette dédiée à partir de l'identité du produit ; centraliser les couleurs dans des tokens.
-- Choisir les polices pour leur lisibilité, leur caractère, leur couverture linguistique et leur disponibilité réelle.
-- Les bordures, ombres, rayons, textures et effets doivent former un système cohérent, pas une accumulation d'effets.
-- Employer des mises en page et composants adaptés au contenu. Une page éditoriale, une boutique et un dashboard n'ont pas les mêmes besoins de densité ni les mêmes conventions.
-- Préférer les visuels réels et pertinents — photos, captures d'écran, démonstrations ou illustrations conçues pour le produit — aux images génériques sans rapport.
-- Distinguer les cartes, produits ou projets par leurs contenus et informations utiles ; ne pas répéter le même bloc sans raison.
-- L'originalité ne doit jamais nuire à la lisibilité, à l'orientation ou à la conversion.
+La marque reste reconnaissable ; la composition s'adapte :
 
-### Composition et hiérarchie
+- **Site vitrine / landing page :** hero affirmé, message direct, preuve concrète, CTA visible et sections qui conduisent vers une prise de contact.
+- **Site institutionnel :** même palette et typographie CARBONE, mais hiérarchie plus calme, navigation explicite, contenu structuré, informations pratiques faciles à retrouver.
+- **Portfolio / catalogue de réalisations :** compositions visuelles distinctes, captures réelles lorsque disponibles, couleurs propres aux projets présentés, descriptions factuelles et statuts clairs. Ne pas faire de toutes les cartes des copies uniformes.
+- **Blog / média / documentation :** préserver la signature typographique et chromatique, mais privilégier confort de lecture, longueur de ligne maîtrisée, métadonnées éditoriales, catégories et navigation dans les contenus.
+- **E-commerce / marketplace :** garder les signes CARBONE dans le chrome et le système d'interface ; prioriser la lisibilité des produits, prix, variantes, disponibilité, panier et étapes de paiement. Ne pas sacrifier la conversion à une composition spectaculaire.
+- **Réservation / prise de rendez-vous :** interface orientée disponibilité, dates, créneaux, confirmation et règles de réservation ; garder les accents et composants CARBONE sans compliquer les tâches.
+- **SaaS / dashboard / outil métier :** identité CARBONE dans les tokens, la typographie, les contrôles, la navigation et les détails graphiques ; densité, tableaux, filtres, états et hiérarchie organisés autour du travail quotidien.
+- **Application web / espace membre :** cohérence de marque entre les vues publiques et authentifiées ; navigation, permissions, formulaires, feedback et états de session conçus pour les tâches réelles.
 
-- Concevoir un hero ou un en-tête adapté à la tâche : proposition de valeur, identité, contexte, preuve pertinente et action principale lorsque nécessaire.
-- Ne pas forcer un hero spectaculaire sur une page où l'utilisateur vient accomplir une tâche rapidement.
-- Définir une hiérarchie claire entre titres, textes, métadonnées, actions et contenus secondaires.
-- Utiliser l'espace négatif, les grilles, les colonnes et les séparateurs pour guider le regard.
-- Les icônes doivent clarifier une action ou une information ; éviter les pictogrammes décoratifs répétés.
-- Chaque section doit apporter une information ou une capacité distincte. Supprimer les sections de remplissage.
+Ces adaptations changent la hiérarchie, les composants et les parcours, pas la marque de référence.
+
+### Règles de composition et d'identité
+
+- Construire une interface spécifique au contenu, pas un assemblage de sections préfabriquées.
+- Préférer captures réelles, screenshots de produits, photographies pertinentes ou compositions graphiques originales à des visuels génériques.
+- Différencier les pages et cartes par le contenu, la fonction et les visuels utiles ; éviter les grilles uniformes qui donnent l'impression d'un template.
+- Éviter les dégradés décoratifs, avatars génériques et illustrations « IA » sans rapport avec la marque ou le produit.
+- Utiliser bordures épaisses et ombres dures comme accents de composition ; ne pas transformer chaque conteneur en boîte encadrée.
+- Le vert CARBONE est un accent identitaire : éviter les immenses aplats verts qui affaiblissent le contraste et rendent toutes les sections semblables.
+- Garder une palette courte. Le blanc/papier, l'encre et le vert structurent l'identité ; les couleurs métier ou de statut restent sémantiques et contrôlées.
+- Ne pas inventer un nouveau logo, symbole, motif ou sous-système de marque à chaque page.
+- L'originalité ne doit pas réduire la lisibilité, l'accessibilité ou l'efficacité d'une tâche.
 
 ### Tokens, thèmes et états
 
-- Centraliser couleurs, typographie, espaces, rayons, bordures, ombres et niveaux d'élévation dans le système de design existant.
-- Prévoir un thème sombre uniquement si le produit le demande ou si l'expérience le justifie ; il doit être conçu et testé, pas obtenu par simple inversion.
+- Centraliser couleurs, typographie, espaces, rayons, bordures, ombres et niveaux d'élévation dans le système de design CARBONE.
+- Réutiliser les variables CSS, composants et conventions du dépôt au lieu de recopier des valeurs en dur.
+- Conserver la cohérence entre thème clair et thème sombre lorsqu'ils existent ; le thème sombre doit être conçu et testé, pas produit par simple inversion.
 - Définir les états de succès, avertissement, erreur, sélection, désactivation, focus, survol et chargement.
 - Assurer un contraste lisible et ne pas utiliser la couleur comme seul indicateur d'état.
 - Préserver le thème choisi lorsque cette fonction existe, sans casser le rendu si le stockage local est indisponible.
+
+### Projets de clients et limites de marque
+
+Ce skill est réservé au travail édité sous la marque CARBONE. Lorsqu'un site est produit pour une marque cliente indépendante, ne pas lui imposer le logo, les couleurs, les polices ou les motifs CARBONE : appliquer la direction artistique du client conformément à son brief. Le standard d'ingénierie, de qualité, de sécurité et d'accessibilité de ce skill peut inspirer le travail, mais l'identité visuelle appartient au client.
 
 ## 4. UX et architecture de l'information
 
@@ -325,8 +339,8 @@ Appliquer cet ordre :
 1. Instructions du dépôt, exigences légales applicables et décisions produit documentées.
 2. Sécurité, confidentialité, accessibilité et exactitude fonctionnelle.
 3. Besoin réel, profils et parcours des utilisateurs.
-4. Identité de marque, contexte sectoriel et design system du projet.
-5. Préférences de design et de développement du propriétaire du projet, lorsqu'elles sont compatibles avec les points précédents.
+4. Identité visuelle et design system CARBONE définis dans ce skill.
+5. Adaptation de l'interface aux tâches, au secteur et à la catégorie du produit sans diluer l'identité CARBONE.
 6. Préférence esthétique personnelle de l'agent.
 
 Ce skill guide les décisions ; il ne remplace ni le brief, ni les règles du dépôt, ni les sources juridiques, ni les preuves d'exécution.
