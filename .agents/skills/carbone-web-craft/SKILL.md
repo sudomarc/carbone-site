@@ -183,7 +183,51 @@ Pour chaque route indexable :
 
 Les pages de concepts, démos et projets en préparation doivent être étiquetées comme telles. Ne jamais transformer un concept, un prototype, un client potentiel ou une métrique illustrative en réalisation commerciale vérifiée.
 
-## 6. Mouvement, 3D et micro-interactions
+## 6. Footer et informations légales
+
+Le footer fait partie du parcours de confiance et de la conformité du site. Ne pas le traiter comme une simple zone décorative ni oublier ses informations légales lors d'une création, d'une refonte ou d'un audit.
+
+### Structure du footer
+
+- Prévoir un groupe clairement identifié, par exemple **Informations légales** ou **Légal**, distinct des liens de navigation, services et ressources.
+- Inclure les liens légaux réellement applicables à l'activité, au pays d'établissement, aux marchés visés et au type de service proposé. Ne pas copier mécaniquement une liste juridique d'un autre pays.
+- Selon le contexte, prévoir les pages ou accès suivants :
+  - Mentions légales / identification de l'éditeur.
+  - Politique de confidentialité / protection des données.
+  - Politique de cookies et accès permanent aux préférences de consentement lorsque des cookies ou traceurs soumis au consentement sont utilisés.
+  - Conditions générales d'utilisation (CGU) lorsqu'un service, compte ou espace utilisateur le justifie.
+  - Conditions générales de vente (CGV), conditions de prestation ou contrat lorsqu'un produit ou service est commercialisé.
+  - Politique de rétractation, annulation, livraison, remboursement ou résiliation lorsque le droit applicable et le modèle commercial l'exigent.
+  - Contact professionnel, assistance ou procédure de réclamation lorsque pertinent.
+- Afficher une ligne de droits d'auteur avec l'année courante générée dynamiquement et le nom commercial ou l'entité réellement exploitante, sans inventer de société ou de forme juridique.
+- Garder ces liens accessibles sur mobile. Une liste repliable est acceptable si son intitulé, son état et son contenu restent utilisables au clavier et avec les technologies d'assistance.
+
+### Exactitude juridique
+
+- Identifier les juridictions pertinentes avant de rédiger ou modifier les pages : pays de l'exploitant, pays ciblés, type de client (consommateur ou professionnel), nature du service et éventuel traitement transfrontalier.
+- Vérifier les obligations actuelles auprès de sources officielles et primaires. Le contenu juridique varie selon le pays et peut évoluer ; ne pas inventer une obligation, une exemption, un délai, une autorité, une adresse ou une garantie.
+- Les mentions légales doivent présenter les informations d'identification exigées pour l'exploitant et l'hébergement : identité ou dénomination réelle, statut/form juridique si applicable, adresse professionnelle, contact, responsable de publication et hébergeur lorsque ces informations sont requises. Ne pas fabriquer de numéro d'enregistrement, d'identifiant fiscal ou de responsable.
+- Distinguer nom de marque, nom commercial, personne physique exploitante et société juridiquement constituée. Ne jamais présenter une marque comme une société autonome si ce statut n'est pas confirmé.
+- Ne pas exposer volontairement une donnée personnelle privée non nécessaire ; vérifier cependant les obligations d'identification applicables et documenter ce qui doit encore être régularisé. Ne pas remplacer une information juridiquement requise par un simple lien de réseau social.
+- La politique de confidentialité doit refléter les flux réels : données collectées, finalités, bases juridiques lorsqu'elles s'appliquent, destinataires et sous-traitants, durées de conservation, transferts, droits et moyen de contact. Ne pas promettre une suppression, une confidentialité ou une conformité qui n'est pas vérifiée.
+- La politique de cookies doit correspondre aux traceurs réellement présents : catégories, finalités, fournisseurs, durées et mécanisme de choix. Le lien « Gérer mes préférences » doit rouvrir le vrai panneau de consentement ; un lien vers une page statique ne le remplace pas.
+- Les CGU/CGV et politiques commerciales doivent correspondre aux contrats, au parcours de commande, aux prix, aux paiements, aux livrables, à la maintenance, à la résiliation et aux remboursements réellement proposés. Ne pas copier des clauses qui ne correspondent pas au service.
+- Si des informations sont inconnues, les marquer comme à confirmer et les signaler au propriétaire du projet. Ne pas présenter une page provisoire comme complète, ni affirmer « conforme » simplement parce qu'un ensemble de liens apparaît dans le footer. Pour une question juridique à enjeu, demander une validation qualifiée dans la juridiction concernée.
+
+### Contrôle du footer avant livraison
+
+- Ouvrir chaque lien légal et vérifier qu'il mène à la bonne route, que la page existe et qu'elle n'est ni vide ni en erreur.
+- Comparer le footer, le sitemap, les métadonnées et les routes exportées pour repérer les liens morts ou pages manquantes.
+- Vérifier que le footer apparaît sur les pages pertinentes, y compris les pages de formulaire, d'aide, de paiement ou d'authentification selon l'architecture.
+- Tester l'accès au clavier, l'indicateur de focus, les groupes repliables et l'accès aux préférences de cookies sur mobile et desktop.
+- Vérifier que les libellés du footer et les titres des pages de destination sont cohérents et compréhensibles.
+- Ne pas masquer les informations légales derrière un menu peu visible, un compte utilisateur ou un bandeau de cookies.
+
+### Attention particulière au site CARBONE
+
+Le dépôt contient déjà un groupe **Informations légales** dans le footer, avec des routes pour les mentions légales, la confidentialité, les cookies, les CGU, les CGV et les remboursements, ainsi qu'un accès aux préférences de cookies. Toutefois, le contenu de certaines pages juridiques signale explicitement un statut provisoire et des informations d'identification ou de traitement restant à confirmer. Préserver cette transparence : la présence des routes ne prouve pas que les informations sont complètes ni que le site est juridiquement conforme. Ne retirer ces réserves qu'après vérification factuelle et validation adaptée.
+
+## 7. Mouvement, 3D et micro-interactions
 
 - L'animation doit clarifier une transition, donner un retour ou renforcer une identité ; pas ralentir une tâche.
 - Préférer des transitions courtes, cohérentes et interruptibles.
@@ -194,7 +238,7 @@ Les pages de concepts, démos et projets en préparation doivent être étiquet�
 - Prévoir un chemin fonctionnel même si WebGL, IntersectionObserver ou une API moderne n'est pas disponible.
 - Éviter les animations simultanées sur trop d'éléments ou les effets qui dégradent le scroll et la lisibilité.
 
-## 7. Accessibilité et qualité technique
+## 8. Accessibilité et qualité technique
 
 - Utiliser les éléments HTML sémantiques et des labels explicites.
 - Garantir l'accès clavier, un focus visible, un ordre de tabulation logique et une gestion correcte du focus dans les menus, dialogs et wizards.
@@ -207,7 +251,7 @@ Les pages de concepts, démos et projets en préparation doivent être étiquet�
 - Garder TypeScript strict lorsque le projet l'utilise ; éviter `any` non justifié, casts fragiles et duplication de types métier.
 - Respecter les conventions de routing, de données, de cache et de rendu du framework déjà en place.
 
-## 8. Vérification attendue
+## 9. Vérification attendue
 
 Avant de déclarer une tâche terminée, vérifier selon le périmètre :
 
@@ -237,7 +281,7 @@ Avant de déclarer une tâche terminée, vérifier selon le périmètre :
 
 Ne jamais annoncer « testé », « corrigé », « fonctionnel », « déployé » ou « vérifié » sans preuve correspondante. Si un test n'a pas pu être exécuté, le dire explicitement.
 
-## 9. Priorités en cas de conflit
+## 10. Priorités en cas de conflit
 
 Appliquer cet ordre :
 
