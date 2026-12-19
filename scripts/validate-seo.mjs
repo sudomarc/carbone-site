@@ -192,7 +192,7 @@ assert.ok(
   "The four homepage section headings must use the compact title-only layout."
 );
 
-assert.ok(projectPage.includes("<title>Parlons projet — Formules et brief personnalisé | CARBONE</title>"), "Project intake page title is missing.");
+assert.ok(projectPage.includes("<title>Parlons projet — Formules et demande courte | CARBONE</title>"), "Project intake page title is missing.");
 assert.ok(projectPage.includes('<link rel="canonical" href="https://carbone-tech.online/parlons-projet/"'), "Project intake page canonical URL is missing.");
 assert.doesNotMatch(
   projectPage,
@@ -207,14 +207,14 @@ assert.doesNotMatch(
 );
 assert.match(projectPage, /https:\/\/api\.web3forms\.com\/submit/);
 assert.ok(projectPage.includes('href="/politique-de-confidentialite/"'), "Project form consent must link to the privacy policy.");
-for (const step of [1, 2, 3, 4, 5]) {
-  assert.ok(projectPage.includes('data-wizard-step="' + step + '"'), "The project brief must render wizard step " + step + ".");
+for (const step of [1, 2, 3]) {
+  assert.ok(projectPage.includes('data-wizard-step="' + step + '"'), "The short request must render wizard step " + step + ".");
 }
-assert.match(projectPage, /Progression du brief projet/);
-assert.match(projectPage, /aria-valuemax="5"/);
+assert.match(projectPage, /Progression de la demande/);
+assert.match(projectPage, /aria-valuemax="3"/);
 const contactSource = readFileSync(join(process.cwd(), "src/components/contact.tsx"), "utf8");
 assert.ok(
-  contactSource.includes('disabled={!selectedService || submitting || (projectWizard && currentWizardStep !== 5)}'),
+  contactSource.includes('currentWizardStep === TOTAL_STEPS'),
   "The project form must prevent submission before the final wizard step."
 );
 assert.doesNotMatch(
@@ -311,7 +311,7 @@ for (const offer of [
 ]) {
   assert.ok(projectPage.includes(offer), "Project intake is missing project package: " + offer);
 }
-assert.ok(projectPage.includes('name="budget"'), "Project form must send the selected package price or discussion choice.");
+assert.ok(projectPage.includes('name="budget_range"'), "Project form must send the selected package price or discussion choice.");
 assert.ok(!home.includes('id="contact"'), "The homepage must not contain the removed contact section.");
 assert.ok(projectPage.includes('id="contact"'), "Project intake form anchor is missing.");
 assert.ok(projectPage.includes('id="offres"'), "Pricing offers anchor is missing.");

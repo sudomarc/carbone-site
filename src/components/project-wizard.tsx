@@ -56,9 +56,9 @@ export function ProjectWizard() {
           </h1>
           <p className="project-intake-lede">
             {showForm
-              ? "Répondez à quelques étapes courtes. Vous pourrez revenir en arrière avant l’envoi."
+              ? "Trois étapes courtes : votre besoin, votre budget si vous en avez un, votre numéro WhatsApp. Le détail se fera dans l’échange."
               : showMaintenancePlans
-                ? "Comparez les trois forfaits. Après votre sélection, vous retrouverez le formulaire habituel."
+                ? "Comparez les trois forfaits. Après votre sélection, trois étapes courtes suffisent."
                 : "Choisissez le package adapté à votre projet. Vous pourrez aussi sélectionner un forfait de maintenance."}
           </p>
           {showForm && (

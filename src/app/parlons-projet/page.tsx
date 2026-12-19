@@ -4,9 +4,9 @@ import { Header } from "@/components/header";
 import { ProjectWizard } from "@/components/project-wizard";
 import { siteConfig } from "@/content/site";
 
-const pageTitle = "Parlons projet — Formules et brief personnalisé";
+const pageTitle = "Parlons projet — Formules et demande courte";
 const pageDescription =
-  "Choisissez une formule de projet ou un forfait de maintenance, puis décrivez votre besoin dans le formulaire.";
+  "Choisissez une formule, puis envoyez votre demande en trois étapes courtes : besoin, budget facultatif, numéro WhatsApp.";
 
 export const metadata: Metadata = {
   title: pageTitle,

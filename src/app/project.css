@@ -634,3 +634,27 @@
     transition: none;
   }
 }
+
+/* Short request flow: keep every step readable on the light panel. */
+.project-intake-form .form-section legend,
+.project-intake-form .form-label,
+.project-intake-form .form-service-option,
+.project-intake-form .form-service-copy strong {
+  color: var(--ink);
+}
+
+.project-intake-form .contact-inquiry-summary {
+  color: var(--paper);
+}
+
+.project-intake-form .contact-inquiry-summary > span,
+.project-intake-form .contact-inquiry-summary p,
+.project-intake-form .contact-inquiry-summary small {
+  color: inherit;
+  opacity: 0.88;
+}
+
+.project-intake-form .contact-inquiry-summary a {
+  color: inherit;
+  text-decoration: underline;
+}
