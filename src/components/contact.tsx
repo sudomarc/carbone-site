@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { siteConfig } from "@/content/site";
 import {
@@ -24,52 +25,29 @@ const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ||
   "561a9b65-13bd-4d5f-8936-69488320797a";
 
+// Parcours court adapté : un besoin, un budget facultatif, un numéro WhatsApp.
+// Le brief complet se fait après le premier échange, pas avant.
 const services: { value: ServiceType; title: string; detail: string }[] = [
-  { value: "site-vitrine", title: "Site web vitrine", detail: "Présenter une activité, une marque ou des services" },
-  { value: "ecommerce", title: "E-commerce / réservation", detail: "Vendre, réserver ou prendre des commandes en ligne" },
-  { value: "application-web", title: "Application web", detail: "Créer un outil interactif accessible par navigateur" },
-  { value: "application-mobile", title: "Application mobile", detail: "Développer une application Android ou iOS" },
-  { value: "plateforme", title: "Plateforme métier / SaaS", detail: "Centraliser une activité et ses opérations" },
-  { value: "refonte", title: "Refonte de site existant", detail: "Moderniser le design, les contenus ou les fonctionnalités" },
-  { value: "automatisation", title: "Automatisation / intégration", detail: "Connecter des outils et supprimer les tâches répétitives" },
-  { value: "audit", title: "Audit / maintenance", detail: "Corriger ou améliorer un produit existant" },
-  { value: "conseil", title: "Conseil / cadrage", detail: "Clarifier le besoin et définir la bonne solution" },
-  { value: "autre", title: "Autre demande", detail: "Un besoin spécifique qui ne figure pas dans la liste" },
+  { value: "site-vitrine", title: "Présenter mon activité", detail: "Un site qui présente votre activité, votre marque ou vos services" },
+  { value: "ecommerce", title: "Vendre ou recevoir des réservations", detail: "Vendre, réserver ou prendre des commandes en ligne" },
+  { value: "refonte", title: "Refaire mon site actuel", detail: "Moderniser le design, les contenus ou les fonctionnalités" },
+  { value: "application-web", title: "Un espace client ou une application", detail: "Un outil interactif pour vos clients ou votre équipe" },
+  { value: "audit", title: "Corriger ou entretenir l’existant", detail: "Bugs, lenteurs, mises à jour, évolutions" },
+  { value: "conseil", title: "Je ne sais pas encore", detail: "On clarifie le besoin ensemble, sans engagement" },
 ];
 
-const websitePages = ["Accueil", "À propos", "Services", "Catalogue / portfolio", "Actualités / blog", "Contact", "Espace client", "Espace membre"];
-const websiteFeatures = ["Formulaire de contact avancé", "Prise de rendez-vous", "Multilingue", "Galerie / portfolio", "Actualités / blog", "Espace d'administration", "Statistiques de fréquentation", "Chat / WhatsApp"];
-const ecommerceFeatures = ["Catalogue de produits ou services", "Panier et commande", "Paiement en ligne", "Livraison / suivi de commande", "Gestion des stocks", "Réservation de créneaux", "Codes promo / réductions", "Espace client et historique"];
-const applicationFeatures = ["Création de comptes et connexion", "Rôles et permissions", "Tableau de bord", "Notifications e-mail / push", "Messagerie / chat", "Paiements et abonnements", "Géolocalisation / cartes", "QR codes / codes-barres", "Rapports et statistiques", "Import / export de données"];
-const integrations = ["Paiement mobile / passerelle de paiement", "WhatsApp / SMS", "Comptabilité / facturation", "CRM / gestion commerciale", "Google Workspace / Microsoft 365", "API d'un service existant", "Automatisation de tâches", "Synchronisation de données"];
-const auditNeeds = ["Corrections de bugs", "Amélioration des performances", "Mises à jour et dépendances", "Responsive / affichage mobile", "Référencement naturel (SEO)", "Maintenance et évolutions"];
-const designStyles = ["Moderne et minimaliste", "Professionnel / institutionnel", "Premium / élégant", "Créatif / audacieux", "Neobrutaliste", "Je ne sais pas encore"];
-const deadlines = ["Dès que possible", "Dans le mois", "Sous 1 à 3 mois", "Sous 3 à 6 mois", "Plus tard / flexible", "Je ne sais pas encore"];
-const multiValueFields = ["website_pages", "website_features", "ecommerce_features", "application_features", "integrations", "audit_needs", "design_style"];
+const budgetRanges = [
+  "Moins de 2 500 000 GNF",
+  "2 500 000 à 5 000 000 GNF",
+  "Plus de 5 000 000 GNF",
+  "Je préfère en discuter",
+];
 
 const emailFieldLabels: Record<string, string> = {
   service: "Type de demande",
   project_name: "Projet / activité",
-  current_website: "Site actuel",
-  website_pages: "Pages souhaitées",
-  website_features: "Fonctionnalités du site",
-  catalogue_size: "Taille du catalogue",
-  sales_model: "Mode de vente",
-  ecommerce_features: "Fonctionnalités e-commerce",
-  target_platform: "Plateforme souhaitée",
-  estimated_users: "Nombre d’utilisateurs estimé",
-  application_features: "Fonctionnalités de l’application",
-  existing_tools: "Outils utilisés actuellement",
-  integrations: "Intégrations / automatisations",
-  audit_needs: "Points à traiter",
-  project_description: "Description du projet",
-  references: "Sites de référence",
-  budget: "Budget envisagé",
-  package_choice: "Package ou discussion",
-  deadline: "Délai souhaité",
-  design_style: "Direction visuelle",
+  budget_range: "Budget envisagé",
   name: "Nom du contact",
-  company: "Entreprise / organisation",
   email: "E-mail de réponse",
   phone: "Téléphone / WhatsApp",
   preferred_contact: "Moyen de contact préféré",
@@ -82,20 +60,8 @@ const emailFieldLabels: Record<string, string> = {
   reference_rate: "Taux de référence",
   reference_rate_date: "Date du taux de référence",
   initial_package: "Package initial avant adaptation",
+  package_choice: "Package ou discussion",
 };
-
-function ChoiceGrid({ name, label, options }: { name: string; label: string; options: string[] }) {
-  return (
-    <div className="form-choice-grid" role="group" aria-label={label}>
-      {options.map((option) => (
-        <label className="form-choice" key={option}>
-          <input type="checkbox" name={name} value={option} />
-          <span>{option}</span>
-        </label>
-      ))}
-    </div>
-  );
-}
 
 function FormField({ label, children, hint, required = false }: {
   label: string; children: ReactNode; hint?: string; required?: boolean;
@@ -126,11 +92,11 @@ const allPricingOffers: PricingOffer[] = [
 
 const wizardStepTitles = [
   "De quoi avez-vous besoin ?",
-  "Périmètre du projet",
-  "Description du projet",
-  "Calendrier et direction visuelle",
-  "Vos coordonnées",
+  "Vous avez un budget en tête ?",
+  "On vous répond sur WhatsApp ?",
 ] as const;
+
+const TOTAL_STEPS = wizardStepTitles.length;
 
 function subscribeToLocation(callback: () => void) {
   window.addEventListener("popstate", callback);
@@ -192,11 +158,6 @@ function updateInquiryUrlToCustom(sourceOfferCode?: string) {
   window.dispatchEvent(new Event("carbone:locationchange"));
 }
 
-function clearInquiryUrl() {
-  window.history.replaceState({}, "", window.location.pathname + window.location.hash);
-  window.dispatchEvent(new Event("carbone:locationchange"));
-}
-
 function formatMoney(amount: number, currency: string) {
   try {
     return new Intl.NumberFormat("fr-FR", {
@@ -238,6 +199,7 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
   );
   const [manualSelectedService, setManualSelectedService] = useState<ServiceType | "">("");
   const [manualSelectedOfferCode, setManualSelectedOfferCode] = useState<string | null>(null);
+  const [budgetChoice, setBudgetChoice] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submissionState, setSubmissionState] = useState<"idle" | "success" | "error">("idle");
   const [submissionMessage, setSubmissionMessage] = useState("");
@@ -261,9 +223,8 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
   const [modifiedPackageName, setModifiedPackageName] = useState("");
   const originalPackageName = sourceOffer?.name ?? modifiedPackageName;
   const showNeedSelectionStep = !projectWizard || inquiryContext?.mode !== "package";
-  const firstWizardStep = projectWizard && inquiryContext?.mode === "package" ? 2 : 1;
   const [activeWizardStep, setActiveWizardStep] = useState(1);
-  const currentWizardStep = Math.max(activeWizardStep, firstWizardStep);
+  const currentWizardStep = Math.min(activeWizardStep, TOTAL_STEPS);
   const formRef = useRef<HTMLFormElement>(null);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const previousWizardStep = useRef(currentWizardStep);
@@ -285,11 +246,11 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
       invalidField.focus();
       return;
     }
-    setActiveWizardStep((current) => Math.min(Math.max(current, firstWizardStep) + 1, 5));
+    setActiveWizardStep((current) => Math.min(current + 1, TOTAL_STEPS));
   };
 
   const goBackWizard = () => {
-    setActiveWizardStep((current) => Math.max(Math.max(current, firstWizardStep) - 1, firstWizardStep));
+    setActiveWizardStep((current) => Math.max(current - 1, 1));
   };
 
   const beginNeedModification = () => {
@@ -297,6 +258,7 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
     setModifiedPackageName(selectedOffer.name);
     setManualSelectedService(packageSelectedService);
     setManualSelectedOfferCode("discussion");
+    setBudgetChoice("");
     setActiveWizardStep(1);
     updateInquiryUrlToCustom(selectedOffer.code);
     setSubmissionState("idle");
@@ -312,11 +274,12 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
       )
     : "";
 
-  const isWebsite = selectedService === "site-vitrine" || selectedService === "refonte";
-  const isEcommerce = selectedService === "ecommerce";
-  const isApplication = selectedService === "application-web" || selectedService === "application-mobile" || selectedService === "plateforme";
-  const isIntegration = selectedService === "automatisation";
-  const isAudit = selectedService === "audit" || selectedService === "refonte";
+  const budgetOptions = selectedOffer
+    ? [
+        "Le prix de référence du package me convient",
+        "Je préfère discuter du prix et du périmètre",
+      ]
+    : budgetRanges;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -339,15 +302,10 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
     const payload: Record<string, string> = {};
 
     for (const [key, value] of formData.entries()) {
-      if (typeof value === "string" && !multiValueFields.includes(key)) {
+      if (typeof value === "string" && value.trim() !== "") {
         // Web3Forms uses the reserved "email" field as the reply-to address.
         payload[key === "email" ? "email" : emailFieldLabels[key] ?? key] = value;
       }
-    }
-
-    for (const field of multiValueFields) {
-      const values = formData.getAll(field).filter((value): value is string => typeof value === "string");
-      if (values.length > 0) payload[emailFieldLabels[field] ?? field] = values.join(" · ");
     }
 
     const selectedServiceLabel = services.find((service) => service.value === payload["Type de demande"])?.title;
@@ -358,17 +316,15 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
       const submittedOffer = allPricingOffers.find((offer) => offer.code === packageChoice);
       payload["Package ou discussion"] = submittedOffer
         ? formatOfferChoice(submittedOffer, inquiryCurrency, inquiryRate)
-        : projectWizard ? "Je préfère discuter du prix" : "Je préfère en discuter";
+        : "Je préfère discuter du prix";
     }
 
     payload.access_key = WEB3FORMS_ACCESS_KEY;
     payload.subject = selectedOffer
       ? "Demande de package " + selectedOffer.name + " — CARBONE"
-      : inquiryContext?.mode === "custom"
-        ? (projectWizard ? "Discussion du prix — CARBONE" : "Demande de devis personnalisé — CARBONE")
-        : "Discussion du budget — CARBONE";
+      : "Nouvelle demande courte — CARBONE";
     payload.from_name = "CARBONE — Site web";
-    payload.source_page = siteConfig.url + (projectWizard ? "/parlons-projet/" : "/#contact");
+    payload.source_page = siteConfig.url + "/parlons-projet/";
 
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
@@ -384,12 +340,8 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
       }
 
       setSubmissionState("success");
-      setSubmissionMessage("Merci. Votre demande a bien été transmise à CARBONE. Nous reviendrons vers vous dès que possible.");
+      setSubmissionMessage("C’est envoyé. On vous écrit sur WhatsApp dès que possible.");
       form.reset();
-      setManualSelectedService("");
-      setManualSelectedOfferCode(null);
-      setModifiedPackageName("");
-      if (!projectWizard) clearInquiryUrl();
     } catch (error) {
       setSubmissionState("error");
       setSubmissionMessage(error instanceof Error
@@ -401,57 +353,44 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
   };
 
   return (
-    <section id="contact" className={projectWizard ? "contact-section project-intake-form" : "contact-section"} aria-labelledby={projectWizard ? "project-form-title" : "contact-title"}>
+    <section id="contact" className={projectWizard ? "contact-section project-intake-form" : "contact-section"} aria-labelledby="project-form-title">
       <div className="container contact-layout">
-        {!projectWizard && (
-        <div className="contact-intro">
-          <span className="section-index">05 / Contact</span>
-          <h2 id="contact-title" className="contact-title">Parlons de votre projet.</h2>
-          <p className="contact-lede">
-            Site web, application ou outil métier : présentez ce que vous cherchez à mettre en place. Le formulaire adapte les questions au type de projet choisi.
-          </p>
-          <div className="contact-points">
-            <div className="contact-point">
-              <span className="contact-point-number">01</span>
-              <div><strong>Indiquez le type de projet</strong><p>Les questions suivantes dépendent de votre choix.</p></div>
-            </div>
-            <div className="contact-point">
-              <span className="contact-point-number">02</span>
-              <div><strong>Choisissez une formule</strong><p>Sélectionnez un package ou demandez à discuter du prix.</p></div>
-            </div>
-            <div className="contact-point">
-              <span className="contact-point-number">03</span>
-              <div><strong>Laissez vos coordonnées</strong><p>Votre demande est transmise à CARBONE par e-mail.</p></div>
-            </div>
-          </div>
-        </div>
-
-        )}
-
         <div className="contact-form-panel">
           <div className="contact-form-heading">
-            <div><span className="section-index">BRIEF PROJET</span><h3 ref={projectWizard ? stepHeadingRef : undefined} tabIndex={projectWizard ? -1 : undefined} id="project-form-title">{projectWizard ? wizardStepTitles[currentWizardStep - 1] : "Votre demande"}</h3></div>
-            <span className="form-required-note">* Champs obligatoires</span>
+            <div><span className="section-index">DEMANDE COURTE</span><h3 ref={stepHeadingRef} tabIndex={-1} id="project-form-title">{submissionState === "success" ? "C’est envoyé." : wizardStepTitles[currentWizardStep - 1]}</h3></div>
+            <span className="form-required-note">3 étapes, 1 minute</span>
           </div>
-          {projectWizard && (
+          {submissionState !== "success" && (
             <div className="project-form-progress" aria-live="polite">
               <div className="project-form-progress-copy">
-                <span className="project-form-progress-label">ÉTAPE {currentWizardStep} / 5</span>
+                <span className="project-form-progress-label">ÉTAPE {currentWizardStep} / {TOTAL_STEPS}</span>
                 <span className="project-form-progress-title">{wizardStepTitles[currentWizardStep - 1]}</span>
               </div>
               <div
                 className="project-form-progress-track"
                 role="progressbar"
-                aria-label="Progression du brief projet"
+                aria-label="Progression de la demande"
                 aria-valuemin={1}
-                aria-valuemax={5}
+                aria-valuemax={TOTAL_STEPS}
                 aria-valuenow={currentWizardStep}
               >
-                <span style={{ width: `${(currentWizardStep / 5) * 100}%` }} />
+                <span style={{ width: `${(currentWizardStep / TOTAL_STEPS) * 100}%` }} />
               </div>
             </div>
           )}
 
+          {submissionState === "success" ? (
+            <div className="contact-inquiry-summary" role="status">
+              <span>DEMANDE TRANSMISE</span>
+              <strong>{submissionMessage}</strong>
+              <p>Le détail du projet se fera dans l’échange, pas dans un long formulaire.</p>
+              <small>
+                <Link href="/#projets">Voir nos réalisations en attendant</Link>
+                {" · "}
+                <Link href="/signaler-un-probleme/">Un problème sur un site déjà livré ?</Link>
+              </small>
+            </div>
+          ) : (
           <form ref={formRef} className="brief-form" method="POST" action={WEB3FORMS_ENDPOINT} onSubmit={handleSubmit}>
             <div className="form-honeypot" aria-hidden="true">
               <label htmlFor="carbone-company-website">Ne pas remplir</label>
@@ -459,24 +398,14 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
             </div>
 
             <input type="hidden" name="inquiry_mode" value={
-              selectedOffer ? "Package choisi" :
-              inquiryContext?.mode === "custom"
-                ? (projectWizard ? "Discussion du prix" : "Devis personnalisé")
-                : "Discussion du budget"
+              selectedOffer ? "Package choisi" : "Discussion du prix"
             } />
-            {projectWizard && (
-              <input type="hidden" name="package_choice" value={selectedOffer?.code ?? "discussion"} />
-            )}
-            {projectWizard && !showNeedSelectionStep && selectedService && (
+            <input type="hidden" name="package_choice" value={selectedOffer?.code ?? "discussion"} />
+            {!showNeedSelectionStep && selectedService && (
               <input type="hidden" name="service" value={selectedService} />
             )}
             <input type="hidden" name="initial_package" value={originalPackageName} />
             <input type="hidden" name="selected_offer" value={selectedOffer?.name ?? ""} />
-            <input
-              type="hidden"
-              name="budget"
-              value={selectedOffer ? convertedOfferPrice : "À discuter"}
-            />
             <input
               type="hidden"
               name="reference_price_gnf"
@@ -498,11 +427,12 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
             <input type="hidden" name="displayed_currency" value={selectedOffer ? inquiryCurrency : ""} />
             <input type="hidden" name="reference_rate" value={inquiryRate} />
             <input type="hidden" name="reference_rate_date" value={inquiryContext?.rateDate ?? ""} />
+            <input type="hidden" name="preferred_contact" value="WhatsApp" />
 
             {(selectedOffer || inquiryContext?.mode === "custom") && (
               <div className="contact-inquiry-summary" role="status">
-                <span>{selectedOffer ? "PACKAGE SÉLECTIONNÉ" : projectWizard ? "DISCUSSION DU PRIX" : "DEVIS PERSONNALISÉ"}</span>
-                <strong>{selectedOffer?.name ?? (projectWizard ? "Un budget à définir ensemble" : "Votre projet, défini avec CARBONE")}</strong>
+                <span>{selectedOffer ? "PACKAGE SÉLECTIONNÉ" : "DISCUSSION DU PRIX"}</span>
+                <strong>{selectedOffer?.name ?? "Un budget à définir ensemble"}</strong>
                 {selectedOffer && (
                   <p>
                     {selectedOffer.amounts.from ? "À partir de " : ""}
@@ -517,327 +447,161 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
               </div>
             )}
 
-            {projectWizard && selectedOffer && packageSelectedService && (
-              <div className="project-package-need">
-                <div className="project-package-need-copy">
-                  <span>BESOIN ASSOCIÉ AU PACKAGE</span>
-                  <strong>{services.find((service) => service.value === packageSelectedService)?.title}</strong>
-                  <small>Ce type de projet est prérempli à partir du package choisi.</small>
-                </div>
-                <button type="button" onClick={beginNeedModification}>
-                  Modifier mon besoin <span aria-hidden="true">↗</span>
-                </button>
-              </div>
-            )}
-
-            {showNeedSelectionStep && (
-              <div className="project-form-step project-need-step" data-wizard-step="1" hidden={projectWizard && currentWizardStep !== 1}>
-              {originalPackageName && (projectWizard ? inquiryContext?.mode === "custom" : true) && (
+            <div className="project-form-step project-need-step" data-wizard-step="1" hidden={currentWizardStep !== 1}>
+              {originalPackageName && inquiryContext?.mode === "custom" && (
                 <div className="project-need-change-note" role="status">
                   <span>ADAPTATION DU PACKAGE</span>
                   <strong>Le package {originalPackageName} n’est plus sélectionné.</strong>
-                  <p>Votre demande est passée en discussion sur le prix. Vous pouvez maintenant préciser ou modifier le type de projet ; le devis sera étudié selon ce nouveau besoin.</p>
+                  <p>Votre demande est passée en discussion sur le prix. Précisez votre besoin ; le devis sera étudié selon ce nouveau besoin.</p>
                 </div>
               )}
-              <fieldset className="form-section">
-                <legend><span>01</span> De quoi avez-vous besoin ?</legend>
-                <p className="form-section-intro">Choisissez le besoin qui correspond à votre demande. Les étapes suivantes s’adapteront à votre sélection.</p>
-                <div className="form-service-grid">
-                  {services.map((service, index) => (
-                    <label className={selectedService === service.value ? "form-service-option selected" : "form-service-option"} key={service.value}>
-                      <input
-                        type="radio"
-                        name="service"
-                        value={service.value}
-                        required
-                        checked={selectedService === service.value}
-                        onChange={() => {
-                          setManualSelectedService(service.value);
-                          if (projectWizard) setActiveWizardStep(2);
-                          if (selectedOffer && serviceForOffer(selectedOffer.code) !== service.value) {
-                            setManualSelectedOfferCode("discussion");
-                            setModifiedPackageName(selectedOffer.name);
-                            if (projectWizard) updateInquiryUrlToCustom(selectedOffer.code);
-                          }
-                          setSubmissionState("idle");
-                          setSubmissionMessage("");
-                        }}
-                      />
-                      <span className="form-service-number">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="form-service-copy"><strong>{service.title}</strong><small>{service.detail}</small></span>
-                      <span className="form-service-indicator" aria-hidden="true">↗</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              {!projectWizard && (
-              <fieldset className="form-section">
-                <legend><span>02</span> Package et budget</legend>
-                <FormField
-                  label="Choisissez un package ou discutez du budget"
-                  hint="La première option vous permet de discuter directement du budget avec CARBONE. Les tarifs des packages sont des repères indicatifs ; le devis accepté fixe le montant final."
-                >
-                  <select
-                    name="package_choice"
-                    aria-label="Package ou discussion du budget"
-                    value={selectedOfferCode}
-                    onChange={(event) => {
-                      const nextOfferCode = event.currentTarget.value;
-                      setManualSelectedOfferCode(nextOfferCode);
-                      if (nextOfferCode !== "discussion") {
-                        const nextOffer = allPricingOffers.find((offer) => offer.code === nextOfferCode);
-                        if (nextOffer) setManualSelectedService(serviceForOffer(nextOffer.code));
-                      }
-                      setSubmissionState("idle");
-                      setSubmissionMessage("");
-                    }}
-                  >
-                    <option value="discussion">Je préfère en discuter</option>
-                    <optgroup label="Sites web et landing pages">
-                      {websiteOffers.map((offer) => (
-                        <option key={offer.code} value={offer.code}>
-                          {formatOfferChoice(offer, inquiryCurrency, inquiryRate)}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="E-commerce et applications">
-                      {customOffers.map((offer) => (
-                        <option key={offer.code} value={offer.code}>
-                          {formatOfferChoice(offer, inquiryCurrency, inquiryRate)}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="Maintenance et suivi">
-                      {maintenancePlans.map((offer) => (
-                        <option key={offer.code} value={offer.code}>
-                          {formatOfferChoice(offer, inquiryCurrency, inquiryRate)}
-                        </option>
-                      ))}
-                    </optgroup>
-                  </select>
-                </FormField>
-              </fieldset>
-            )}
-            {projectWizard && (
+              {showNeedSelectionStep ? (
+                <fieldset className="form-section">
+                  <legend><span>01</span> De quoi avez-vous besoin ?</legend>
+                  <p className="form-section-intro">Une seule réponse. On s’occupe du reste.</p>
+                  <div className="form-service-grid">
+                    {services.map((service, index) => (
+                      <label className={selectedService === service.value ? "form-service-option selected" : "form-service-option"} key={service.value}>
+                        <input
+                          type="radio"
+                          name="service"
+                          value={service.value}
+                          required
+                          checked={selectedService === service.value}
+                          onChange={() => {
+                            setManualSelectedService(service.value);
+                            setSubmissionState("idle");
+                            setSubmissionMessage("");
+                            setActiveWizardStep(2);
+                          }}
+                        />
+                        <span className="form-service-number">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="form-service-copy"><strong>{service.title}</strong><small>{service.detail}</small></span>
+                        <span className="form-service-indicator" aria-hidden="true">↗</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : (
+                selectedOffer && packageSelectedService && (
+                  <div className="project-package-need">
+                    <div className="project-package-need-copy">
+                      <span>BESOIN ASSOCIÉ AU PACKAGE</span>
+                      <strong>{services.find((service) => service.value === packageSelectedService)?.title}</strong>
+                      <small>Prérempli à partir du package choisi. Encore deux étapes courtes.</small>
+                    </div>
+                    <button type="button" onClick={beginNeedModification}>
+                      Modifier mon besoin <span aria-hidden="true">↗</span>
+                    </button>
+                  </div>
+                )
+              )}
               <div className="project-form-step-navigation">
                 <button type="button" className="project-form-step-next" disabled={!selectedService} onClick={advanceWizard}>
                   Continuer <span aria-hidden="true">→</span>
                 </button>
               </div>
-            )}
-            </div>
-            )}
-
-            <div className="project-form-step" data-wizard-step="2" hidden={projectWizard && currentWizardStep !== 2}>
-            {selectedService && (
-              <fieldset className="form-section">
-                <legend><span>{projectWizard ? "02" : "03"}</span> Périmètre du projet</legend>
-                <FormField label="Nom du projet ou de votre activité">
-                  <input type="text" name="project_name" aria-label="Nom du projet ou de votre activité" placeholder="Ex. : Ma boutique, Mon entreprise..." />
-                </FormField>
-
-                {isWebsite && (
-                  <>
-                    <FormField label="Adresse du site actuel" hint="À renseigner surtout pour une refonte.">
-                      <input type="url" name="current_website" aria-label="Adresse du site actuel" placeholder="https://exemple.com" />
-                    </FormField>
-                    <FormField label="Quelles pages souhaitez-vous ?">
-                      <ChoiceGrid name="website_pages" label="Pages souhaitées" options={websitePages} />
-                    </FormField>
-                    <FormField label="Quelles fonctionnalités faut-il prévoir ?">
-                      <ChoiceGrid name="website_features" label="Fonctionnalités du site web" options={websiteFeatures} />
-                    </FormField>
-                  </>
-                )}
-
-                {isEcommerce && (
-                  <>
-                    <div className="form-grid-two">
-                      <FormField label="Volume approximatif du catalogue">
-                        <select name="catalogue_size" aria-label="Volume approximatif du catalogue" defaultValue="">
-                          <option value="">Sélectionner</option><option>Moins de 20 produits</option><option>20 à 100 produits</option><option>100 à 500 produits</option><option>Plus de 500 produits</option><option>Services / réservations</option>
-                        </select>
-                      </FormField>
-                      <FormField label="Mode de vente">
-                        <select name="sales_model" aria-label="Mode de vente" defaultValue="">
-                          <option value="">Sélectionner</option><option>Vente de produits</option><option>Vente de services</option><option>Réservation / rendez-vous</option><option>Marketplace / plusieurs vendeurs</option><option>À définir</option>
-                        </select>
-                      </FormField>
-                    </div>
-                    <FormField label="Quelles fonctionnalités souhaitez-vous ?">
-                      <ChoiceGrid name="ecommerce_features" label="Fonctionnalités e-commerce" options={ecommerceFeatures} />
-                    </FormField>
-                  </>
-                )}
-
-                {isApplication && (
-                  <>
-                    <div className="form-grid-two">
-                      <FormField label="Plateforme souhaitée">
-                        <select name="target_platform" aria-label="Plateforme souhaitée" defaultValue="">
-                          <option value="">Sélectionner</option><option>Web uniquement</option><option>Android</option><option>iOS</option><option>Web + Android</option><option>Web + Android + iOS</option><option>À définir avec CARBONE</option>
-                        </select>
-                      </FormField>
-                      <FormField label="Nombre d’utilisateurs estimé">
-                        <select name="estimated_users" aria-label="Nombre d’utilisateurs estimé" defaultValue="">
-                          <option value="">Sélectionner</option><option>Moins de 50</option><option>50 à 500</option><option>500 à 5 000</option><option>Plus de 5 000</option><option>Je ne sais pas</option>
-                        </select>
-                      </FormField>
-                    </div>
-                    <FormField label="Fonctionnalités envisagées">
-                      <ChoiceGrid name="application_features" label="Fonctionnalités de l’application" options={applicationFeatures} />
-                    </FormField>
-                  </>
-                )}
-
-                {isIntegration && (
-                  <>
-                    <FormField label="Quels outils ou systèmes utilisez-vous ?">
-                      <input type="text" name="existing_tools" aria-label="Outils ou systèmes existants" placeholder="Ex. : Excel, WhatsApp, logiciel de caisse, CRM..." />
-                    </FormField>
-                    <FormField label="Qu’aimeriez-vous connecter ou automatiser ?">
-                      <ChoiceGrid name="integrations" label="Intégrations et automatisations" options={integrations} />
-                    </FormField>
-                  </>
-                )}
-
-                {isAudit && (
-                  <>
-                    {selectedService === "audit" && (
-                      <FormField label="Adresse du site ou de l’application">
-                        <input type="url" name="current_website" aria-label="Adresse du site ou de l’application" placeholder="https://exemple.com" />
-                      </FormField>
-                    )}
-                    <FormField label="Quels points faut-il traiter ?">
-                      <ChoiceGrid name="audit_needs" label="Points à auditer ou à maintenir" options={auditNeeds} />
-                    </FormField>
-                  </>
-                )}
-
-              </fieldset>
-            )}
-            {projectWizard && (
-              <div className="project-form-step-navigation">
-                {currentWizardStep > firstWizardStep && (
-                  <button type="button" className="project-form-step-back" onClick={goBackWizard}>
-                    Retour
-                  </button>
-                )}
-                <button type="button" className="project-form-step-next" onClick={advanceWizard}>
-                  Continuer <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            )}
             </div>
 
-            <div className="project-form-step" data-wizard-step="3" hidden={projectWizard && currentWizardStep !== 3}>
-            {selectedService && (
+            <div className="project-form-step" data-wizard-step="2" hidden={currentWizardStep !== 2}>
               <fieldset className="form-section">
-                <legend><span>{projectWizard ? "03" : "04"}</span> Description du projet</legend>
-                <FormField label="Décrivez votre projet" required hint="Expliquez le problème à résoudre, les utilisateurs concernés et le résultat attendu.">
-                  <textarea name="project_description" aria-label="Description du projet" rows={5} minLength={20} required placeholder="Présentez votre activité, votre idée, vos besoins et les fonctionnalités importantes..." />
-                </FormField>
-                <FormField label="Avez-vous des exemples ou des sites de référence ?" hint="Vous pouvez partager des liens de sites dont vous appréciez le design ou les fonctionnalités.">
-                  <textarea name="references" aria-label="Sites ou exemples de référence" rows={2} placeholder="https://exemple.com, https://autre-exemple.com..." />
-                </FormField>
+                <legend><span>02</span> Vous avez un budget en tête ?</legend>
+                <p className="form-section-intro">
+                  {selectedOffer
+                    ? "Le prix du package est une référence. Le prix et le périmètre se discutent."
+                    : "Notre entrée est à 2 500 000 GNF, à titre de référence. Le prix et le périmètre se discutent, quel que soit votre budget."}
+                </p>
+                <div className="form-service-grid" role="group" aria-label="Budget envisagé">
+                  {budgetOptions.map((option) => (
+                    <label className={budgetChoice === option ? "form-service-option selected" : "form-service-option"} key={option}>
+                      <input
+                        type="radio"
+                        name="budget_range"
+                        value={option}
+                        checked={budgetChoice === option}
+                        onChange={() => {
+                          setBudgetChoice(option);
+                          setActiveWizardStep(3);
+                        }}
+                      />
+                      <span className="form-service-copy"><strong>{option}</strong></span>
+                      <span className="form-service-indicator" aria-hidden="true">↗</span>
+                    </label>
+                  ))}
+                </div>
               </fieldset>
-            )}
-            {projectWizard && (
               <div className="project-form-step-navigation">
                 <button type="button" className="project-form-step-back" onClick={goBackWizard}>
                   Retour
                 </button>
-                <button type="button" className="project-form-step-next" onClick={advanceWizard}>
-                  Continuer <span aria-hidden="true">→</span>
+                <button
+                  type="button"
+                  className="project-form-step-next"
+                  onClick={() => {
+                    setBudgetChoice("Je préfère en discuter");
+                    setActiveWizardStep(3);
+                  }}
+                >
+                  Passer cette étape <span aria-hidden="true">→</span>
                 </button>
               </div>
-            )}
             </div>
 
-            <div className="project-form-step" data-wizard-step="4" hidden={projectWizard && currentWizardStep !== 4}>
-            {selectedService && (
+            <div className="project-form-step" data-wizard-step="3" hidden={currentWizardStep !== 3}>
               <fieldset className="form-section">
-                <legend><span>{projectWizard ? "04" : "05"}</span> Calendrier et direction visuelle</legend>
-                <FormField label="Quand souhaitez-vous démarrer ?">
-                  <div className="form-inline-options" role="group" aria-label="Délai souhaité">
-                    {deadlines.map((deadline) => (
-                      <label className="form-choice" key={deadline}><input type="radio" name="deadline" value={deadline} /><span>{deadline}</span></label>
-                    ))}
-                  </div>
+                <legend><span>03</span> On vous répond sur WhatsApp ?</legend>
+                <FormField label="Numéro WhatsApp" required hint="C’est le seul champ obligatoire. On vous écrit, on ne vous appelle pas sans prévenir.">
+                  <input
+                    type="tel"
+                    name="phone"
+                    aria-label="Numéro WhatsApp"
+                    autoComplete="tel"
+                    required
+                    pattern="[+0-9][0-9 .()\-]{7,}"
+                    title="Entrez un numéro valide, par exemple +224 6XX XX XX XX"
+                    placeholder="+224 ..."
+                  />
                 </FormField>
-                <FormField label="Quelle direction visuelle préférez-vous ?">
-                  <ChoiceGrid name="design_style" label="Direction visuelle" options={designStyles} />
+                <FormField label="Votre activité, en quelques mots (facultatif)">
+                  <input type="text" name="project_name" aria-label="Votre activité, en quelques mots" placeholder="Ex. : Hôtel à Conakry, 12 chambres" />
                 </FormField>
-              </fieldset>
-            )}
-            {projectWizard && (
-              <div className="project-form-step-navigation">
-                <button type="button" className="project-form-step-back" onClick={goBackWizard}>
-                  Retour
-                </button>
-                <button type="button" className="project-form-step-next" onClick={advanceWizard}>
-                  Continuer <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            )}
-            </div>
-
-            <div className="project-form-step" data-wizard-step="5" hidden={projectWizard && currentWizardStep !== 5}>
-            {selectedService && (
-              <fieldset className="form-section">
-                <legend><span>{projectWizard ? "05" : "06"}</span> Comment vous joindre ?</legend>
                 <div className="form-grid-two">
-                  <FormField label="Nom complet" required>
-                    <input type="text" name="name" aria-label="Nom complet" autoComplete="name" required placeholder="Votre nom" />
+                  <FormField label="Votre nom (facultatif)">
+                    <input type="text" name="name" aria-label="Votre nom" autoComplete="name" placeholder="Votre nom" />
                   </FormField>
-                  <FormField label="Entreprise / organisation">
-                    <input type="text" name="company" aria-label="Entreprise ou organisation" autoComplete="organization" placeholder="Nom de votre structure" />
+                  <FormField label="E-mail (facultatif)">
+                    <input type="email" name="email" aria-label="Adresse e-mail" autoComplete="email" placeholder="vous@exemple.com" />
                   </FormField>
                 </div>
-                <div className="form-grid-two">
-                  <FormField label="Adresse e-mail" required>
-                    <input type="email" name="email" aria-label="Adresse e-mail" autoComplete="email" required placeholder="vous@exemple.com" />
-                  </FormField>
-                  <FormField label="Téléphone / WhatsApp">
-                    <input type="tel" name="phone" aria-label="Téléphone ou WhatsApp" autoComplete="tel" placeholder="+224 ..." />
-                  </FormField>
-                </div>
-                <FormField label="Moyen de contact préféré">
-                  <div className="form-inline-options" role="group" aria-label="Moyen de contact préféré">
-                    {["E-mail", "WhatsApp", "Appel téléphonique"].map((method) => (
-                      <label className="form-choice" key={method}><input type="radio" name="preferred_contact" value={method} defaultChecked={method === "E-mail"} /><span>{method}</span></label>
-                    ))}
-                  </div>
-                </FormField>
                 <label className="form-consent">
                   <input type="checkbox" name="data_consent" value="Oui" required />
-                  <span>J’accepte que les informations saisies soient utilisées pour traiter ma demande et me recontacter. Consultez notre <a href="/politique-de-confidentialite/">politique de confidentialité</a> pour connaître les traitements et vos droits.</span>
+                  <span>J’accepte d’être recontacté sur ce numéro pour traiter ma demande. Consultez notre <Link href="/politique-de-confidentialite/">politique de confidentialité</Link>.</span>
                 </label>
               </fieldset>
-            )}
-            {projectWizard && (
               <div className="project-form-step-navigation project-form-step-navigation--final">
                 <button type="button" className="project-form-step-back" onClick={goBackWizard}>
                   Retour
                 </button>
               </div>
-            )}
             </div>
 
-            {submissionState !== "idle" && (
-              <p className={submissionState === "success" ? "form-feedback success" : "form-feedback error"} role="status" aria-live="polite">
+            {submissionState === "error" && (
+              <p className="form-feedback error" role="status" aria-live="polite">
                 {submissionMessage}
               </p>
             )}
 
-            <div className="form-footer">
-              <p>Les informations transmises servent uniquement à étudier votre demande et à vous répondre.</p>
-              <button className="neo-button form-submit" type="submit" disabled={!selectedService || submitting || (projectWizard && currentWizardStep !== 5)}>
-                {submitting ? "Envoi en cours..." : "Envoyer ma demande"}
-                <span aria-hidden="true">{submitting ? "…" : "↗"}</span>
-              </button>
-            </div>
+            {currentWizardStep === TOTAL_STEPS && (
+              <div className="form-footer">
+                <p>Vos coordonnées servent uniquement à traiter votre demande.</p>
+                <button className="neo-button form-submit" type="submit" disabled={!selectedService || submitting}>
+                  {submitting ? "Envoi en cours..." : "Envoyer ma demande"}
+                  <span aria-hidden="true">{submitting ? "…" : "↗"}</span>
+                </button>
+              </div>
+            )}
           </form>
+          )}
           <p className="form-provider-note">
             L’envoi est traité par Web3Forms, un prestataire externe de réception des formulaires. Consultez aussi le <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">profil GitHub public de CARBONE (@sudomarc)</a>.
           </p>
