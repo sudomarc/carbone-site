@@ -326,17 +326,20 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
     payload.from_name = "CARBONE — Site web";
     payload.source_page = siteConfig.url + "/parlons-projet/";
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
-      const result = (await response.json()) as Web3FormsResponse;
+      const result = (await response.json().catch(() => null)) as Web3FormsResponse | null;
 
-      const accepted = result.success === true || result.success === "true";
+      const accepted = result?.success === true || result?.success === "true";
       if (!response.ok || !accepted) {
-        throw new Error(result.message || "Le service de réception n’a pas accepté la demande.");
+        throw new Error("Le service de réception n’a pas accepté la demande. Réessayez dans un instant.");
       }
 
       setSubmissionState("success");
@@ -344,10 +347,14 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
       form.reset();
     } catch (error) {
       setSubmissionState("error");
-      setSubmissionMessage(error instanceof Error
-        ? error.message
-        : "Une erreur est survenue. Réessayez ou consultez le lien GitHub affiché sous le formulaire.");
+      // Ne jamais afficher le message technique du navigateur ou du prestataire.
+      setSubmissionMessage(
+        error instanceof Error && error.message.startsWith("Le service de réception")
+          ? error.message
+          : "L’envoi n’a pas abouti. Vérifiez votre connexion, puis réessayez.",
+      );
     } finally {
+      window.clearTimeout(timeout);
       setSubmitting(false);
     }
   };
@@ -557,7 +564,7 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
                     aria-label="Numéro WhatsApp"
                     autoComplete="tel"
                     required
-                    pattern="[+0-9][0-9 .()\-]{7,}"
+                    pattern="(?=(?:\D*\d){8,})\+?[0-9 .\(\)\-]{8,}"
                     title="Entrez un numéro valide, par exemple +224 6XX XX XX XX"
                     placeholder="+224 ..."
                   />

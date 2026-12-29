@@ -91,6 +91,10 @@ export default {
       );
     }
 
+    const contentLength = Number(request.headers.get("Content-Length") || "0");
+    if (contentLength > 32_768) {
+      return json({ error: "Requête trop volumineuse" }, 413, origin);
+    }
     let payload;
     try {
       payload = await request.json();

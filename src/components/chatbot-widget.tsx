@@ -57,9 +57,21 @@ export function ChatbotWidget() {
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
   useEffect(() => {
@@ -216,6 +228,7 @@ export function ChatbotWidget() {
 
       <button
         type="button"
+        ref={toggleRef}
         className={buttonStyles.button}
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
