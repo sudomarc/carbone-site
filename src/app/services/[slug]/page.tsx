@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: service.seoTitle,
       description: service.seoDescription,
       images: [{
-        url: "/carbone-social.svg",
+        url: "/icon-512.png",
         width: 512,
         height: 512,
         alt: "CARBONE — Studio numérique indépendant",
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: service.seoTitle,
       description: service.seoDescription,
-      images: ["/carbone-social.svg"],
+      images: ["/icon-512.png"],
     },
   };
 }

@@ -63,12 +63,12 @@ const emailFieldLabels: Record<string, string> = {
   package_choice: "Package ou discussion",
 };
 
-function FormField({ label, children, hint, required = false }: {
-  label: string; children: ReactNode; hint?: string; required?: boolean;
+function FormField({ label, htmlFor, children, hint, required = false }: {
+  label: string; htmlFor: string; children: ReactNode; hint?: string; required?: boolean;
 }) {
   return (
     <div className="form-field">
-      <p className="form-label">{label}{required && <span className="form-required"> *</span>}</p>
+      <label className="form-label" htmlFor={htmlFor}>{label}{required && <span className="form-required"> *</span>}</label>
       {children}
       {hint && <small className="form-hint">{hint}</small>}
     </div>
@@ -326,17 +326,20 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
     payload.from_name = "CARBONE — Site web";
     payload.source_page = siteConfig.url + "/parlons-projet/";
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
-      const result = (await response.json()) as Web3FormsResponse;
+      const result = (await response.json().catch(() => null)) as Web3FormsResponse | null;
 
-      const accepted = result.success === true || result.success === "true";
+      const accepted = result?.success === true || result?.success === "true";
       if (!response.ok || !accepted) {
-        throw new Error(result.message || "Le service de réception n’a pas accepté la demande.");
+        throw new Error("Le service de réception n’a pas accepté la demande. Réessayez dans un instant.");
       }
 
       setSubmissionState("success");
@@ -344,10 +347,14 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
       form.reset();
     } catch (error) {
       setSubmissionState("error");
-      setSubmissionMessage(error instanceof Error
-        ? error.message
-        : "Une erreur est survenue. Réessayez ou consultez le lien GitHub affiché sous le formulaire.");
+      // Ne jamais afficher le message technique du navigateur ou du prestataire.
+      setSubmissionMessage(
+        error instanceof Error && error.message.startsWith("Le service de réception")
+          ? error.message
+          : "L’envoi n’a pas abouti. Vérifiez votre connexion, puis réessayez.",
+      );
     } finally {
+      window.clearTimeout(timeout);
       setSubmitting(false);
     }
   };
@@ -550,27 +557,28 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
             <div className="project-form-step" data-wizard-step="3" hidden={currentWizardStep !== 3}>
               <fieldset className="form-section">
                 <legend><span>03</span> On vous répond sur WhatsApp ?</legend>
-                <FormField label="Numéro WhatsApp" required hint="C’est le seul champ obligatoire. On vous écrit, on ne vous appelle pas sans prévenir.">
+                <FormField label="Numéro WhatsApp" htmlFor="carbone-phone" required hint="C’est le seul champ obligatoire. On vous écrit, on ne vous appelle pas sans prévenir.">
                   <input
                     type="tel"
+                    id="carbone-phone"
                     name="phone"
                     aria-label="Numéro WhatsApp"
                     autoComplete="tel"
                     required
-                    pattern="[+0-9][0-9 .()\-]{7,}"
+                    pattern="(?=(?:\D*\d){8,})\+?[0-9 .\(\)\-]{8,}"
                     title="Entrez un numéro valide, par exemple +224 6XX XX XX XX"
                     placeholder="+224 ..."
                   />
                 </FormField>
-                <FormField label="Votre activité, en quelques mots (facultatif)">
-                  <input type="text" name="project_name" aria-label="Votre activité, en quelques mots" placeholder="Ex. : Hôtel à Conakry, 12 chambres" />
+                <FormField label="Votre activité, en quelques mots (facultatif)" htmlFor="carbone-project-name">
+                  <input id="carbone-project-name" type="text" name="project_name" aria-label="Votre activité, en quelques mots" placeholder="Ex. : Hôtel à Conakry, 12 chambres" />
                 </FormField>
                 <div className="form-grid-two">
-                  <FormField label="Votre nom (facultatif)">
-                    <input type="text" name="name" aria-label="Votre nom" autoComplete="name" placeholder="Votre nom" />
+                  <FormField label="Votre nom (facultatif)" htmlFor="carbone-name">
+                    <input id="carbone-name" type="text" name="name" aria-label="Votre nom" autoComplete="name" placeholder="Votre nom" />
                   </FormField>
-                  <FormField label="E-mail (facultatif)">
-                    <input type="email" name="email" aria-label="Adresse e-mail" autoComplete="email" placeholder="vous@exemple.com" />
+                  <FormField label="E-mail (facultatif)" htmlFor="carbone-email">
+                    <input id="carbone-email" type="email" name="email" aria-label="Adresse e-mail" autoComplete="email" placeholder="vous@exemple.com" />
                   </FormField>
                 </div>
                 <label className="form-consent">
