@@ -10,7 +10,8 @@ Visiteur → widget chat du site → ce Worker (clé Nvidia en secret) → API N
 
 Le Worker limite les appels au domaine carbone-tech.online (CORS), applique
 un rate-limit basique par IP (10 messages/minute) et porte le prompt système
-Carbone (court, direct, guidage formule, budget jamais refusé sec).
+Carbone (support après-vente et questions fréquentes ; le choix de formule
+est renvoyé vers l’assistant ChatGPT et le brief, sans prix dans le chat).
 
 ## Déploiement manuel (une seule fois, ~5 minutes)
 
@@ -29,7 +30,7 @@ Tu le crées une fois à la main, il ne consomme pas de déploiements ensuite.
    - Ne colle cette clé **jamais** dans un chat, un fichier du site ou ce
      dépôt. Uniquement ici, dans le secret Cloudflare.
    - Optionnel : variable `NVIDIA_MODEL` pour changer de modèle sans toucher
-     au code (défaut : `meta/llama-3.3-70b-instruct`). Si Nvidia retire un
+     au code (défaut dans `worker.js` : `nvidia/nemotron-3.5-lightning-30b-a3b`). Si Nvidia retire un
      modèle, change cette variable après vérification sur build.nvidia.com.
 4. Note l'URL du Worker, du type
    `https://carbone-chat.<ton-compte>.workers.dev`.
@@ -48,8 +49,8 @@ l'assistant ChatGPT : aucun chat cassé n'est visible.
 
 Depuis le site déployé uniquement (le CORS bloque les autres origines) :
 ouvre carbone-tech.online, clique « Assistant Carbone », envoie
-« Je veux un site pour mon commerce ». Réponse attendue : courte, une
-question ou une formule recommandée avec prix de référence.
+« Mon site ne s’affiche pas ». Réponse attendue : courte, une question de
+diagnostic à la fois, sans prix ni promesse de délai.
 
 ## Coûts et limites honnêtes
 

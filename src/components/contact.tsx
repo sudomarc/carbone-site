@@ -63,12 +63,12 @@ const emailFieldLabels: Record<string, string> = {
   package_choice: "Package ou discussion",
 };
 
-function FormField({ label, children, hint, required = false }: {
-  label: string; children: ReactNode; hint?: string; required?: boolean;
+function FormField({ label, htmlFor, children, hint, required = false }: {
+  label: string; htmlFor: string; children: ReactNode; hint?: string; required?: boolean;
 }) {
   return (
     <div className="form-field">
-      <p className="form-label">{label}{required && <span className="form-required"> *</span>}</p>
+      <label className="form-label" htmlFor={htmlFor}>{label}{required && <span className="form-required"> *</span>}</label>
       {children}
       {hint && <small className="form-hint">{hint}</small>}
     </div>
@@ -557,9 +557,10 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
             <div className="project-form-step" data-wizard-step="3" hidden={currentWizardStep !== 3}>
               <fieldset className="form-section">
                 <legend><span>03</span> On vous répond sur WhatsApp ?</legend>
-                <FormField label="Numéro WhatsApp" required hint="C’est le seul champ obligatoire. On vous écrit, on ne vous appelle pas sans prévenir.">
+                <FormField label="Numéro WhatsApp" htmlFor="carbone-phone" required hint="C’est le seul champ obligatoire. On vous écrit, on ne vous appelle pas sans prévenir.">
                   <input
                     type="tel"
+                    id="carbone-phone"
                     name="phone"
                     aria-label="Numéro WhatsApp"
                     autoComplete="tel"
@@ -569,15 +570,15 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
                     placeholder="+224 ..."
                   />
                 </FormField>
-                <FormField label="Votre activité, en quelques mots (facultatif)">
-                  <input type="text" name="project_name" aria-label="Votre activité, en quelques mots" placeholder="Ex. : Hôtel à Conakry, 12 chambres" />
+                <FormField label="Votre activité, en quelques mots (facultatif)" htmlFor="carbone-project-name">
+                  <input id="carbone-project-name" type="text" name="project_name" aria-label="Votre activité, en quelques mots" placeholder="Ex. : Hôtel à Conakry, 12 chambres" />
                 </FormField>
                 <div className="form-grid-two">
-                  <FormField label="Votre nom (facultatif)">
-                    <input type="text" name="name" aria-label="Votre nom" autoComplete="name" placeholder="Votre nom" />
+                  <FormField label="Votre nom (facultatif)" htmlFor="carbone-name">
+                    <input id="carbone-name" type="text" name="name" aria-label="Votre nom" autoComplete="name" placeholder="Votre nom" />
                   </FormField>
-                  <FormField label="E-mail (facultatif)">
-                    <input type="email" name="email" aria-label="Adresse e-mail" autoComplete="email" placeholder="vous@exemple.com" />
+                  <FormField label="E-mail (facultatif)" htmlFor="carbone-email">
+                    <input id="carbone-email" type="email" name="email" aria-label="Adresse e-mail" autoComplete="email" placeholder="vous@exemple.com" />
                   </FormField>
                 </div>
                 <label className="form-consent">
