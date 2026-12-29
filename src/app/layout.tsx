@@ -168,7 +168,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f6f2",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#171c18" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -183,8 +186,15 @@ export default function RootLayout({
     <html lang="fr" className={inter.variable + " " + spaceGrotesk.variable + " h-full antialiased"}>
       <head>
         <link rel="icon" href="/carbone-mark.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/carbone-mark.svg" />
+        <link rel="apple-touch-icon" href="/icon-512.png" />
         <link rel="manifest" href="/manifest.json" />
+        {/* Applique le thème avant le premier rendu pour éviter le flash clair/sombre. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('carbone-theme');document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}",
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col">
         <script

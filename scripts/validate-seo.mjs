@@ -121,6 +121,10 @@ assert.match(home, /<title>CARBONE — Création de sites web et applications en
 assert.match(home, /<meta name="description" content="[^"]+"/i);
 assert.match(home, /<link rel="canonical" href="https:\/\/carbone-tech\.online\/"\s*\/?>/i);
 assert.match(home, /<meta property="og:image" content="https:\/\/carbone-tech\.online\/icon-512\.png"/i);
+// Les plateformes sociales ne rendent pas les og:image en SVG : PNG obligatoire.
+for (const page of [home, read("parlons-projet/index.html")]) {
+  assert.doesNotMatch(page, /<meta (?:property="og:image"|name="twitter:image") content="[^"]+\.svg"/i);
+}
 assert.doesNotMatch(
   home,
   /mineral-hero__eyebrow|section-index|section-description|project-total/,

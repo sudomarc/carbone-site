@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: pageTitle,
     description: pageDescription,
     images: [{
-      url: "/carbone-social.svg",
+      url: "/icon-512.png",
       width: 512,
       height: 512,
       alt: "CARBONE — Studio numérique indépendant",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: ["/carbone-social.svg"],
+    images: ["/icon-512.png"],
   },
 };
 

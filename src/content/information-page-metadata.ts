@@ -16,7 +16,7 @@ export function getInformationPageMetadata(page: InformationPageData): Metadata 
       title: page.title,
       description: page.description,
       images: [{
-        url: "/carbone-social.svg",
+        url: "/icon-512.png",
         width: 512,
         height: 512,
         alt: "CARBONE — Studio technologique indépendant",
@@ -26,7 +26,7 @@ export function getInformationPageMetadata(page: InformationPageData): Metadata 
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: ["/carbone-social.svg"],
+      images: ["/icon-512.png"],
     },
   };
 }
