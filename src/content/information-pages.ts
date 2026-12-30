@@ -230,8 +230,8 @@ export const informationPages: Record<string, InformationPageData> = {
         "style": "primary"
       },
       {
-        "label": "GitHub · @sudomarc",
-        "href": "https://github.com/sudomarc",
+        "label": "GitHub · @carbonegroup",
+        "href": "https://github.com/carbonegroup",
         "style": "secondary"
       },
       {
@@ -250,7 +250,7 @@ export const informationPages: Record<string, InformationPageData> = {
       {
         "heading": "Contact direct",
         "paragraphs": [
-          "Profil GitHub public : https://github.com/sudomarc.",
+          "Profil GitHub public : https://github.com/carbonegroup.",
           "Les demandes envoyées par le formulaire sont acheminées par un service externe de réception de formulaires. Évitez d’y transmettre des informations confidentielles ou des identifiants d’accès."
         ]
       },
@@ -275,8 +275,8 @@ export const informationPages: Record<string, InformationPageData> = {
         "style": "secondary"
       },
       {
-        "label": "GitHub · @sudomarc",
-        "href": "https://github.com/sudomarc",
+        "label": "GitHub · @carbonegroup",
+        "href": "https://github.com/carbonegroup",
         "style": "secondary"
       }
     ],
@@ -291,7 +291,7 @@ export const informationPages: Record<string, InformationPageData> = {
           "Une capture d’écran expurgée de toute information personnelle ou confidentielle."
         ],
         "paragraphs": [
-          "Le profil GitHub public de CARBONE est accessible à https://github.com/sudomarc. N’y publiez aucune donnée personnelle ou confidentielle."
+          "Le profil GitHub public de CARBONE est accessible à https://github.com/carbonegroup. N’y publiez aucune donnée personnelle ou confidentielle."
         ]
       },
       {
