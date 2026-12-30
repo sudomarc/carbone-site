@@ -39,7 +39,7 @@ export function Footer() {
             </p>
             <a className="footer-email" href="mailto:contact@carbone-tech.online">contact@carbone-tech.online</a>
             <br />
-            <a className="footer-email" href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub de CARBONE, sudomarc">GitHub · @sudomarc <span aria-hidden="true">↗</span></a>
+            <a className="footer-email" href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub de CARBONE, carbonegroup">GitHub · @carbonegroup <span aria-hidden="true">↗</span></a>
             <br />
             <a className="footer-email" href="https://chatgpt.com/b/carbone-technologies" target="_blank" rel="noopener noreferrer">Choisir un package avec l’assistant Carbone sur ChatGPT <span aria-hidden="true">↗</span></a>
           </div>

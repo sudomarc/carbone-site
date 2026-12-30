@@ -611,7 +611,7 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
           </form>
           )}
           <p className="form-provider-note">
-            L’envoi est traité par Web3Forms, un prestataire externe de réception des formulaires. Consultez aussi le <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">profil GitHub public de CARBONE (@sudomarc)</a>.
+            L’envoi est traité par Web3Forms, un prestataire externe de réception des formulaires. Consultez aussi le <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">profil GitHub public de CARBONE (@carbonegroup)</a>.
           </p>
         </div>
       </div>

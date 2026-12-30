@@ -1,7 +1,7 @@
 import type { InformationPageData } from "@/content/information-pages";
 
 const updatedAt = "11 décembre 2026";
-const companyProfile = "https://github.com/sudomarc";
+const companyProfile = "https://github.com/carbonegroup";
 
 export const legalPages: Record<string, InformationPageData> = {
   "mentions-legales": {
@@ -13,7 +13,7 @@ export const legalPages: Record<string, InformationPageData> = {
     intro: "Les informations disponibles sur l’éditeur du site CARBONE, son activité et les services qui contribuent à son fonctionnement.",
     notice: "Version provisoire. CARBONE TECHNOLOGIES est un nom commercial utilisé par une activité exercée en nom personnel ; ce n’est pas une société distincte. À la demande de l’exploitant, son nom personnel, son adresse domiciliaire et son adresse e-mail privée ne sont pas publiés. Les coordonnées professionnelles d’identification obligatoires et le responsable de publication restent à formaliser. Cette page ne doit donc pas être considérée comme une notice légale complète.",
     actions: [
-      { label: "Profil public CARBONE · @sudomarc", href: companyProfile, style: "secondary" },
+      { label: "Profil public CARBONE · @carbonegroup", href: companyProfile, style: "secondary" },
       { label: "Écrire à contact@carbone-tech.online", href: "mailto:contact@carbone-tech.online", style: "primary" },
       { label: "Conditions d’utilisation", href: "/conditions-generales-d-utilisation/", style: "secondary" }
     ],
@@ -91,7 +91,7 @@ export const legalPages: Record<string, InformationPageData> = {
     notice: "Information provisoire fondée sur le code source audité le 11 décembre 2026. L’identité nominative du responsable de traitement, certaines durées internes, la boîte de réception Web3Forms et la configuration distante de Google Tag Manager restent à confirmer. La politique décrit les flux observés et ne constitue pas une certification de conformité.",
     actions: [
       { label: "Demande relative à vos données (e-mail)", href: "mailto:contact@carbone-tech.online?subject=Demande%20relative%20%C3%A0%20mes%20donn%C3%A9es%20personnelles&body=Bonjour%2C%0A%0AJe%20souhaite%20exercer%20le%20droit%20suivant%20sur%20mes%20donn%C3%A9es%20personnelles%20%3A%20acc%C3%A8s%20/%20rectification%20/%20suppression%20/%20opposition%20%28pr%C3%A9cisez%29.%0A%0ANom%20%3A%0AE-mail%20utilis%C3%A9%20lors%20de%20ma%20demande%20%3A%0APr%C3%A9cisions%20%3A%0A", style: "primary" },
-      { label: "Profil public CARBONE · @sudomarc", href: companyProfile, style: "secondary" }
+      { label: "Profil public CARBONE · @carbonegroup", href: companyProfile, style: "secondary" }
     ],
     sections: [
       {
