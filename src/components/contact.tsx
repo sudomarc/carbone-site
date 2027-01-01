@@ -17,6 +17,7 @@ type ServiceType =
 type Web3FormsResponse = { success?: boolean | string; message?: string };
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const ADMIN_LEADS_ENDPOINT = "https://admin.carbone-tech.online/api/leads";
 // Web3Forms documents this access key as public; it routes submissions to the
 // recipient configured when the key is created. The build-time variable can
 // override it; the public key below is the fallback so the form keeps working
@@ -329,16 +330,42 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
+      // Envoi en parallèle : Web3Forms (email) + dashboard admin Carbone.
+      // Succès si au moins un des deux reçoit la demande.
+      const leadDetails = { ...payload };
+      delete leadDetails.access_key;
+      const leadMessage = [
+        payload["Type de demande"] ? "Besoin : " + payload["Type de demande"] : "",
+        payload["Projet / activité"] ? "Activité : " + payload["Projet / activité"] : "",
+        payload["Budget envisagé"] ? "Budget : " + payload["Budget envisagé"] : "",
+        payload["Package ou discussion"] ? "Package : " + payload["Package ou discussion"] : "",
+      ].filter(Boolean).join("\n") || "Demande depuis le site Carbone.";
+      const adminPromise = fetch(ADMIN_LEADS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: selectedService === "audit" ? "support" : "contact",
+          name: payload["Nom du contact"] || "Visiteur du site",
+          contact: payload["Téléphone / WhatsApp"] || payload.email || "",
+          message: leadMessage,
+          details: leadDetails,
+          botcheck: formData.get("botcheck") ? "1" : "",
+        }),
+        signal: controller.signal,
+      }).then((r) => r.ok).catch(() => false);
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
         signal: controller.signal,
-      });
-      const result = (await response.json().catch(() => null)) as Web3FormsResponse | null;
+      }).catch(() => null);
+      const result = response
+        ? ((await response.json().catch(() => null)) as Web3FormsResponse | null)
+        : null;
+      const adminAccepted = await adminPromise;
 
       const accepted = result?.success === true || result?.success === "true";
-      if (!response.ok || !accepted) {
+      if ((!response || !response.ok || !accepted) && !adminAccepted) {
         throw new Error("Le service de réception n’a pas accepté la demande. Réessayez dans un instant.");
       }
 
@@ -611,7 +638,7 @@ export function Contact({ projectWizard = false }: { projectWizard?: boolean }) 
           </form>
           )}
           <p className="form-provider-note">
-            L’envoi est traité par Web3Forms, un prestataire externe de réception des formulaires. Consultez aussi le <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">profil GitHub public de CARBONE (@carbonegroup)</a>.
+            L’envoi arrive dans le tableau de bord CARBONE et par e-mail via Web3Forms, un prestataire externe de réception des formulaires. Consultez aussi le <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">profil GitHub public de CARBONE (@carbonegroup)</a>.
           </p>
         </div>
       </div>
